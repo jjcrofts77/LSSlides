@@ -1,467 +1,565 @@
 <!DOCTYPE html>
-<html>
+<!--
+  Restyled Lecture 18 (linear stability, Routh-Hurwitz criteria), December 2026, pilot format.
+  New teaching material is marked NEW; every NEW slide is optional and can be skipped (handbook content unchanged).
+  Original backed up; also in Dropbox version history.
+  Also fixes: v3 CSS with v4 JS, KaTeX CDN, \color{white} boxes, <font> tags, unclosed <span> (old line 80),
+  stray </font> (old line 301), absolutely positioned images (LyapunovStab.png kept; StabVsAsym.png, with its
+  blackboard background, replaced by a drawn figure).
+
+  Corrections (please check; agent-notes E17, E18):
+    1. Ex 18.3: (t+3)(t+4)(t^2+t+3) = t^4+8t^3+22t^2+33t+36, NOT ...+19t^2+... . With 19 the stated eigenvalues
+       are wrong (t = -3 is not a root). The factorised form is now used throughout: coefficient 22, so the
+       Hurwitz matrix and minors change to H_2 = 143, H_3 = 2415, H_4 = 36 H_3 = 86940 (old: 119, 1623 for 19).
+       Coefficient 22 confirmed by the module leader, 2026-12-11.
+    2. The third Hurwitz minor was labelled H_2; now H_3.
+    3. Ex 18.1: "solutions lie on a cylinder" now "on a circle in the phase plane" (a helix on a cylinder only if
+       time is drawn as a third axis; this is said in the notes and on the figure slide).
+    4. Criterion 3, "any eigenvalues with zero real part are simple (not repeated)", is only sufficient. It is now
+       stated with Jordan blocks: stable if every such eigenvalue has only 1x1 Jordan blocks (true in particular
+       when it is not repeated); unstable if one has a bigger block. PS8 Stability Q1(vi) diag(i,i,-i,-i,-2) needs
+       this. Shown with "e.g. not repeated" so the original wording is still visible.
+    5. Typo: "conisder".
+  Flag (not changed): the review promises "both discrete and continuous systems", but the original deck is
+  continuous only. A NEW optional slide on discrete systems (x_{k+1} = A x_k, |mu| < 1, mu = e^{lambda h}) is
+  added to fill the gap; the review is unchanged.
+  All maths checked with sympy: e^{At} and ||x(t)|| in Ex 18.1, e^{Jt} in Ex 18.2, Hurwitz matrix and minors in
+  Ex 18.3, the quick check.
+  NEW: Lyapunov, Routh and Hurwitz history slides; stable vs asymptotically stable figure; Ex 18.1 figure;
+  eigenvalue-region figure; Ex 18.2 figure; discrete systems slide with figure; trace-determinant figure for the
+  quadratic note; exploding/vanishing gradients (ML) slide; quick check (no PS8 polynomials); common mistakes.
+  Figure script: ../scripts/makefigs_lsl18.py
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Linear Systems, Lecture 18: Linear stability</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ls-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<section>
-		<h1>Linear Systems</h1>
-		<h2>Lecture 18</h2>
-		<p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-		<p style="color: #00FF00">Nottingham Trent University</p>
-    </section>
-	  <!-- ################################################### -->
-      <!-- ################################################### -->
-	<section align="left">
-		<h1>Linear Systems L18</h1>
-		<br>
-		<ul>
-			<span style="color: #00FF00"> 
-			<li>Introduction to linear stability</li>
-			</span>
-			<br>
-			<li>Routh-Hurwitz criteria</li>			
-		</ul>
-	</section>				
-			
-											
-	<section>
-		<section  align="left">					
-			<h2>Introduction to stability</h2>		
-			<font size="5">
-			<p>System stability is important for many reasons</p> 
-			<ul>
-				<li> In engineering, we need to know whether a structure will remain standing if it is hit by a strong gust of wind.</li> 
-				<li> In physics, we need to know whether a laser will continue to lase if it is perturbed by a small amount of noise</li> 
-				<li> And in biology, we need to know whether a population will remain stable or become extinct if it is subjected to a 
-				change in its environment</li>
-			</ul>			
-					
-			<p style="color:#00FF00">In this course we restrict to questions of stability for equilibria of linear systems</p>											
-			
-			<span class="fragment fade-in">
-			
-			<p>For a linear system of the form</p>
-			\[
-			\color{red}{\boxed{\color{white}{
-			\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}: \quad t \geq 0
-			}}}
-			\]
-			<p>an <em>equilibrium (or fixed) point</em> $x^*$ is a point satisfying the equation</p>
-			\[
-			\color{red}{\boxed{\color{white}{
-			 A\mathbf{x}^*=\mathbf{0}
-			 }}}
-			\]
-			<p>Such a point is stable if after a perturbation away from $\mathbf{x}^*$ the system returns to $\mathbf{x}^*$</p>
-			
-			<span>
-			</font>
-						
-		</section>
-		<section  align="left">		
-		<p>Let us place the previously discussed ideas of stability on firmer ground</p>
-		
-		<p>We call the unforced (or homogeneous) system the <em>free system</em></p>
-		
-		\[
-		\color{red}{\boxed{\color{white}{
-			\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}: \quad t \geq 0
-			}}}
-		\]
-		
-		<p>The obvious equilibrium point for the free system is the point $\mathbf{x}^*=\mathbf{0}$ and in fact this
-		is the only one we need consider</p>
-		
-		<span class="fragment fade-in">
-		<p>To see this, suppose $\mathbf{x}^*=\mathbf{u}$ is a non-zero equilibrium, then we can make the following change of coordinates:</p>
-		\[
-		\mathbf{y}=\mathbf{x}-\mathbf{u} \implies \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}\longrightarrow \frac{\mathrm{d}\mathbf{y}}{\mathrm{d}t}  = A\mathbf{y}
-		\]
-		<p>That is we can move the fixed point to the origin via a change of coordinates and analyse its stability as with the trivial fixed point</p>
-		</span>
-							
-		</section>
-		
-		<section  align="left">	
-		<span>
-		<textBox touch-action="none">
-            <boxTitle>
-              <h3>Definition 18.1 (stability)</h3>
-            </boxTitle>
-			<p>We say that the equilibrium solution $\mathbf{x}^*=\mathbf{0}$ of the free system is stable if given $\epsilon>0$ there exists a $\delta>0$ such that</p>            
-			\[
-			||\mathbf{x}(t)||<\epsilon \quad \forall t\geq 0
-			\]
-			<p>Provided $\displaystyle ||\mathbf{x}(0)||<\delta$</p>
-          </textBox>
-		</span>
-		
-		<div class="fragment fade-in">
-			<div style="float: left; width: 50%">
-			<img src="figures/LyapunovStab.png" style="position:absolute;top:400px;left:0px;border: 3px solid #00FF00" height="250">
-			</div>
-			<div class="r-stack" style="float: right; width: 50%">
-            <!-- Content for the second section -->            
-			
-			<br>
-			<ul>
-			<li><p>It is helpful to conisder what this means geometrically</p></li>
-			
-			<li><p>The solution $\mathbf{x}^*$ is stable if after a 'small' perturbation the solution remains 'nearby'</p></li>
-			
-			</ul>
-			
-			</div>
-		</div>
-		</section>
-		
-		<section  align="left">										
-		<p>There is a stronger form of stability</p>
-		
-		<img style="margin:0px;padding:0px;position:absolute;top:125px;left:0px"				
-				height="250"					
-				src="figures/StabVsAsym.png">
-				
-				<br><br><br><br><br><br><br><br><br>
-				<p>We say that the solution $\mathbf{x}^*$ is <em>asymptotically stable</em> if $\mathbf{x}(t)\to\mathbf{x}^*=\mathbf{0}$ whatever the initial perturbation</p>
-					
-		</section>
-		
-	</section>
-			
-	<section>
-		
-		<section  align="left">											
-		<h3>Example 18.1</h3>
-			<p>Let</p>
-			\[
-			 A = \begin{bmatrix}0&1\\-1&0\end{bmatrix}
-			\]
-			<p>Then clearly $\mathbf{x}^*=0$ is an equilibrium solution</p>
-			
-			<span class="fragment fade-in">
-			<p>Recalling that</p>
-			\[
-			 e^{At} = \begin{bmatrix}\cos{t}&\sin{t}\\-\sin{t}&\cos{t}\end{bmatrix}
-			\]
-			<p>Then for $\displaystyle \mathbf{x}(0)=\begin{bmatrix}x^{(1)}(0)&x^{(2)}(0)\end{bmatrix}^T$ we have</p>
-			\[
-			\begin{align*}
-			 \mathbf{x}(t) = e^{At}\mathbf{x}_0 &=\begin{bmatrix}\cos{t}&\sin{t}\\-\sin{t}&\cos{t}\end{bmatrix}\begin{bmatrix}x^{(1)}(0)\\x^{(2)}(0)\end{bmatrix}\\
-			 &=\begin{bmatrix}x^{(1)}(0)\cos{t}+x^{(2)}(0)\sin{t}\\-x^{(1)}(0)\sin{t}+x^{(2)}(0)\cos{t}\end{bmatrix}			 
-			\end{align*}						
-			\]
-			</span>
-			
-			
-		</section>
-		<section  align="left">									
-		 <p>It follows that</p>
-		 \[
-		  \begin{align*}
-		  ||\mathbf{x}(t)||_2^2 &= \left(x^{(1)}\cos{t}+x^{(2)}\sin{t}\right)^2+\left(-x^{(1)}\sin{t}+x^{(2)}\cos{t}\right)^2\\
-		  &=(x^{(2)})^2+(x^{(1)})^2\\
-		  &=||\mathbf{x}(0)||_2^2\\		  
-		  \end{align*}
-		 \]
-		 
-		 <br>
-		 <span class="fragment fade-in">
-		 <p>Recall that the 2-norm of a vector $\displaystyle \mathbf{x} = \begin{bmatrix}x^{(1)}&x^{(2)}&\ldots&x^{(n)}\end{bmatrix}^T$ is given by</p>
-		 \[
-		  ||\mathbf{x}||_2 = \sqrt{(x^{(1)})^2+(x^{(2)})^2+\cdots (x^{(n)})^2}
-		 \]
-		 </span>
-		 
-		 <br>
-		 <p class="fragment fade-in">What this all means, is that solutions of our ODE lie on a cylinder of radius $\displaystyle ||\mathbf{x}_0||_2$, that is, the system is stable 
-		 but it is <em>not</em> asymptotically stable</p>
-		</section>
-	</section>
-	
-	<section>
-		<section  align="left">									
-		<p style="color:#00FF00">Considerations of stability can be related to the eigenvalues of the matrix $A$</p>
-		
-		<p>To see this recall that the solution of the system</p>
-		\[
-		\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}:\quad \mathbf{x}(0)=\mathbf{x}_0
-		\]
-		<p>is given by</p>
-		\[
-		 \mathbf{x}(t)=e^{At}\mathbf{x}_0=He^{Jt}H^{-1}\mathbf{x}_0 \qquad \text{(here } A=HJH^{-1})
-		\]
-		
-		<span class="fragment fade-in">
-		<p>Now for the Jordan matrix</p>
-		\[
-		 J = \begin{bmatrix}J_{n_1}&0&\cdots&0\\&J_{n_2}&\ddots&\vdots\\&&\ddots&0\\&&&J_{n_k}\end{bmatrix}\quad\text{with}\quad 
-		 J_{n_i} = \begin{bmatrix}\lambda_i&1&\cdots&0\\&\lambda_i&\ddots&\vdots\\&&\ddots&1\\&&&\lambda_i\end{bmatrix}
-		\]
-		<p>we have ...</p>
-		</span>
-		</section>
-		
-		<section  align="left">									
-		\[
-		e^{Jt} = \begin{bmatrix}e^{J_{n_1}t}&0&\cdots&0\\&e^{J_{n_2}t}&\ddots&\vdots\\&&\ddots&0\\&&&e^{J_{n_k}t}\end{bmatrix}
-		\]
-		<p>With $\displaystyle e^{J_{n_i}t}$ being either</p>
-		\[
-		e^{\lambda_it}\begin{bmatrix}1&0&\cdots&0\\&1&\ddots&\vdots\\&&\ddots&0\\&&&1\end{bmatrix}\in\mathbb{R}^{n_i\times n_i} \quad\text{or}\quad
-		e^{\lambda_it}\begin{bmatrix}1&t&\cdots&\frac{1}{(n_i-1)!}t^{n_i-1}\\&1&\ddots&\vdots\\&&\ddots&t\\&&&1\end{bmatrix}\in\mathbb{R}^{n_i\times n_i}
-		\]
-		
-		<p>It follows that we can write</p>
-		\[
-		 \mathbf{x}(t) = He^{Jt}H^{-1}\mathbf{x}(0) = \sum_{i=1}^kP_i(t)e^{\lambda_it}
-		\]
-		<p>Where the $P_i(t)$ is a vector-valued function whose components are polynomials</p> 
-		</section>
-		
-		<section  align="left">									
-		\[
-		\color{red}{\boxed{\color{white}{
-		 \mathbf{x}(t) = He^{Jt}H^{-1} = \sum_{i=1}^kP_i(t)e^{\lambda_it}
-		 }}}
-		\]
-		
-		<br>
-		
-		<p>From the above result we can deduce the following:</p>
-		
-		<ol>
-			<li>If <em>any</em> eigenvalues of $A$ have positive real part then the free system is unstable</li><br>
-			<li class="fragment fade-in">If <em>all</em> eigenvalues of $A$ have negative real part then the free system is asymptotically stable or a. stable</li><br>
-			<li class="fragment fade-in">If all eigenvalues of $A$ have non-positive real part and any that have zero real part are simple (<em>i.e.</em> not repeated)
-			 then the system is stable</li>
-		</ol>
-		
-		<p class="fragment fade-in" style="color:#00FF00">This follows since exponential decay beats polynomial growth</p>
-		</section>
-	</section>
-	
-	<section>
-		<section  align="left">									
-		<h3>Example 18.2</h3>
-		<p>Suppose that $A=HJH^{-1}$ where $J$ is one of either</p>
-		<font size="5">
-		\[
-		\begin{bmatrix}-1&0&0\\0&-1&1\\0&0&-1\end{bmatrix}\qquad  \begin{bmatrix}i&&&\\&-i&&\\&&-2&\\&&&-1\end{bmatrix}\qquad  \begin{bmatrix}-1&0&0\\0&1&1\\0&0&1\end{bmatrix}
-		\]
-		</font>
-		<p>Determine the stability properties of a system of the form</p>
-		\[
-		\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}:\quad \mathbf{x}(0)=\mathbf{x}_0
-		\]
-		<p>in each case</p>
-	
-		<h3>Solution</h3>
-		<span class="fragment fade-in">
-		
-		<font size="5">
-		\[
-		\begin{bmatrix}-1&0&0\\0&-1&1\\0&0&-1\end{bmatrix}\longrightarrow 
-		e^{Jt} = \begin{bmatrix}e^{-t}&0&0\\0&e^{-t}&te^{-t}\\0&0&e^{-t}\end{bmatrix}	\to 0 \quad\text{as}\quad t\to\infty	
-		\]
-		</font>
-		<p>All eigenvalues $\lambda_{1,2,3}=-1$ have negative real part so $\mathbf{x}^*=0$ is a. stable</p>
-		</span>
-		</section>
-		
-		<section  align="left">									
-		<p>Next</p>
-		\[
-		\begin{bmatrix}i&&&\\&-i&&\\&&-2&\\&&&-1\end{bmatrix}\longrightarrow 
-		e^{Jt} = \begin{bmatrix}e^{it}&0&0&0\\0&e^{-it}&0&0\\0&0&e^{-2t}&0\\0&0&0&e^{-t}\end{bmatrix}	\implies \text{stable but {\bf not} a. stable}
-		\]
-		</font>
-		<p>This follows since the $\displaystyle e^{\pm it}=\cos{t}\pm i\sin{t}$ terms are bounded (<em>i.e.</em> they do not grow (or shrink))</p>
-		
-		<br>
-		<span class="fragment fade-in">
-		<p>Finally</p>
-		\[
-		\begin{bmatrix}-1&0&0\\0&1&1\\0&0&1\end{bmatrix}\longrightarrow 
-		e^{Jt} = \begin{bmatrix}e^{-t}&0&0\\0&e^t&te^t\\0&0&e^t\end{bmatrix}	\implies \text{unstable}
-		\]
-		<p>The equilibrium solution is unstable since the $e^t$ terms tend to infinity as $t\to\infty$</p>
-		
-		<p> We have that $\lambda_{2,3}=1>0$</p>
-		</span>
-		</section>		
-	</section>		
-	
-	<!-- ################################################### -->
-    <!-- ################################################### -->
-	<section align="left">
-		<h1>Linear Systems L18</h1>
-		<br>
-		<ul>			
-			<li>Introduction to linear stability</li>			
-			<br>
-			<span style="color: #00FF00"> 
-			<li>Routh-Hurwitz criteria</li>			
-			</span>
-		</ul>
-	</section>				
-			
+<section class="title-slide">
+  <h1>Linear Systems</h1>
+  <p class="module-code">MATH30451</p>
+  <p class="lecture">Lecture 18: Linear stability</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">The NEW slides (history, figures, discrete systems, machine learning, quick check, common mistakes) are optional.</aside>
+</section>
 
-	<section>
-	<section  align="left">									
-		<h2>Routh-Hurwitz criteria</h2>
-		
-		<p>A useful test for determining whether a matrix has all eigenvalues with negative real part is the
-		<em>Routh-Hurwitz stability criteria</em></p>
-		
-		<span class="fragment fade-in">
-		<p>Suppose the characteristic polynomial is given by</p>
-		\[
-		\chi_A(t) = t^n+a_1t^{n-1}+a_2t^{n-2}+\cdots+a_{n-1}t+a_n
-		\]
-		<p>Then we construct the <em>Routh-Hurwitz matrix</em> as follows</p>
-		\[
-		\color{red}{\boxed{\color{white}{
-		H = \begin{bmatrix}a_1&a_3&a_5&\ldots&a_{2n-1}\\1&a_2&a_4&\ldots&a_{2n-2}\\
-		0&a_1&a_3&\ldots&a_{2n-3}\\\vdots&&&&\vdots\\0&\ldots&0&\ldots&a_n\end{bmatrix}
-		}}}
-		\]
-		<p>Alongside the condition that $a_i=0$ for $i>n$</p>
-		</span>
-	</section>
-	<section align="left">
-	<p>Importantly, the system with characteristic polynomial $\displaystyle\chi_A(t)$ is asymptotically stable if and only if all the leading principal minors of $H$ are positive:</p>
-	\[
-	\begin{align*}
-	 H_1 &= |a_1| = a_1>0\\\\
-	 H_2 &= \begin{vmatrix}a_1&a_3\\1&a_2\end{vmatrix}>0\\\\
-	 H_2 &= \begin{vmatrix}a_1&a_3&a_5\\1&a_2&a_6\\0&a_1&a_3\end{vmatrix}>0
-	\end{align*}
-	\]
-	<p>And so on ...</p>
-	
-	<p>An example should make the above ideas clearer</p>
-	</section>
-	</section>
-	
-	<section>
-		<section  align="left">									
-		<h3>Example 18.3</h3>
-		<p>If a matrix has characteristic polynomial</p>
-		\[
-		\chi_A(t) = t^4+8t^3+19t^2+33t+36
-		\] 		
-		<p>Then</p>
-		\[
-		 H =\begin{bmatrix}8&33&0&0\\1&19&36&0\\0&8&33&0\\0&1&19&36\end{bmatrix}
-		\]
-		<span class="fragment fade-in">
-		<p>And so</p>
-		<font size="5">
-		\[
-		\begin{align*}
-		 H_1&=8 \quad H_2=\begin{vmatrix}8&33\\1&19\end{vmatrix}=119\\
-		 H_3&=\begin{vmatrix}8&33&0\\1&19&36\\0&8&33\end{vmatrix} = 
-		 8\begin{vmatrix}19&36\\8&33\end{vmatrix}-33\begin{vmatrix}1&36\\0&33\end{vmatrix} = 1623
-		\end{align*}
-		\]
-		</font>
-		<p>And $H_4=36|H_3|>0 \implies$ the free system is a. stable</p>
-		</span>
-		</section>
-	
-		<section  align="left">											
-		<p>In fact, the characteristic polynomial can be factorised as</p>
-		\[
-		 \chi_A(t) = (t+3)(t+4)(t^2+t+3)
-		\]
-		<p>Which leads to</p>
-		\[
-		\color{red}{\boxed{\color{white}{
-		 \lambda_1=-3\quad\lambda_2=-4\quad\text{and}\quad \lambda_{3,4}=\frac{-1\pm\sqrt{11}i}{2}
-		 }}}
-		\]
-		
-		<br>
-		 <span class="fragment fade-in">
-		 <h3>Note</h3>
-		 <ol>
-		  <li>If any of the coefficients of the characteristic polynomial are non-positive then the free system is <em>not</em> a. stable</li>
-		  <li class="fragment fade-in"><p>In the case of a quadratic of the form</p>
-		  \[
-		   \chi_A(t)=t^2+at+b
-		  \]
-		  <p>the resulting eigenvalues have negative real part iff $a, b>0$</p>
-		  
-		  <p class="fragment fade-in" style="color:#00FF00"><b>It is left as an exercise to prove this</b></p>
-		  </li>
-		 </ol>
-		 </span>
-		
-		</section>
-	</section>
-		
-	
-	<section>
-		<h2 style="color:#00FF00">Lecture 18 Review</h2>
-		<br>				
-		<ul>						
-			<li>In this lecture we covered</li>
-					<ul>
-						<li>introduction to stability</li>													
-						<li>Routh-Hurwitz stability criteria</li>
-					</ul><br>
-					<li>After this lecture you should</li>
-					<ul>
-						<li>be able to determine stability properties of both discrete and continuous systems</li>												
-						<li>be able to use the Routh-Hurwitz criteria to determine whether a matrix has all eigenvalues with strictly negative real parts</li>
-					</ul><br>					
-		</ul>			
-	</section>
-						
-		</div>
-	</div>
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 18</h2>
+  <ul class="agenda">
+    <li class="current">Introduction to linear stability</li>
+    <li>Routh–Hurwitz criteria</li>
+  </ul>
+</section>
 
-	<script src="dist/reveal.js"></script>
-	<script src="plugin/notes/notes.js"></script>
-	<script src="plugin/markdown/markdown.js"></script>
-	<script src="plugin/highlight/highlight.js"></script>
-	<script>
-		// More info about initialization & config:
-		// - https://revealjs.com/initialization/
-		// - https://revealjs.com/config/
-		Reveal.initialize({
-			hash: true,
-				// Learn about plugins: https://revealjs.com/plugins/
-			plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
-		});
-	</script>
-          <script src="plugin/math/math.js"></script>
-          <script>
-            Reveal.initialize({ plugins:[ RevealMath.KaTeX ] });
-          </script>
+<!-- ===================================================== Introduction (vertical stack) -->
+<section>
+  <section class="dense">
+    <h3>Introduction to stability</h3>
+    <p>System stability is important for many reasons:</p>
+    <ul>
+      <li>In engineering, we need to know whether a structure will remain standing if it is hit by a strong gust of wind.</li>
+      <li>In physics, we need to know whether a laser will continue to lase if it is perturbed by a small amount of noise.</li>
+      <li>In biology, we need to know whether a population will remain stable or become extinct if it is subjected to a change in its environment.</li>
+    </ul>
+    <p class="accent">In this course we restrict to questions of stability for equilibria of linear systems.</p>
+    <div class="fragment">
+      <p>For a linear system $\ \dfrac{\mathrm{d}\mathbf{x}}{\mathrm{d}t}=A\mathbf{x},\ t\geq 0$, an <em>equilibrium (or fixed) point</em> $\mathbf{x}^*$ is a point satisfying</p>
+      \[ \answer{A\mathbf{x}^*=\mathbf{0}} \]
+      <p>Such a point is stable if, after a perturbation away from $\mathbf{x}^*$, the system returns to $\mathbf{x}^*$.</p>
+    </div>
+  </section>
+
+  <section>
+    <h3>The free system</h3>
+    <p>Let us place these ideas of stability on firmer ground. We call the unforced (homogeneous) system the <em>free system</em>:</p>
+    \[ \answer{\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x},\quad t \geq 0} \]
+    <p>The obvious equilibrium point of the free system is $\mathbf{x}^*=\mathbf{0}$, and in fact this is the only one we need consider.</p>
+    <div class="fragment">
+      <p>To see this, suppose $\mathbf{x}^*=\mathbf{u}$ is a non-zero equilibrium. Change coordinates:</p>
+      \[ \mathbf{y}=\mathbf{x}-\mathbf{u} \quad\implies\quad \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}\ \longrightarrow\ \frac{\mathrm{d}\mathbf{y}}{\mathrm{d}t} = A\mathbf{y} \]
+      <p>That is, we can move the fixed point to the origin by a change of coordinates and analyse its stability as for the trivial fixed point.</p>
+    </div>
+    <aside class="notes">Since $A\mathbf{u}=\mathbf{0}$: $\dot{\mathbf{y}}=\dot{\mathbf{x}}=A(\mathbf{y}+\mathbf{u})=A\mathbf{y}$.</aside>
+  </section>
+
+  <section>
+    <div class="box definition">
+      <span class="box-title">Definition 18.1 (stability)</span>
+      <p>We say that the equilibrium solution $\mathbf{x}^*=\mathbf{0}$ of the free system is <em>stable</em> if, given $\epsilon>0$, there exists a $\delta>0$ such that</p>
+      \[ \|\mathbf{x}(t)\|<\epsilon \quad \forall\, t\geq 0 \qquad\text{provided}\qquad \|\mathbf{x}(0)\|<\delta. \]
+    </div>
+    <div class="fragment cols" style="grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center">
+      <figure>
+        <img src="figures/LyapunovStab.png" style="max-height:270px" alt="A tube along the time axis: a trajectory starting inside a disc of radius delta at time zero stays inside a tube of radius epsilon for all later times.">
+      </figure>
+      <ul>
+        <li>It is helpful to consider what this means geometrically.</li>
+        <li>The solution $\mathbf{x}^*$ is stable if, after a 'small' perturbation, the solution remains 'nearby'.</li>
+        <li>This is <em>stability in the sense of Lyapunov</em>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- NEW: history -->
+  <section class="dense">
+    <h3>Who was Lyapunov?</h3>
+    <div class="cols" style="grid-template-columns:200px minmax(0,1fr);align-items:start">
+      <figure>
+        <img src="figures/Lyapunov.jpg" style="max-height:240px;margin:0" alt="Black-and-white photograph of Aleksandr Lyapunov, a man with swept-back hair and a full dark beard, wearing a dark suit and bow tie.">
+        <figcaption class="small muted">Aleksandr Mikhailovich Lyapunov (1857–1918)</figcaption>
+      </figure>
+      <ul class="timeline">
+        <li><b>1857</b> Born in Yaroslavl, Russia, on 6 June.</li>
+        <li><b>1876</b> Enters St Petersburg University, where he is taught by Chebyshev.</li>
+        <li><b>1885</b> Master's thesis on the stability of rotating fluid ellipsoids, a question set by Chebyshev. Moves to Kharkov University to teach mechanics.</li>
+        <li><b>1892</b> Doctoral thesis, <em>The general problem of the stability of motion</em>: the definition on the last slide.</li>
+        <li><b>1900–01</b> Proves the central limit theorem under general conditions.</li>
+        <li><b>1902</b> Elected to the Academy of Sciences in St Petersburg.</li>
+        <li><b>1918</b> Dies in Odessa on 3 November, days after the death of his wife.</li>
+      </ul>
+    </div>
+    <p class="small">His 1892 thesis also gave a way to prove stability of <em>nonlinear</em> systems without solving them, using an "energy-like" function. These Lyapunov functions are still how engineers certify that a robot or an aircraft controller is safe.</p>
+    <p class="small muted">Find out more:
+      <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Lyapunov/" target="_blank" rel="noopener">MacTutor: Lyapunov</a> ·
+      <a href="https://en.wikipedia.org/wiki/Lyapunov_stability" target="_blank" rel="noopener">Wikipedia: Lyapunov stability</a></p>
+    <aside class="notes">Optional slide. Checked against MacTutor (last updated June 2004), December 2026: born 6 June 1857, Yaroslavl; St Petersburg University (taught by Chebyshev; graduated 1880); master's thesis on the stability of ellipsoidal forms of a rotating liquid, presented 1884 and defended 1885, then Privatdozent at Kharkov teaching mechanics; doctoral thesis "The general problem of the stability of motion" defended in Moscow on 12 October 1892; central limit theorem papers 1900 and 1901; academician 1902; moved to Odessa 1917; died 3 November 1918 in Odessa. MacTutor records that his wife died on 31 October 1918 and that he shot himself the same day, dying three days later; the slide says only "days after the death of his wife". The Lyapunov-function remark is standard and not from MacTutor. Portrait: Wikimedia Commons "Aleksandr Lyapunov.jpg", unknown photographer, before 1908, public domain.</aside>
+  </section>
+
+  <section>
+    <h3>Asymptotic stability</h3>
+    <p>There is a stronger form of stability.</p>
+    <figure>
+      <img src="figures/svg/LSL18-defs.svg" style="max-height:330px" alt="Two phase planes with an epsilon disc and a smaller delta disc. Left: a trajectory starting in the delta disc goes round an ellipse forever, staying in the epsilon disc. Right: a trajectory starting in the delta disc spirals into the origin.">
+    </figure>
+    <p>We say that the solution $\mathbf{x}^*$ is <em>asymptotically stable</em> if $\mathbf{x}(t)\to\mathbf{x}^*=\mathbf{0}$ whatever the initial perturbation.</p>
+    <aside class="notes">Figure (NEW, replaces StabVsAsym.png): left, $A=\begin{bmatrix}0&2\\-1/2&0\end{bmatrix}$; right, the same with $-0.12$ on the diagonal. Both start at $(0,0.4)$, $\delta=0.5$, $\epsilon=1$.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Example 18.1 (vertical stack) -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 18.1</span>
+      <p>Let $\ A = \begin{bmatrix}0&1\\-1&0\end{bmatrix}$. Then clearly $\mathbf{x}^*=\mathbf{0}$ is an equilibrium solution.</p>
+    </div>
+    <div class="fragment">
+      <p class="solution-label">Solution</p>
+      <p>Recall that $\ e^{At} = \begin{bmatrix}\cos t&\sin t\\-\sin t&\cos t\end{bmatrix}$. Then for $\mathbf{x}(0)=\begin{bmatrix}x^{(1)}(0)&x^{(2)}(0)\end{bmatrix}^T$,</p>
+      \[ \begin{aligned}
+        \mathbf{x}(t) = e^{At}\mathbf{x}_0 &=\begin{bmatrix}\cos t&\sin t\\-\sin t&\cos t\end{bmatrix}\begin{bmatrix}x^{(1)}(0)\\x^{(2)}(0)\end{bmatrix}
+        =\begin{bmatrix}x^{(1)}(0)\cos t+x^{(2)}(0)\sin t\\-x^{(1)}(0)\sin t+x^{(2)}(0)\cos t\end{bmatrix}
+      \end{aligned} \]
+    </div>
+  </section>
+
+  <section>
+    <p>It follows that</p>
+    \[ \begin{aligned}
+      \|\mathbf{x}(t)\|_2^2 &= \left(x^{(1)}\cos t+x^{(2)}\sin t\right)^2+\left(-x^{(1)}\sin t+x^{(2)}\cos t\right)^2\\
+      &=(x^{(1)})^2+(x^{(2)})^2 =\|\mathbf{x}(0)\|_2^2
+    \end{aligned} \]
+    <div class="fragment">
+      <p>Recall that the 2-norm of a vector $\mathbf{x} = \begin{bmatrix}x^{(1)}&x^{(2)}&\ldots&x^{(n)}\end{bmatrix}^T$ is</p>
+      \[ \|\mathbf{x}\|_2 = \sqrt{(x^{(1)})^2+(x^{(2)})^2+\cdots+ (x^{(n)})^2}. \]
+    </div>
+    <div class="fragment box key">
+      <span class="box-title">Conclusion</span>
+      <p>Solutions of our ODE lie on a circle of radius $\|\mathbf{x}_0\|_2$ in the phase plane. The system is stable (take $\delta=\epsilon$) but it is <em>not</em> asymptotically stable.</p>
+    </div>
+    <aside class="notes">Correction: the original said "lie on a cylinder". In the phase plane it is a circle; if we draw time as a third axis, the solution is a helix on a cylinder, which matches the tube picture of Definition 18.1.</aside>
+  </section>
+
+  <!-- NEW: figure -->
+  <section>
+    <h3>Example 18.1 in pictures</h3>
+    <figure>
+      <img src="figures/svg/LSL18-ex1.svg" style="max-height:400px" alt="Left: three concentric circles in the phase plane, traversed clockwise. Right: x1 and x2 oscillate between plus and minus 1.1 while the norm of x stays constant at 1.1.">
+    </figure>
+    <p>The components oscillate for ever, but the distance from $\mathbf{0}$ never changes: stable, not asymptotically stable.</p>
+    <aside class="notes">Optional figure. Initial conditions $(0.4,0)$, $(0.8,0)$, $(1.1,0)$; the right panel uses $(1.1,0)$.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Eigenvalues (vertical stack) -->
+<section>
+  <section>
+    <p class="accent">Considerations of stability can be related to the eigenvalues of the matrix $A$.</p>
+    <p>To see this, recall that the solution of $\ \dfrac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x},\ \mathbf{x}(0)=\mathbf{x}_0\ $ is</p>
+    \[ \mathbf{x}(t)=e^{At}\mathbf{x}_0=He^{Jt}H^{-1}\mathbf{x}_0 \qquad (\text{here } A=HJH^{-1}). \]
+    <div class="fragment">
+      <p>Now for the Jordan matrix</p>
+      \[ J = \begin{bmatrix}J_{n_1}&0&\cdots&0\\&J_{n_2}&\ddots&\vdots\\&&\ddots&0\\&&&J_{n_k}\end{bmatrix}\quad\text{with}\quad
+      J_{n_i} = \begin{bmatrix}\lambda_i&1&\cdots&0\\&\lambda_i&\ddots&\vdots\\&&\ddots&1\\&&&\lambda_i\end{bmatrix} \]
+      <p>we have …</p>
+    </div>
+  </section>
+
+  <section class="denser">
+    \[ e^{Jt} = \begin{bmatrix}e^{J_{n_1}t}&0&\cdots&0\\&e^{J_{n_2}t}&\ddots&\vdots\\&&\ddots&0\\&&&e^{J_{n_k}t}\end{bmatrix} \]
+    <p>with $e^{J_{n_i}t}$ being either</p>
+    \[ e^{\lambda_it}\begin{bmatrix}1&0&\cdots&0\\&1&\ddots&\vdots\\&&\ddots&0\\&&&1\end{bmatrix}\in\mathbb{R}^{n_i\times n_i} \quad\text{or}\quad
+    e^{\lambda_it}\begin{bmatrix}1&t&\cdots&\frac{1}{(n_i-1)!}t^{n_i-1}\\&1&\ddots&\vdots\\&&\ddots&t\\&&&1\end{bmatrix}\in\mathbb{R}^{n_i\times n_i} \]
+    <p>It follows that we can write</p>
+    \[ \mathbf{x}(t) = He^{Jt}H^{-1}\mathbf{x}(0) = \sum_{i=1}^k\mathbf{P}_i(t)e^{\lambda_it} \]
+    <p>where each $\mathbf{P}_i(t)$ is a vector-valued function whose components are polynomials in $t$.</p>
+  </section>
+
+  <section class="dense">
+    \[ \answer{\mathbf{x}(t) = He^{Jt}H^{-1}\mathbf{x}(0) = \sum_{i=1}^k\mathbf{P}_i(t)e^{\lambda_it}} \]
+    <div class="box theorem">
+      <span class="box-title">Stability from the eigenvalues</span>
+      <ol>
+        <li>If <em>any</em> eigenvalue of $A$ has positive real part, then the free system is unstable.</li>
+        <li class="fragment">If <em>all</em> eigenvalues of $A$ have negative real part, then the free system is asymptotically stable (a.&nbsp;stable).</li>
+        <li class="fragment">If all eigenvalues of $A$ have non-positive real part, and every eigenvalue with zero real part has only $1\times1$ Jordan blocks (e.g. it is not repeated), then the system is stable. If such an eigenvalue has a bigger Jordan block, the system is unstable.</li>
+      </ol>
+    </div>
+    <p class="fragment accent">This follows since exponential decay beats polynomial growth, while $|e^{i\omega t}|=1$ cannot beat a factor $t$.</p>
+    <aside class="notes">Correction to point 3: the original said zero-real-part eigenvalues must be "simple (i.e. not repeated)". That is sufficient but not necessary: $\mathrm{diag}(i,i,-i,-i,-2)$ (PS8 Stability Q1(vi)) has repeated imaginary eigenvalues but is stable, because each Jordan block is $1\times1$. With a $2\times2$ block, e.g. $\begin{bmatrix}i&1\\0&i\end{bmatrix}$ (PS8 Q1(vii)), the entry $te^{it}$ grows, so the system is unstable.</aside>
+  </section>
+
+  <!-- NEW: figure -->
+  <section>
+    <h3>Where the eigenvalues live</h3>
+    <div class="cols" style="grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center">
+      <figure>
+        <img src="figures/svg/LSL18-regions.svg" style="max-height:440px" alt="The complex plane. The open left half-plane is shaded green and labelled asymptotically stable; the right half-plane is shaded orange and labelled unstable; the imaginary axis is drawn in blue with the note that eigenvalues there are stable only with 1 by 1 Jordan blocks. Four crosses mark the eigenvalues of Example 18.3, all in the left half-plane.">
+      </figure>
+      <ul>
+        <li>Only the <em>real parts</em> matter for stability; imaginary parts make solutions oscillate.</li>
+        <li>The imaginary axis is the borderline case, where Jordan blocks decide.</li>
+        <li>The crosses are the eigenvalues of Example 18.3, later in this lecture.</li>
+      </ul>
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== Example 18.2 (vertical stack) -->
+<section>
+  <section class="dense">
+    <div class="box example">
+      <span class="box-title">Example 18.2</span>
+      <p>Suppose that $A=HJH^{-1}$ where $J$ is one of</p>
+      \[ \text{(i) }\begin{bmatrix}-1&0&0\\0&-1&1\\0&0&-1\end{bmatrix}\qquad \text{(ii) }\begin{bmatrix}i&&&\\&-i&&\\&&-2&\\&&&-1\end{bmatrix}\qquad \text{(iii) }\begin{bmatrix}-1&0&0\\0&1&1\\0&0&1\end{bmatrix} \]
+      <p>Determine the stability properties of $\ \dfrac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x},\ \mathbf{x}(0)=\mathbf{x}_0\ $ in each case.</p>
+    </div>
+    <div class="fragment">
+      <p class="solution-label">Solution</p>
+      <div class="cols" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center">
+        <div>\[ \text{(i)}\quad e^{Jt} = \begin{bmatrix}e^{-t}&0&0\\0&e^{-t}&te^{-t}\\0&0&e^{-t}\end{bmatrix} \to 0 \ \text{ as }\ t\to\infty \]</div>
+        <p>All eigenvalues $\lambda_{1,2,3}=-1$ have negative real part, so $\mathbf{x}^*=\mathbf{0}$ is a.&nbsp;stable.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    \[ \text{(ii)}\quad e^{Jt} = \begin{bmatrix}e^{it}&0&0&0\\0&e^{-it}&0&0\\0&0&e^{-2t}&0\\0&0&0&e^{-t}\end{bmatrix} \implies \text{stable but }\textbf{not}\text{ a. stable} \]
+    <p>This follows since the $e^{\pm it}=\cos t\pm i\sin t$ terms are bounded (they neither grow nor shrink).</p>
+    <div class="fragment">
+      \[ \text{(iii)}\quad e^{Jt} = \begin{bmatrix}e^{-t}&0&0\\0&e^t&te^t\\0&0&e^t\end{bmatrix} \implies \text{unstable} \]
+      <p>The equilibrium solution is unstable since the $e^t$ terms tend to infinity as $t\to\infty$: we have $\lambda_{2,3}=1>0$.</p>
+    </div>
+  </section>
+
+  <!-- NEW: figure -->
+  <section>
+    <h3>Example 18.2 in pictures</h3>
+    <figure>
+      <img src="figures/svg/LSL18-ex2.svg" style="max-height:330px" alt="Three panels of the entries of e to the Jt against t. Panel (i): e to the minus t and (1 plus t) e to the minus t both decay to zero, the second after a small bump. Panel (ii): cos t oscillates for ever while e to the minus 2t and e to the minus t decay. Panel (iii): e to the t and (1 plus t) e to the t shoot off upwards.">
+    </figure>
+    <p>Entries of $e^{Jt}\mathbf{1}$. In (i) the factor $t$ in $te^{-t}$ delays the decay but cannot stop it. In (ii) the oscillation never dies. In (iii) one growing term is enough.</p>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: discrete systems -->
+<section class="dense">
+  <h3>And for discrete systems?</h3>
+  <div class="cols" style="grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:start">
+    <div>
+      <p>For $\ \mathbf{x}_{k+1}=A_d\mathbf{x}_k\ $ (Lecture 9), $\ \mathbf{x}_k=A_d^k\mathbf{x}_0=HJ^kH^{-1}\mathbf{x}_0$, and $J^k$ contains $\mu^k,\ k\mu^{k-1},\dots$ for each eigenvalue $\mu$. So:</p>
+      <ul>
+        <li>all $|\mu|<1$: asymptotically stable;</li>
+        <li>any $|\mu|>1$: unstable;</li>
+        <li>all $|\mu|\le1$, and each $|\mu|=1$ has only $1\times1$ Jordan blocks: stable.</li>
+      </ul>
+      <p class="fragment">Sampling $\dot{\mathbf{x}}=A\mathbf{x}$ every $h$ seconds gives $A_d=e^{Ah}$, with eigenvalues $\mu=e^{\lambda h}$ and $|\mu|=e^{h\,\mathrm{Re}\,\lambda}$. So $\mathrm{Re}\,\lambda<0 \iff |\mu|<1$.</p>
+    </div>
+    <figure class="fragment">
+      <img src="figures/svg/LSL18-sz.svg" style="max-height:none;width:100%" alt="Left: the complex lambda-plane with the left half-plane shaded and four eigenvalues, three on the left (green) and one on the right (orange). An arrow labelled mu equals e to the lambda h leads to the right panel: the unit disc shaded, with the three green points inside it and the orange point outside.">
+      <figcaption class="small muted">The left half-plane maps into the unit disc ($h=0.5$).</figcaption>
+    </figure>
+  </div>
+  <aside class="notes">Optional slide. The review below promises stability of "both discrete and continuous systems", but the original deck covers only continuous systems; this slide fills the gap using Lecture 9 ($A^k$) and Lecture 14 (difference equations). The unit circle here is the same one that appears in the $z$-transform.</aside>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 18</h2>
+  <ul class="agenda">
+    <li class="done">Introduction to linear stability</li>
+    <li class="current">Routh–Hurwitz criteria</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Routh-Hurwitz (vertical stack) -->
+<section>
+  <section>
+    <h3>Routh–Hurwitz criteria</h3>
+    <p>A useful test for whether a matrix has all eigenvalues with negative real part is the <em>Routh–Hurwitz stability criteria</em>.</p>
+    <div class="fragment">
+      <p>Suppose the characteristic polynomial is</p>
+      \[ \chi_A(t) = t^n+a_1t^{n-1}+a_2t^{n-2}+\cdots+a_{n-1}t+a_n. \]
+      <p>Then we construct the <em>Routh–Hurwitz matrix</em> as follows:</p>
+      \[ \answer{H = \begin{bmatrix}a_1&a_3&a_5&\ldots&a_{2n-1}\\1&a_2&a_4&\ldots&a_{2n-2}\\
+      0&a_1&a_3&\ldots&a_{2n-3}\\\vdots&&&&\vdots\\0&\ldots&0&\ldots&a_n\end{bmatrix}} \]
+      <p>with the convention that $a_i=0$ for $i>n$.</p>
+    </div>
+    <aside class="notes">Notation clash: this $H$ is not the similarity matrix $H$ of $A=HJH^{-1}$.</aside>
+  </section>
+
+  <section>
+    <div class="box theorem">
+      <span class="box-title">Routh–Hurwitz criterion</span>
+      <p>The system with characteristic polynomial $\chi_A(t)$ is asymptotically stable if and only if all the leading principal minors of $H$ are positive:</p>
+      \[ H_1 = a_1>0,\qquad
+         H_2 = \begin{vmatrix}a_1&a_3\\1&a_2\end{vmatrix}>0,\qquad
+         H_3 = \begin{vmatrix}a_1&a_3&a_5\\1&a_2&a_4\\0&a_1&a_3\end{vmatrix}>0, \qquad\ldots \]
+    </div>
+    <p>And so on, up to $H_n=\det H$. An example should make these ideas clearer.</p>
+    <aside class="notes">Correction: the third minor was labelled $H_2$; it is $H_3$. Also the old third minor had $a_6$ in row 2; with the pattern of $H$ it is $a_4$ (row 2 is $1, a_2, a_4,\dots$). Please check: the original slide showed $\begin{vmatrix}a_1&a_3&a_5\\1&a_2&a_6\\0&a_1&a_3\end{vmatrix}$.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Example 18.3 (vertical stack) -->
+<section>
+  <section class="dense">
+    <div class="box example">
+      <span class="box-title">Example 18.3</span>
+      <p>A matrix has characteristic polynomial $\ \chi_A(t) = t^4+8t^3+22t^2+33t+36$. Is the free system asymptotically stable?</p>
+    </div>
+    <div class="fragment">
+      <p class="solution-label">Solution</p>
+      <div class="cols" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center">
+        <p>Here $a_1=8,\ a_2=22,\ a_3=33,\ a_4=36$, so</p>
+        <div>\[ H =\begin{bmatrix}8&33&0&0\\1&22&36&0\\0&8&33&0\\0&1&22&36\end{bmatrix} \]</div>
+      </div>
+    </div>
+    <div class="fragment">
+      \[ H_1=8, \qquad H_2=\begin{vmatrix}8&33\\1&22\end{vmatrix}=143, \]
+      \[ \begin{aligned}
+        H_3&=\begin{vmatrix}8&33&0\\1&22&36\\0&8&33\end{vmatrix} =
+        8\begin{vmatrix}22&36\\8&33\end{vmatrix}-33\begin{vmatrix}1&36\\0&33\end{vmatrix} = 3504-1089 = 2415
+      \end{aligned} \]
+      <p>and $H_4=36\,H_3>0 \implies$ the free system is a.&nbsp;stable.</p>
+    </div>
+    <aside class="notes">Correction (E18): the original coefficient of $t^2$ was 19, which does not match the factorisation on the next slide; $(t+3)(t+4)(t^2+t+3)$ has $22t^2$. With 22: $H_2=143$, $H_3=2415$, $H_4=86940$ (sympy). With 19 the minors were 119 and 1623, also all positive. $H_4=a_4H_3$ because the last column of $H$ is $(0,0,0,a_4)^T$.</aside>
+  </section>
+
+  <section>
+    <p>In fact, the characteristic polynomial factorises as</p>
+    \[ \chi_A(t) = (t+3)(t+4)(t^2+t+3), \]
+    <p>which leads to</p>
+    \[ \answer{\lambda_1=-3,\quad\lambda_2=-4\quad\text{and}\quad \lambda_{3,4}=\frac{-1\pm\sqrt{11}\,i}{2}} \]
+    <p class="small muted">All four lie in the left half-plane: see the crosses on the "Where the eigenvalues live" slide.</p>
+    <div class="fragment box key">
+      <span class="box-title">Note</span>
+      <ol>
+        <li>If any of the coefficients of the characteristic polynomial is non-positive, then the free system is <em>not</em> a.&nbsp;stable.</li>
+        <li class="fragment">For a quadratic $\ \chi_A(t)=t^2+at+b$, the eigenvalues have negative real part iff $a, b>0$. <strong>It is left as an exercise to prove this.</strong></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- NEW: figure -->
+  <section>
+    <h3>The quadratic case in a picture</h3>
+    <div class="cols" style="grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center">
+      <figure>
+        <img src="figures/svg/LSL18-trdet.svg" style="max-height:400px" alt="The plane with axes a equals minus the trace of A and b equals the determinant of A. The open first quadrant is shaded green and labelled asymptotically stable. The left half is labelled unstable, a less than zero, and the lower half unstable, b less than zero (a saddle). A dashed parabola b equals a squared over four passes through the origin.">
+      </figure>
+      <div>
+        <p>For a $2\times2$ matrix, $\chi_A(t)=t^2-(\mathrm{tr}\,A)\,t+\det A$, so $a=-\mathrm{tr}\,A$ and $b=\det A$.</p>
+        <ul>
+          <li>a.&nbsp;stable $\iff$ $\mathrm{tr}\,A<0$ and $\det A>0$: the shaded quadrant.</li>
+          <li>Above the dashed parabola the eigenvalues are complex: solutions spiral.</li>
+          <li>Here Routh–Hurwitz gives $H_1=a$, $H_2=ab$: positive iff $a,b>0$.</li>
+        </ul>
+      </div>
+    </div>
+    <aside class="notes">Optional. This is the picture behind Note 2 (the exercise). Hurwitz matrix for $n=2$: $\begin{bmatrix}a&0\\1&b\end{bmatrix}$, so $H_1=a$, $H_2=ab$. A quick test for any $2\times2$ $A$.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: history (vertical stack) -->
+<section>
+  <section class="dense">
+    <h3>Who was Routh?</h3>
+    <div class="cols" style="grid-template-columns:200px minmax(0,1fr);align-items:start">
+      <figure>
+        <img src="figures/Routh.jpg" style="max-height:240px;margin:0" alt="Black-and-white photograph of Edward John Routh, an older man with receding hair, bushy side whiskers and a moustache, wearing a dark jacket and tie.">
+        <figcaption class="small muted">Edward John Routh (1831–1907)</figcaption>
+      </figure>
+      <ul class="timeline">
+        <li><b>1831</b> Born in Quebec, Canada, on 20 January.</li>
+        <li><b>1847</b> University College London, where he studies under De Morgan.</li>
+        <li><b>1850</b> Enters Peterhouse, Cambridge, on the same day as James Clerk Maxwell.</li>
+        <li><b>1854</b> Senior Wrangler (top of the Cambridge mathematics exam), with Maxwell second.</li>
+        <li><b>1862–1888</b> The most famous Cambridge coach: about 480 of his 700 pupils were Wranglers, and he coached the Senior Wrangler every year for 22 years.</li>
+        <li><b>1877</b> Wins the Adams Prize with <em>A treatise on the stability of a given state of motion</em>, containing his stability test.</li>
+        <li><b>1907</b> Dies in Cambridge on 7 June.</li>
+      </ul>
+    </div>
+    <p class="small muted">Find out more:
+      <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Routh/" target="_blank" rel="noopener">MacTutor: Routh</a> ·
+      <a href="https://en.wikipedia.org/wiki/Routh%E2%80%93Hurwitz_stability_criterion" target="_blank" rel="noopener">Wikipedia: Routh–Hurwitz criterion</a></p>
+    <aside class="notes">Optional slide. Checked against MacTutor (last updated October 2003), December 2026: born 20 January 1831, Quebec; UCL from 1847, studied under De Morgan; entered Peterhouse 1 June 1850, the same day as Maxwell; Senior Wrangler January 1854, Maxwell second, Smith's Prize shared; coaching: in 1862 he coached 19 of the 32 Wranglers, and over 22 years from 1862 the Senior Wrangler every year; about 700 pupils, about 480 Wranglers; retired as a coach 1888; Adams Prize 1877 for "A treatise on the stability of a given state of motion, particularly steady motion"; died 7 June 1907, Cambridge. He married Hilda, daughter of the Astronomer Royal George Airy, in 1864. Portrait: Wikimedia Commons "Edward J Routh.jpg", public domain (low resolution, 255 x 326).</aside>
+  </section>
+
+  <section class="dense">
+    <h3>Who was Hurwitz?</h3>
+    <div class="cols" style="grid-template-columns:200px minmax(0,1fr);align-items:start">
+      <figure>
+        <img src="figures/Hurwitz.jpg" style="max-height:240px;margin:0" alt="Black-and-white photograph of Adolf Hurwitz as a young man, with thick dark hair, round wire-rimmed glasses and a moustache.">
+        <figcaption class="small muted">Adolf Hurwitz (1859–1919)</figcaption>
+      </figure>
+      <ul class="timeline">
+        <li><b>1859</b> Born in Hildesheim, Germany, on 26 March.</li>
+        <li><b>1877–1881</b> Studies in Munich and Berlin (Kummer, Weierstrass, Kronecker); PhD in Leipzig under Felix Klein.</li>
+        <li><b>1884</b> Professor at Königsberg, where he teaches the young Hilbert and Minkowski.</li>
+        <li><b>1892</b> Chair at the Polytechnikum in Zürich (now ETH), succeeding Frobenius.</li>
+        <li><b>1895</b> His Zürich colleague, the engineer Aurel Stodola, asks when a polynomial has only roots with negative real part. Hurwitz's answer: when a sequence of determinants is positive, the test in this lecture.</li>
+        <li><b>1919</b> Dies in Zürich on 18 November.</li>
+      </ul>
+    </div>
+    <p class="small">Routh (1877) and Hurwitz (1895) found equivalent tests independently, hence the joint name.</p>
+    <p class="small muted">Find out more:
+      <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Hurwitz/" target="_blank" rel="noopener">MacTutor: Hurwitz</a> ·
+      <a href="https://en.wikipedia.org/wiki/Routh%E2%80%93Hurwitz_stability_criterion" target="_blank" rel="noopener">Wikipedia: Routh–Hurwitz criterion</a></p>
+    <aside class="notes">Optional slide. Checked against MacTutor (last updated August 2015), December 2026: born 26 March 1859, Hildesheim; Munich 1877 (Klein's lectures), Berlin 1877-78 (Kummer, Weierstrass, Kronecker), followed Klein to Leipzig, PhD 1881; habilitation Göttingen 1882; Königsberg from 1884, where he taught Hilbert and Minkowski; Zürich chair 1892, vacated by Frobenius; Stodola's question and the 1895 Mathematische Annalen paper "Über die Bedingungen, unter welchen eine Gleichung nur Wurzeln mit negativen reellen Theilen besitzt"; died 18 November 1919, Zürich. MacTutor does not say what Stodola needed it for (usually said to be turbine speed regulation) or that Routh's and Hurwitz's tests are equivalent; both are standard (see the Wikipedia link). Portrait: Wikimedia Commons "Adolf Hurwitz.jpg", unknown photographer, c. 1880-1890, public domain; resized to 500 px wide.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: machine learning -->
+<section class="dense">
+  <h3>Where this goes next: exploding and vanishing gradients</h3>
+  <div class="cols" style="grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:start">
+    <div>
+      <p>A recurrent neural network updates a hidden state, $\mathbf{h}_{k+1}=W\mathbf{h}_k+\dots$ (the linear RNN of Lecture 14). Training needs the gradient through $k$ steps, which contains $W^k$.</p>
+      <ul>
+        <li>Eigenvalues with $|\mu|>1$: gradients <strong>explode</strong> (discrete instability).</li>
+        <li>All $|\mu|<1$: gradients <strong>vanish</strong>, so the network forgets the distant past.</li>
+      </ul>
+      <p>Modern state-space models (S4, Mamba) build in stability by choosing $A$ with eigenvalues of negative real part, then sampling: $\mu=e^{\lambda h}$, exactly as on the "And for discrete systems?" slide.</p>
+    </div>
+    <figure>
+      <img src="figures/svg/LSL18-grad.svg" style="max-height:420px" alt="Log-scale plot of the size of W to the k times v against k from 0 to 50. With spectral radius 1.1 it grows to about 100; with spectral radius 1 it stays at 1; with spectral radius 0.9 it falls to about 0.005.">
+      <figcaption class="small muted">$W=\rho\times$(rotation), so $\|W^k\mathbf{v}\|=\rho^k\|\mathbf{v}\|$.</figcaption>
+    </figure>
+  </div>
+  <aside class="notes">Optional, non-examinable. Pascanu, Mikolov and Bengio (2013), "On the difficulty of training recurrent neural networks", analyse exploding and vanishing gradients through the spectral radius of $W$. Mamba parametrises $A=-\exp(\cdot)$ so its eigenvalues are negative, then discretises.</aside>
+</section>
+
+<!-- ===================================================== NEW: quick check -->
+<section class="dense">
+  <div class="box check">
+    <span class="box-title">Quick check (5 minutes)</span>
+    <p>(a) Use the Hurwitz matrix to decide whether $\ \chi_A(t)=t^3+2t^2+3t+1\ $ gives an asymptotically stable system.</p>
+    <p>(b) Repeat for $\ \chi_A(t)=t^3+t^2+2t+3$.</p>
+    <p>(c) Is $\ \dot{\mathbf{x}}=A\mathbf{x}\ $ with $\ A=\begin{bmatrix}-1&4\\-1&-1\end{bmatrix}\ $ asymptotically stable? (Use the quadratic note.)</p>
+    <p>(d) True or false: if every coefficient of $\chi_A$ is positive, the system is asymptotically stable.</p>
+  </div>
+  <div class="fragment">
+    <p><strong>Answers.</strong>
+    (a) $H=\begin{bmatrix}2&1&0\\1&3&0\\0&2&1\end{bmatrix}$: $H_1=2,\ H_2=5,\ H_3=5$. All positive: a.&nbsp;stable.
+    (b) $H_2=\begin{vmatrix}1&3\\1&2\end{vmatrix}=-1<0$: not a.&nbsp;stable (two roots have real part about $+0.14$).
+    (c) $\chi_A(t)=t^2+2t+5$, $a=2>0$, $b=5>0$: yes ($\lambda=-1\pm2i$).
+    (d) False: (b) is a counterexample. Positive coefficients are necessary, not sufficient.</p>
+  </div>
+  <aside class="notes">Checked with sympy (minors and numerical roots). None of these is on Problem Sheet 8.</aside>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes</h3>
+  <div class="cols even" style="align-items:start">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Building $H$ with the coefficients in the wrong places: row 1 is $a_1,a_3,a_5,\dots$, row 2 is $1,a_2,a_4,\dots$, and each later pair of rows shifts one place right.</li>
+        <li>Forgetting that $a_i=0$ for $i>n$.</li>
+        <li>Applying the test to $\det(A-tI)$ when $n$ is odd: make $\chi_A$ monic (leading coefficient $+1$) first.</li>
+        <li>Concluding a.&nbsp;stable from positive coefficients alone.</li>
+        <li>Calling a repeated eigenvalue $\pm i\omega$ unstable without checking its Jordan blocks.</li>
+      </ul>
+    </div>
+    <div class="box check">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>$H_n=a_nH_{n-1}$, so the last minor is quick.</li>
+        <li>For $n=2$: a.&nbsp;stable iff $\mathrm{tr}\,A<0$ and $\det A>0$.</li>
+        <li>The sum of the eigenvalues is $-a_1=\mathrm{tr}\,A$; their product is $(-1)^na_n=\det A$.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 18 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>introduction to stability</li>
+        <li>Routh-Hurwitz stability criteria</li>
+      </ul>
+    </li>
+    <li>After this lecture you should
+      <ul>
+        <li>be able to determine stability properties of both discrete and continuous systems</li>
+        <li>be able to use the Routh-Hurwitz criteria to determine whether a matrix has all eigenvalues with strictly negative real parts</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 8, Stability Q1–Q2</p>
+  <aside class="notes">Review unchanged (word for word). The discrete case is covered by the NEW "And for discrete systems?" slide only; see agent-notes.</aside>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]   // named colour: MathJax reads '#' as a parameter and splits options on commas
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
 </html>

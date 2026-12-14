@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<!--
+  NEW deck (December 2026): the z-transform. Written at the module leader's request ("example heavy and theory
+  light with possible link to laplace transforms"). It is an unnumbered INTERMISSION between Lecture 13 and
+  Lecture 14, which uses z-transforms (module leader decision 2026-12-14: the module keeps 20 numbered lectures).
+  From 2026-12-11 to 2026-12-14 this deck was numbered Lecture 14, with the later lectures shifted to 15-21;
+  that numbering has been undone. Examples are numbered Z.1-Z.8.
+  Agent-notes recorded that z-transforms were not taught anywhere in the slides before LSL14.
+  The whole deck is new material.
+  Learning outcomes: none are added. The review slide lists what was covered and points to the existing Lecture 14
+  outcome (quoted word for word), which this lecture prepares for.
+  Notation matches the restyled LSL14: \mathcal{Z}[.], \mathcal{Z}^{-1}[.], bars for transforms, \delta_{k,r}
+  (Kronecker delta) and \theta(k) (discrete unit step).
+  Every example checked with sympy (transforms by summing the series numerically at z = 5; inverses by series
+  expansion in 1/z; solutions against direct iteration). Worked examples and the quick check avoid the questions on
+  the Laplace and z-transform revision sheet (Q3-Q5), which are the practice for this lecture.
+  History: the z-transform is not named after a person, so there is no portrait slide (lab rule); a short
+  "where it came from" box on the Laplace slide uses facts checked against Wikipedia (Z-transform; Generating function).
+  Figures: LSLZ-poles.svg, LSLZ-fib.svg, LSLZ-map.svg. Figure script: ../scripts/makefigs_lslz.py
+-->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <title>Linear Systems, Intermission: The z-transform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ls-teaching.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<section class="title-slide">
+  <h1>Linear Systems</h1>
+  <p class="module-code">MATH30451</p>
+  <p class="lecture">Intermission: The $z$-transform</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">New intermission deck, December 2026 (between Lectures 13 and 14). Mostly worked examples. It sets up everything Lecture 14 uses: the shift rule, the delta and step transforms, inversion by partial fractions, and z(zI-A)^{-1} as the transform of A^k.</aside>
+</section>
+
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Intermission</h2>
+  <ul class="agenda">
+    <li class="current">Definition and a table of transforms</li>
+    <li>Inverting: partial fractions</li>
+    <li>Solving difference equations</li>
+    <li>The link with Laplace transforms</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Motivation and definition -->
+<section>
+  <h3>Why a new transform?</h3>
+  <p>Laplace transforms turn an ODE into algebra: $\ \mathcal{L}\!\left[\dfrac{\mathrm{d}x}{\mathrm{d}t}\right] = s\bar{x}(s)-x_0$.</p>
+  <p>For a <em>difference</em> equation such as $\ x_{k+1}=3x_k+2\ $ we want a transform that turns the <em>shift</em> $x_k\mapsto x_{k+1}$ into algebra.</p>
+  <div class="box definition fragment">
+    <span class="box-title">Definition</span>
+    <p>The <em>$z$-transform</em> of a sequence $x_0,x_1,x_2,\ldots$ is</p>
+    \[ \answer{\bar{x}(z) = \mathcal{Z}[x_k] = \sum_{k=0}^{\infty} x_k\,z^{-k} = x_0+\frac{x_1}{z}+\frac{x_2}{z^2}+\cdots} \]
+    <p class="small">The series converges for $|z|$ large enough. For vectors, transform each entry: $\bar{\mathbf{x}}=\mathcal{Z}[\mathbf{x}_k]$.</p>
+  </div>
+  <p class="fragment">It is the Laplace integral $\int_0^\infty x(t)e^{-st}\,\mathrm{d}t$ with the integral replaced by a sum and $e^{-s}$ by $z^{-1}$.</p>
+  <aside class="notes">Theory is kept to a minimum: we never need the exact region of convergence beyond "|z| bigger than every pole". The sequence is read off from the coefficients of 1/z, 1/z^2, ...: this is how we will check answers.</aside>
+</section>
+
+<!-- ===================================================== First transforms -->
+<section>
+  <section>
+    <h3>Example Z.1: the first transforms</h3>
+    <div class="box example">
+      <span class="box-title">Example Z.1</span>
+      <p>Find $\mathcal{Z}[a^k]$, and hence $\mathcal{Z}[1]$ and $\mathcal{Z}[2^k-3(\tfrac12)^k]$.</p>
+    </div>
+    <p class="solution-label fragment">Solution</p>
+    <div class="fragment">
+      <p>A geometric series with ratio $a/z$:</p>
+      \[ \mathcal{Z}[a^k] = \sum_{k=0}^\infty \left(\frac{a}{z}\right)^k = \frac{1}{1-a/z} = \answer{\frac{z}{z-a}},\qquad |z|&gt;|a|. \]
+    </div>
+    <div class="fragment">
+      <p>$a=1$: $\ \mathcal{Z}[1]=\dfrac{z}{z-1}$. &nbsp;&nbsp; The transform is linear, so</p>
+      \[ \mathcal{Z}[2^k-3(\tfrac12)^k] = \frac{z}{z-2}-\frac{3z}{z-\tfrac12}. \]
+    </div>
+    <aside class="notes">Compare L[e^{at}] = 1/(s-a). The extra z on top is the price of the sum starting at k = 0 with weight 1; it is why we divide by z before using partial fractions later.</aside>
+  </section>
+  <section>
+    <h3>Example Z.2: $k$ and $k\,a^{k-1}$</h3>
+    <div class="box example">
+      <span class="box-title">Example Z.2</span>
+      <p>Find $\mathcal{Z}[k\,a^{k-1}]$ and $\mathcal{Z}[k]$.</p>
+    </div>
+    <p class="solution-label fragment">Solution</p>
+    <div class="fragment">
+      <p>Differentiate $\ \displaystyle\sum_{k=0}^\infty a^k z^{-k} = \frac{z}{z-a}\ $ with respect to $a$:</p>
+      \[ \sum_{k=0}^\infty k\,a^{k-1} z^{-k} = \answer{\mathcal{Z}[k\,a^{k-1}] = \frac{z}{(z-a)^2}}. \]
+    </div>
+    <div class="fragment">
+      <p>Put $a=1$: $\quad \mathcal{Z}[k] = \dfrac{z}{(z-1)^2}$.</p>
+      <p class="small muted">Check: $\dfrac{z}{(z-1)^2} = \dfrac{1}{z}\left(1-\dfrac1z\right)^{-2} = \dfrac1z+\dfrac{2}{z^2}+\dfrac{3}{z^3}+\cdots$, so $x_k=k$. ✓</p>
+    </div>
+    <aside class="notes">Repeated poles give k a^{k-1}: the discrete version of t e^{at}, and the same pattern as the powers of a Jordan block in Lecture 7 (J^k has k lambda^{k-1} above the diagonal).</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Table and rules -->
+<section class="dense">
+  <h3>What we need: a short table and three rules</h3>
+  <div class="cols even" style="align-items:start">
+    <div>
+      <table class="compare">
+        <tr><th>$x_k$</th><th>$\bar{x}(z)=\mathcal{Z}[x_k]$</th></tr>
+        <tr><td>$\delta_{k,r}$</td><td>$z^{-r}$</td></tr>
+        <tr><td>$1$</td><td>$\dfrac{z}{z-1}$</td></tr>
+        <tr><td>$a^k$</td><td>$\dfrac{z}{z-a}$</td></tr>
+        <tr><td>$k$</td><td>$\dfrac{z}{(z-1)^2}$</td></tr>
+        <tr><td>$k\,a^{k-1}$</td><td>$\dfrac{z}{(z-a)^2}$</td></tr>
+      </table>
+      <p class="small">$\delta_{k,r}=1$ if $k=r$ and $0$ otherwise: the only term of the sum is $z^{-r}$.</p>
+    </div>
+    <div class="box key">
+      <span class="box-title">Rules</span>
+      <ul>
+        <li><b>Linearity:</b> $\mathcal{Z}[\alpha x_k+\beta y_k]=\alpha\bar{x}+\beta\bar{y}$; $\ \mathcal{Z}[A\mathbf{x}_k]=A\bar{\mathbf{x}}$.</li>
+        <li class="fragment"><b>Shift forward:</b> $\ \answer{\mathcal{Z}[x_{k+1}]=z\bar{x}-z\,x_0}$<br>
+          $\mathcal{Z}[x_{k+2}]=z^2\bar{x}-z^2x_0-z\,x_1$</li>
+        <li class="fragment"><b>Delay:</b> $\ \mathcal{Z}[x_{k-r}\,\theta(k-r)] = z^{-r}\bar{x}$,<br>
+          where $\theta(k)=1$ for $k\ge0$ and $0$ for $k&lt;0$.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="fragment small"><b>Why the shift rule:</b> $\ \displaystyle\sum_{k=0}^\infty x_{k+1}z^{-k} = z\sum_{j=1}^\infty x_j z^{-j} = z\,(\bar{x}-x_0)$. &nbsp; Compare $\mathcal{L}[\dot{x}]=s\bar{x}-x_0$: here the initial value is multiplied by $z$.</p>
+  <aside class="notes">This is all the theory Lecture 14 needs: the shift rule turns x_{k+1} = A x_k + f_k into algebra, and the delta and delay rules (with theta, the discrete unit step) are used there to invert z(zI-A)^{-1} and (zI-A)^{-1} f-bar.</aside>
+</section>
+
+<!-- ===================================================== Poles figure (NEW) -->
+<section>
+  <h3>Where the poles sit decides what the sequence does</h3>
+  <figure>
+    <img src="figures/svg/LSLZ-poles.svg" alt="Left: six poles marked in the complex z-plane, with the unit circle drawn. Right: the six matching sequences for k from 0 to 12. Poles 0.6 and -0.6 inside the circle give sequences that decay, the second alternating in sign; a complex pair of modulus 0.8 gives a decaying oscillation; the pole at 1 gives a constant sequence; poles 1.15 and -1.15 outside the circle give growing sequences, the second alternating." style="max-height:none">
+    <figcaption>$\dfrac{z}{z-p}\ \leftrightarrow\ p^k$. Inside the unit circle: decays. On it: neither decays nor grows. Outside: grows. Negative or complex $p$: oscillates.</figcaption>
+  </figure>
+  <aside class="notes">NEW figure, optional. Case 3 shows the real part of p^k for a complex pole pair (the sequence r^k cos(k theta) comes from the pair together). This is the discrete version of "Re s < 0 means stable" and links back to |lambda| < 1 in Lecture 9; the last section makes the link precise.</aside>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Intermission</h2>
+  <ul class="agenda">
+    <li class="done">Definition and a table of transforms</li>
+    <li class="current">Inverting: partial fractions</li>
+    <li>Solving difference equations</li>
+    <li>The link with Laplace transforms</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Inversion -->
+<section>
+  <section class="dense">
+    <h3>Inverting: divide by $z$ first</h3>
+    <div class="cols even" style="align-items:start">
+    <div class="box key">
+      <span class="box-title">Method</span>
+      <p>Every entry of the table has a $z$ on top. So to find $\mathcal{Z}^{-1}[\bar{x}]$:</p>
+      <ol>
+        <li>write down $\bar{x}/z$;</li>
+        <li>split $\bar{x}/z$ into partial fractions;</li>
+        <li>multiply back by $z$ and read each term off the table.</li>
+      </ol>
+    </div>
+    <div class="box example fragment">
+      <span class="box-title">Example Z.3</span>
+      <p>Find $x_k$ when $\ \bar{x}(z)=\dfrac{3z}{(z-1)(z+2)}$.</p>
+    </div>
+    </div>
+    <div class="fragment">
+      <p class="solution-label">Solution</p>
+      \[ \frac{\bar{x}}{z}=\frac{3}{(z-1)(z+2)} = \frac{1}{z-1}-\frac{1}{z+2}
+         \ \Rightarrow\ \bar{x}=\frac{z}{z-1}-\frac{z}{z+2}
+         \ \Rightarrow\ \answer{x_k = 1-(-2)^k}. \]
+      <p class="small muted">Check: $x_0=0$, $x_1=3$; and $\bar{x}=\dfrac{3}{z}\left(1-\dfrac1z+\cdots\right)$ starts $0+\dfrac{3}{z}+\cdots$ ✓</p>
+    </div>
+    <aside class="notes">If we did partial fractions on x-bar itself we would get 1/(z-1) and 1/(z+2), which are not in the table: they are delayed sequences (see the delay rule). Dividing by z avoids this.</aside>
+  </section>
+  <section class="dense">
+    <h3>Example Z.4: two more inverses</h3>
+    <div class="box example">
+      <span class="box-title">Example Z.4</span>
+      <p>Find $\ \text{(a)}\ \mathcal{Z}^{-1}\!\left[\dfrac{z^2}{(z-1)(z-\frac12)}\right]\ $ and $\ \text{(b)}\ \mathcal{Z}^{-1}\!\left[\dfrac{z}{(z-2)^2}\right]$.</p>
+    </div>
+    <div class="fragment">
+      <p class="solution-label">Solution</p>
+      <p>(a) $\ \dfrac{\bar{x}}{z}=\dfrac{z}{(z-1)(z-\frac12)}=\dfrac{2}{z-1}-\dfrac{1}{z-\frac12}$, so</p>
+      \[ \bar{x}=\frac{2z}{z-1}-\frac{z}{z-\frac12}\ \Rightarrow\ \answer{x_k=2-\left(\tfrac12\right)^k}\qquad(\to 2). \]
+    </div>
+    <div class="fragment">
+      <p>(b) A repeated pole: straight from the table with $a=2$,</p>
+      \[ \answer{x_k = k\,2^{k-1}}. \]
+    </div>
+    <p class="fragment small">In (a) the pole at $z=1$ gives the limit $2$ and the pole at $\tfrac12$ gives a decaying transient: compare the figure on the previous slide.</p>
+  </section>
+</section>
+
+<!-- ===================================================== Agenda 3 -->
+<section class="agenda-slide">
+  <h2>Intermission</h2>
+  <ul class="agenda">
+    <li class="done">Definition and a table of transforms</li>
+    <li class="done">Inverting: partial fractions</li>
+    <li class="current">Solving difference equations</li>
+    <li>The link with Laplace transforms</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Example Z.5: first order -->
+<section>
+  <h3>Example Z.5: a first-order equation</h3>
+  <div class="box example">
+    <span class="box-title">Example Z.5</span>
+    <p>Solve $\ x_{k+1}=3x_k+2,\ \ x_0=1$.</p>
+  </div>
+  <p class="solution-label fragment">Solution</p>
+  <div class="fragment">
+    <p>Transform both sides (shift rule; $\mathcal{Z}[2]=\frac{2z}{z-1}$):</p>
+    \[ z\bar{x}-z = 3\bar{x}+\frac{2z}{z-1}\quad\Rightarrow\quad (z-3)\bar{x} = z+\frac{2z}{z-1} = \frac{z(z+1)}{z-1}. \]
+  </div>
+  <div class="fragment">
+    \[ \frac{\bar{x}}{z} = \frac{z+1}{(z-1)(z-3)} = \frac{2}{z-3}-\frac{1}{z-1}
+       \quad\Rightarrow\quad \answer{x_k = 2\cdot3^k-1}. \]
+  </div>
+  <p class="fragment small muted">Check by iterating: $1,\ 5,\ 17,\ 53,\ 161,\ldots$ and $2\cdot3^k-1$ gives $1,\ 5,\ 17,\ 53,\ 161$ ✓. &nbsp; The same answer as complementary function ($C\,3^k$) plus particular solution ($-1$).</p>
+  <aside class="notes">Point out the three steps: transform, solve the algebra for x-bar, invert. The transform method puts the initial condition in automatically, so there is no constant to find at the end.</aside>
+</section>
+
+<!-- ===================================================== Example Z.6: Fibonacci -->
+<section>
+  <section>
+    <h3>Example Z.6: the Fibonacci numbers</h3>
+    <div class="box example">
+      <span class="box-title">Example Z.6</span>
+      <p>Solve $\ F_{k+2}=F_{k+1}+F_k,\ \ F_0=0,\ F_1=1\ $ (so $0,1,1,2,3,5,8,13,\ldots$).</p>
+    </div>
+    <p class="solution-label fragment">Solution</p>
+    <div class="fragment">
+      <p>Shift rule twice:</p>
+      \[ \left(z^2\bar{F}-0-z\right) = \left(z\bar{F}-0\right)+\bar{F}
+         \quad\Rightarrow\quad \bar{F} = \frac{z}{z^2-z-1} = \frac{z}{(z-\varphi)(z-\psi)}, \]
+      <p>where $\ \varphi=\tfrac{1+\sqrt5}{2}\approx1.618,\ \ \psi=\tfrac{1-\sqrt5}{2}\approx-0.618\ $ and $\varphi-\psi=\sqrt5$.</p>
+    </div>
+    <div class="fragment">
+      \[ \frac{\bar{F}}{z} = \frac{1}{\sqrt5}\left(\frac{1}{z-\varphi}-\frac{1}{z-\psi}\right)
+         \quad\Rightarrow\quad \answer{F_k=\frac{\varphi^k-\psi^k}{\sqrt5}}. \]
+    </div>
+    <aside class="notes">This is Binet's formula. A surprise worth pausing on: irrational numbers combine to give integers every time.</aside>
+  </section>
+  <section>
+    <h3>Example Z.6: what the formula says</h3>
+    <div class="cols" style="grid-template-columns:1.3fr 1fr">
+      <figure>
+        <img src="figures/svg/LSLZ-fib.svg" alt="Fibonacci numbers F_k for k from 1 to 20 plotted as dots on a logarithmic vertical axis, lying on the straight line phi to the power k over root 5." style="max-height:none">
+        <figcaption>$F_k$ and $\varphi^k/\sqrt5$ on a log scale: a straight line.</figcaption>
+      </figure>
+      <div>
+        <p>One pole outside the unit circle ($\varphi$), one inside ($|\psi|&lt;1$).</p>
+        <p class="fragment">So $\psi^k\to0$ and $\ F_k\approx\dfrac{\varphi^k}{\sqrt5}$: in fact $F_k$ is the nearest integer to $\varphi^k/\sqrt5$.</p>
+        <p class="fragment">Ratios of neighbours tend to the <em>golden ratio</em>: $\ \dfrac{F_{k+1}}{F_k}\to\varphi$. <span class="small muted">($\tfrac{21}{13}\approx1.615$, $\tfrac{34}{21}\approx1.619$.)</span></p>
+      </div>
+    </div>
+    <aside class="notes">NEW figure, optional. The dominant pole decides the long-term behaviour: the same idea as the dominant eigenvalue in the Markov lectures (10, 11). Nearest-integer claim holds for all k >= 0 because |psi^k / sqrt5| < 1/2.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Example Z.7: delayed impulse -->
+<section>
+  <h3>Example Z.7: a delayed kick</h3>
+  <div class="box example">
+    <span class="box-title">Example Z.7</span>
+    <p>Solve $\ x_{k+1}=\tfrac12x_k+\delta_{k,2},\ \ x_0=4$. &nbsp;<span class="small muted">(A tank losing half its contents each day, topped up by 1 unit on day 2.)</span></p>
+  </div>
+  <p class="solution-label fragment">Solution</p>
+  <div class="fragment">
+    \[ z\bar{x}-4z=\tfrac12\bar{x}+z^{-2}\quad\Rightarrow\quad \bar{x}=\frac{4z}{z-\frac12}+z^{-3}\cdot\frac{z}{z-\frac12}. \]
+  </div>
+  <div class="fragment">
+    <p>The first term is $4(\tfrac12)^k$. The second is $(\tfrac12)^k$ <em>delayed by 3 steps</em>:</p>
+    \[ \answer{x_k = 4\left(\tfrac12\right)^k + \left(\tfrac12\right)^{k-3}\theta(k-3)}. \]
+  </div>
+  <p class="fragment small muted">Check: iterating gives $4,\ 2,\ 1,\ 1.5,\ 0.75,\ldots$; the formula gives $x_3=0.5+1=1.5$, $x_4=0.25+0.5=0.75$ ✓. The kick at step 2 first shows in $x_3$.</p>
+  <aside class="notes">This is exactly the delay rule used in Lecture 14 to turn a sum over r with theta(k-r-1) into a finite sum. Students often put the delay at 2 rather than 3: the extra z^{-1} comes from dividing z/(z - 1/2) by z.</aside>
+</section>
+
+<!-- ===================================================== Example Z.8: a system -->
+<section class="dense">
+  <h3>Example Z.8: a system, and a preview of Lecture 14</h3>
+  <div class="box example">
+    <span class="box-title">Example Z.8</span>
+    <p>Solve $\ \mathbf{x}_{k+1}=A\mathbf{x}_k$, $\ A=\begin{pmatrix}0&amp;1\\-2&amp;3\end{pmatrix}$, $\ \mathbf{x}_0=\begin{pmatrix}1\\0\end{pmatrix}$.</p>
+  </div>
+  <div class="fragment">
+    <p class="solution-label">Solution</p>
+    <p>$z\bar{\mathbf{x}}-z\mathbf{x}_0=A\bar{\mathbf{x}}\ \Rightarrow\ \bar{\mathbf{x}}=(zI-A)^{-1}z\,\mathbf{x}_0$, &nbsp; with $\det(zI-A)=z^2-3z+2=(z-1)(z-2)$:</p>
+    \[ \bar{\mathbf{x}} = \frac{z}{(z-1)(z-2)}\begin{pmatrix}z-3&amp;1\\-2&amp;z\end{pmatrix}\begin{pmatrix}1\\0\end{pmatrix}
+       = \frac{z}{(z-1)(z-2)}\begin{pmatrix}z-3\\-2\end{pmatrix}. \]
+  </div>
+  <div class="fragment">
+    <p>Partial fractions entry by entry: $\ \dfrac{z-3}{(z-1)(z-2)}=\dfrac{2}{z-1}-\dfrac{1}{z-2},\ \ \dfrac{-2}{(z-1)(z-2)}=\dfrac{2}{z-1}-\dfrac{2}{z-2}$, so</p>
+    \[ \answer{\mathbf{x}_k=\begin{pmatrix}2-2^k\\ 2-2^{k+1}\end{pmatrix}}\qquad\text{check: } \mathbf{x}_1=A\mathbf{x}_0=\begin{pmatrix}0\\-2\end{pmatrix}\ ✓ \]
+  </div>
+  <p class="fragment">Since also $\mathbf{x}_k=A^k\mathbf{x}_0$ for every $\mathbf{x}_0$: $\quad\answer{\mathcal{Z}^{-1}\left[z\,(zI-A)^{-1}\right]=A^k}$, the poles are the eigenvalues $1,2$ of $A$.</p>
+  <aside class="notes">The boxed identity is the starting point of Lecture 14, and the analogue of L^{-1}[(sI-A)^{-1}] = e^{At} from Lecture 7/12. Compare with Lecture 9, where A^k came from the Jordan form.</aside>
+</section>
+
+<!-- ===================================================== Agenda 4 -->
+<section class="agenda-slide">
+  <h2>Intermission</h2>
+  <ul class="agenda">
+    <li class="done">Definition and a table of transforms</li>
+    <li class="done">Inverting: partial fractions</li>
+    <li class="done">Solving difference equations</li>
+    <li class="current">The link with Laplace transforms</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Laplace link -->
+<section>
+  <section class="denser">
+    <h3>Laplace and $z$ side by side</h3>
+    <table class="compare">
+      <tr><th></th><th>Laplace (continuous time)</th><th>$z$-transform (discrete time)</th></tr>
+      <tr><td>definition</td><td>$\bar{x}(s)=\int_0^\infty x(t)\,e^{-st}\,\mathrm{d}t$</td><td>$\bar{x}(z)=\sum_{k\ge0} x_k\,z^{-k}$</td></tr>
+      <tr><td>exponential</td><td>$e^{\lambda t}\ \leftrightarrow\ \dfrac{1}{s-\lambda}$</td><td>$a^k\ \leftrightarrow\ \dfrac{z}{z-a}$</td></tr>
+      <tr><td>repeated pole</td><td>$t\,e^{\lambda t}\ \leftrightarrow\ \dfrac{1}{(s-\lambda)^2}$</td><td>$k\,a^{k-1}\ \leftrightarrow\ \dfrac{z}{(z-a)^2}$</td></tr>
+      <tr><td>shift / derivative</td><td>$\dot{x}\ \leftrightarrow\ s\bar{x}-x_0$</td><td>$x_{k+1}\ \leftrightarrow\ z\bar{x}-z\,x_0$</td></tr>
+      <tr><td>delay</td><td>$x(t-a)u(t-a)\ \leftrightarrow\ e^{-as}\bar{x}$</td><td>$x_{k-r}\theta(k-r)\ \leftrightarrow\ z^{-r}\bar{x}$</td></tr>
+      <tr><td>systems</td><td>$\mathcal{L}^{-1}[(sI-A)^{-1}]=e^{At}$</td><td>$\mathcal{Z}^{-1}[z(zI-A)^{-1}]=A^k$</td></tr>
+      <tr><td>stable when</td><td>poles have $\mathrm{Re}\,s&lt;0$</td><td>poles have $|z|&lt;1$</td></tr>
+    </table>
+    <p class="fragment"><b>Sampling makes the link:</b> take $x(t)=e^{\lambda t}$ at $t=0,T,2T,\ldots$: $\ x_k=e^{\lambda kT}=(e^{\lambda T})^k$. The Laplace pole $s=\lambda$ becomes the $z$ pole $\ \answer{z=e^{\lambda T}}$.</p>
+    <div class="box key small">
+      <span class="box-title">Where it came from</span>
+      <p>The idea goes back to generating functions, introduced by de Moivre in 1730 to solve linear recurrences, and was known to Laplace. It was reintroduced in 1947 by W.&nbsp;Hurewicz and others for sampled-data control systems used with radar, and named "the $z$-transform" by Ragazzini and Zadeh at Columbia University in 1952. It is now the standard tool for designing digital filters.</p>
+    </div>
+    <aside class="notes">Laplace transforms are taught in year 2 (module leader), so the left column is revision. The delay row uses the step u(t-a) as on the revision sheet.</aside>
+  </section>
+  <section>
+    <h3>$z=e^{sT}$ maps the stable half-plane into the unit disc</h3>
+    <figure>
+      <img src="figures/svg/LSLZ-map.svg" alt="Left: the s-plane with the left half-plane shaded and poles marked; right: the z-plane with the unit disc shaded and the same poles mapped by z = e to the power sT. Poles with negative real part land inside the unit circle, poles on the imaginary axis land on the circle, and poles with positive real part land outside. Vertical lines of constant real part map to circles." style="max-height:none">
+      <figcaption>$|e^{sT}|=e^{T\,\mathrm{Re}\,s}$: $\ \mathrm{Re}\,s&lt;0 \iff |z|&lt;1$. Vertical lines $\mathrm{Re}\,s=\sigma$ (dashed, dotted) become circles of radius $e^{\sigma T}$. Here $T=1$.</figcaption>
+    </figure>
+    <aside class="notes">NEW figure, optional. This is why "Re lambda < 0" (ODEs) and "|lambda| < 1" (difference equations) are the same condition seen through sampling; it returns in the stability lectures. History checked against Wikipedia (Z-transform, History; Generating function, History), December 2026. The z-transform is not named after a person, so there is no portrait slide.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Quick check (NEW) -->
+<section>
+  <h3>Quick check</h3>
+  <div class="box check">
+    <span class="box-title">Quick check (4 minutes)</span>
+    <ol>
+      <li>Write down $\mathcal{Z}\left[(-1)^k+k\right]$.</li>
+      <li>Solve $\ x_{k+1}=2x_k+1,\ \ x_0=0$, using $z$-transforms.</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p class="solution-label">Answers</p>
+    <ol>
+      <li>$\dfrac{z}{z+1}+\dfrac{z}{(z-1)^2}$.</li>
+      <li>$z\bar{x}=2\bar{x}+\dfrac{z}{z-1}\Rightarrow \dfrac{\bar{x}}{z}=\dfrac{1}{(z-1)(z-2)}=\dfrac{1}{z-2}-\dfrac{1}{z-1}\Rightarrow \answer{x_k=2^k-1}$ &nbsp;<span class="small muted">($0,1,3,7,\ldots$ ✓)</span></li>
+    </ol>
+  </div>
+  <aside class="notes">NEW, optional. Not taken from the revision sheet.</aside>
+</section>
+
+<!-- ===================================================== Common mistakes (NEW) -->
+<section>
+  <h3>Common mistakes</h3>
+  <div class="cols even" style="align-items:start">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Shift rule with $-x_0$ (the Laplace version) instead of $-z\,x_0$.</li>
+        <li>Partial fractions on $\bar{x}$ instead of $\bar{x}/z$: terms like $\frac{1}{z-a}$ are not in the table.</li>
+        <li>Delays off by one: $z^{-r}\cdot\frac{z}{z-a}$ is $a^{k-r}\theta(k-r)$, so $\frac{1}{z-a}$ is a delay of one step.</li>
+        <li>Mixing the stability tests: $|z|&lt;1$ here, $\mathrm{Re}\,s&lt;0$ for Laplace.</li>
+      </ul>
+    </div>
+    <div class="box check">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>$k=0$ must give $x_0$.</li>
+        <li>Iterate two or three steps by hand and compare.</li>
+        <li>Expand $\bar{x}$ in powers of $1/z$: the coefficients are $x_0,x_1,x_2,\ldots$</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">NEW, optional.</aside>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Intermission Review</h2>
+  <ul>
+    <li>In this intermission we covered
+      <ul>
+        <li>the $z$-transform and a short table of transforms</li>
+        <li>inverting by partial fractions</li>
+        <li>solving difference equations, including systems</li>
+        <li>the link with Laplace transforms</li>
+      </ul>
+    </li>
+    <li>This intermission prepares for Lecture 14, after which you should
+      <ul>
+        <li>be able to solve systems of inhomogeneous difference equations</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Laplace and $z$-transform revision sheet, Q3–Q5</p>
+  <aside class="notes">No new learning outcome is stated: the second item quotes the Lecture 14 review word for word. This intermission has no outcomes of its own; any wording is for the module leader (learning outcomes are fixed without formal permission).</aside>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]   // named colour: MathJax reads '#' as a parameter and splits options on commas
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
+</body>
+</html>

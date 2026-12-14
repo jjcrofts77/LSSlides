@@ -1,475 +1,387 @@
 <!DOCTYPE html>
-<html>
+<!--
+  Restyled Lecture 4 (Jordan normal form; generalised eigenvectors; the 2x2 case), December 2026, pilot format.
+  New teaching material is marked NEW; every NEW slide is optional and can be skipped (handbook content unchanged).
+  Original backed up; also in Dropbox version history.
+  Also fixes: v3 CSS with v4 JS, Reveal.initialize twice, KaTeX ("latest", CDN), \color{white} boxes, <font> tags,
+  absolutely positioned image.
+
+  Corrections (please check):
+    1. Figure Ex4p4.png labelled the vector (1,1) as v, but Ex 4.4 chooses v = (1,0)^T (and (1,1) lies IN the
+       eigenspace, so it cannot be the generalised eigenvector). Redrawn as figures/svg/LSL4-ex4.svg with
+       v = (1,0)^T and u = (A-5I)v = (-1,-1)^T. The original PNG is kept in figures/.
+    2. Ex 4.4 never states J or checks P^{-1}AP = J (step 4 of the recipe); added: P^{-1}AP = [5 1; 0 5].
+    3. Typos: "upto", "generlised", "satisfes", \mathbf{u_1}; agenda "Examples"/"Example" made consistent.
+  History: Camille Jordan is in Lecture 2 (first appearance of the JNF); a pointer is added here.
+  NEW: critical damping as a Jordan block (spring-mass link back to Lecture 1); quick check (avoids PS3); common mistakes.
+  Every example re-checked with sympy (Ex 4.3 eigenvalues, row reduction, eigenspace, JNF; Ex 4.4 P^{-1}AP).
+  Figure script: ../scripts/makefigs_lsl4.py
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Linear Systems, Lecture 4: The Jordan normal form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ls-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<section>
-		<h1>Linear Systems</h1>
-		<h2>Lecture 4</h2>
-		<p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-		<p style="color: #00FF00">Nottingham Trent University</p>
-    </section>
-	  <!-- ################################################### -->
-      <!-- ################################################### -->
-	<section align="left">
-		<h1>Linear Systems L4</h1>
-		<br>
-		<ul>
-			<span style="color: #00FF00"> 
-			<li>Introduction to Jordan normal forms</li>
-			</span>
-			<br>
-			<li>The 2 by 2 case</li>
-			<br>
-			<li>Examples</li><br>			
-		</ul>
-	</section>		
-			
-	<section>
-		<section  align="left">					
-			<h2>Similarity transformations and the Jordan normal form (JNF)</h2>					
-					
-			<p>The <em>Jordan matrix</em> (or block) $\displaystyle J_{n_i}(\lambda)$ is the $n_i\times n_i$ matrix with $\lambda$
-			on the diagonal and ones directly above the diagonal, <em>i.e.</em></p>
-			
-			\[
-			J_{n_i}(\lambda) = \begin{bmatrix}\lambda&1&0&\cdots &0\\ 0&\lambda&1&&0\\
-			\vdots&\ddots&\ddots&\ddots&\\0&&&&1\\0&\cdots&&0&\lambda\end{bmatrix}\in\mathbb{R}^{n_i\times n_i}	
-			\]			
-			
-			<br>
-			<span class="fragment fade-in">
-			<h3>Example 4.1</h3>
-			\[
-			 J_2(1) = \begin{bmatrix}1&1\\0&1\end{bmatrix} \quad J_3(-2) = \begin{bmatrix}-2&1&0\\0&-2&1\\0&0&-2\end{bmatrix}\quad\text{and}\quad J_1(3) = \begin{bmatrix}3\end{bmatrix}
-			\]
-			</span>
-		</section>
-		
-		<section  align="left">	
-		<p>We say that a matrix is in <em>Jordan normal form</em> (JNF) if it is a <em>block diagonal</em> matrix where the blocks are 
-		Jordan blocks, that is</p>
-		\[
-		 J = \begin{bmatrix}J_{n_1}(\lambda_1)&&&\\&J_{n_2}(\lambda_2)&&\\&&\ddots&\\&&&J_{n_k}(\lambda_k)\end{bmatrix}\in\mathbb{R}^{n\times n}\quad\text{with}\quad n_1+n_2+\cdots +n_k=n
-		\]
-		
-		<br>
-		<span class="fragment fade-in">
-		<h3>Note</h3>
-		<p>Diagonal matrices are in JNF since we are allowed 1 by 1 blocks</p>
-		</span>
-		
-		<span class="fragment fade-in">
-	
-		<h3>Example 4.2</h3>
-		\[
-		 \begin{bmatrix}3&0&0\\0&-2&1\\0&0&-2\end{bmatrix} = \begin{bmatrix}J_1(3)&\\&J_2(-2)\end{bmatrix}\qquad \begin{bmatrix}4&0\\0&5\end{bmatrix}=\begin{bmatrix}J_1(4)&\\&J_1(5)\end{bmatrix}
-		\]
-		</span>
-		</section>
-								
-		<section  align="left">	
-						
-			<p>Importantly every matrix $\displaystyle A\in\mathbb{R}^{n\times n}$ is similar to a Jordan matrix $J$, that is</p>
-			\[
-			 A = PJP^{-1}
-			\]
-			<p>For some invertible matrix $P$</p>
-					
-			<font size=5>		
-			<span class="fragment fade-in">					
-			<h3>Note</h3>
-			
-			<ol>
-				<li>The matrix $J$ is unique upto a reordering of the blocks</li>
-				<li class="fragment fade-in">$J$ and $A$ have the same characteristic and minimal polynomials</li>
-				<li class="fragment fade-in">The diagonal entries of $J$ are the eigenvalues of $A$</li>
-				<li class="fragment fade-in">The number of times $\lambda$ occurs on the diagonal of $J$ equals the AM of $\lambda$</li>
-				<li class="fragment fade-in">The size of the largest Jordan block containing $\lambda$ is equal to the number of times the factor $(t-\lambda)$ appears in $m_A(t)$</li>
-				<span class="fragment fade-in">
-				<li>If the factor $(t-\lambda)$ appears in the minimal polynomial with multiplicity $m$, then we define the <em>generalised eigenspace</em> as 
-				<br><br>
-				\[
-				\color{red}{\boxed{\color{white}{
-				 \mathrm{Ker}\left[(A-\lambda I_n)^m\right] = \Biggl \{\mathbf{u}\in \mathbb{R}^{n}:(A-\lambda I_n)^m\mathbf{u}=0\Biggr \}
-				 }}}
-				\]
-				</span>
-			</ol>			
-			</font>
-		</section>			
-				
-	</section>		
+<section class="title-slide">
+  <h1>Linear Systems</h1>
+  <p class="module-code">MATH30451</p>
+  <p class="lecture">Lecture 4: The Jordan normal form</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">The NEW slides (critical damping, quick check, common mistakes) are optional.</aside>
+</section>
 
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 4</h2>
+  <ul class="agenda">
+    <li class="current">Introduction to Jordan normal forms</li>
+    <li>The 2 by 2 case</li>
+    <li>An example</li>
+  </ul>
+</section>
 
-	<section>
-		<section align="left">
-		<h2>Motivating generalised eigenspaces</h2>
-		<p>Suppose we have a 2 by 2 matrix</p>
-		\[
-		 A=PJP^{-1}
-		\]
-		<p>where the matrix $J$ is of the form</p>
-		\[
-		 J = \begin{bmatrix}\lambda&1\\0&\lambda\end{bmatrix}
-		\]
-		<p>In this case we know that $A$ has eigenvalue $\lambda$ with AM=2 and GM=1</p>
-		
-		<span class="fragment fade-in">
-		<p>Suppose that $P=\begin{bmatrix}\mathbf{u}_1&\mathbf{u}_2\end{bmatrix}$ then we can write</p>
-		\[
-		 \begin{align*}
-		  A=PJP^{-1}\implies AP=PJ &\implies A\begin{bmatrix}\mathbf{u}_1&\mathbf{u}_2\end{bmatrix} = \begin{bmatrix}\mathbf{u}_1&\mathbf{u}_2\end{bmatrix}J\\
-		  &\implies \begin{bmatrix}A\mathbf{u}_1&A\mathbf{u}_2\end{bmatrix} = \begin{bmatrix}\mathbf{u}_1&\mathbf{u}_2\end{bmatrix}\begin{bmatrix}\lambda&1\\0&\lambda\end{bmatrix}\\
-		  &\implies \begin{bmatrix}A\mathbf{u}_1&A\mathbf{u}_2\end{bmatrix} = \begin{bmatrix}\lambda\mathbf{u}_1&\mathbf{u}_1+\lambda\mathbf{u}_2\end{bmatrix}
-		 \end{align*}
-		\]
-		</span>
-		</section>	
-		
-		<section align="left">
-		<p>The columns in the matrix equation </p>
-		\[
-		\begin{bmatrix}A\mathbf{u}_1&A\mathbf{u}_2\end{bmatrix} = \begin{bmatrix}\lambda\mathbf{u}_1&\mathbf{u}_1+\lambda\mathbf{u}_2\end{bmatrix}
-		\]		
-		<p>must be equal and so </p>
-		\[
-		 \begin{align*}
-		  A\mathbf{u}_1 =\lambda \mathbf{u}_1 &\implies (A-\lambda I_2)\mathbf{u}_1=0\\
-		  A\mathbf{u}_2 =\mathbf{u}_1+\lambda \mathbf{u}_2 &\implies	(A-\lambda I_2)\mathbf{u}_2 = \mathbf{u}_1	  
-		 \end{align*}
-		\]
-		<p>The first equation above is the usual eigenvalue-eigenvector equation for the vector $\mathbf{u}_1$</p>
-		
-		<span class="fragment fade-in">
-		<p>However, the equation for $\mathbf{u}_2$ is no longer an eigenvalue-eigenvector equation</p>
-		
-		<p>It is a generalised eigenvalue-eigenvector equation and we call the vector $\mathbf{u}_2$ a <em>generalised eigenvector</em></p>
-		</span>		
-		</section>	
-		
-		<section align="left">		
-		<p>Noting that </p>
-		\[
-		 (A-\lambda I_2)\mathbf{u}_2 = \mathbf{u_1}\implies (A-\lambda I_2)^2\mathbf{u}_2 = (A-\lambda I_2)\mathbf{u_1} = 0
-		\]
-		<p>we often solve instead</p>
-		\[
-		\color{red}{\boxed{\color{white}{
-		 \begin{align*}
-		  (A-\lambda I_2)\mathbf{u}_1 &= 0 \\
-		  (A-\lambda I_2)^2\mathbf{u}_2 &= 0
-		 \end{align*}
-		 }}}
-		\]
-		<span class="fragment fade-in">
-		<font size=5>
-		<h3>Note</h3>
-		<ol>
-			<li>Vectors that solve the second equation are called <em>generalised eigenvectors</em></li>
-			<li>The set of all such vectors, <em>i.e.</em>
-			\[
-			 \mathrm{Ker}\left[(A-\lambda I_2)^2\right] = \Biggl \{\mathbf{u}\in\mathbb{R}^2 : (A-\lambda I_2)^2\mathbf{u}=\mathbf{0}\Biggr \}
-			\]
-			is called the <em>generalised eigenspace</em></span>
-			</li>
-			<li class="fragment fade-in">For the two by two case above \[\mathrm{Ker}\left[(A-\lambda I_2)^2\right]=\mathbb{R}^2 \qquad\text{(Why?)}\]</li>			
-			<li class="fragment fade-in">Importantly \[\mathrm{Ker}\left[(A-\lambda I_2)\right]\subset \mathrm{Ker}\left[(A-\lambda I_2)^2\right]\]</li>
-		</ol>
-		</font>
-		</section>	
-	</section>			
-	
-	<section>
-		<section align="left">
-		<h3>Example 4.3</h3>
-		<p>Suppose $\displaystyle A = \begin{bmatrix}5&4&2&1\\0&1&-1&-1\\-1&-1&3&0\\1&1&-1&2\end{bmatrix}$</p>
-		
-		<p>It can be shown that $\lambda_1=1, \lambda_2=2$ and $\lambda_{3,4}=4$</p>
-		
-		<span class="fragment fade-in">
-		<p>We want to determine the GM of $\lambda=4$ and so we solve</p>
-		\[
-		 (A-4I_4)\mathbf{u}=\mathbf{0}
-		\]
-		<p>Row operations can be used to reduce $A-4I_4$ as follows (exercise)</p>
-		\[
-		 A-4I_4 = \begin{bmatrix}1&4&2&1\\0&-3&-1&-1\\-1&-1&-1&0\\1&1&-1&-2\end{bmatrix}\longrightarrow \begin{bmatrix}1&4&2&1\\0&1&1&1\\0&0&1&1\\0&0&0&0\end{bmatrix}
-		\]
-		<p class="fragment fade-in">It follows that the vector $\displaystyle \mathbf{u} = \begin{bmatrix}\alpha&0&-\alpha&\alpha\end{bmatrix}^T$</p>
-		</span>
-		</section>	
-		
-		<section align="left">		
-		<p> The eigenspace corresponding to $\lambda=4$ is given by </p>
-		\[
-		 \Biggl \{ \alpha\begin{bmatrix}1&0&-1&1\end{bmatrix}^T: \alpha\in\mathbb{R} \Biggr \}
-		\]
-		<p>so that the GM=1</p>
-		<span class="fragment fade-in">
-		<p>It follows that $A$ is <em>not</em> diagonalisable; however, it does have a JNF such that</p>
-		\[
-		A = P\begin{bmatrix}1&0&0&0\\0&2&0&0\\0&0&4&1\\0&0&0&4\end{bmatrix}P^{-1} = P\begin{bmatrix}J_1(1)&&\\&J_1(2)&\\&&J_2(4)\end{bmatrix}P^{-1}
-		\]
-		</span>
-		<span class="fragment fade-in">
-		<p>Also</p>
-		\[
-		 \chi_A(t)=m_A(t)=(t-1)(t-2)(t-4)^2
-		\]
-		</span>
-		<br>
-		<b class="fragment fade-in" style="color:#00FF00">In the lectures to come we shall learn how to compute the similarity transformation $P$ in the case of a general nondiagonalisable matrix $A$</b>
-		</section>					
-	</section>
+<!-- ===================================================== JNF intro (vertical stack) -->
+<section>
+  <section class="dense">
+    <h3>Jordan blocks</h3>
+    <div class="box definition">
+      <span class="box-title">Jordan block</span>
+      <p>The <em>Jordan block</em> $J_{n_i}(\lambda)$ is the $n_i\times n_i$ matrix with $\lambda$ on the diagonal and ones directly <strong>above</strong> the diagonal:</p>
+      \[ J_{n_i}(\lambda) = \begin{bmatrix}\lambda&1&0&\cdots &0\\ 0&\lambda&1&&0\\
+         \vdots&&\ddots&\ddots&\\0&&&\lambda&1\\0&\cdots&&0&\lambda\end{bmatrix}\in\mathbb{R}^{n_i\times n_i} \]
+    </div>
+    <div class="fragment box example">
+      <span class="box-title">Example 4.1</span>
+      \[ J_2(1) = \begin{bmatrix}1&1\\0&1\end{bmatrix}, \qquad J_3(-2) = \begin{bmatrix}-2&1&0\\0&-2&1\\0&0&-2\end{bmatrix}, \qquad J_1(3) = \begin{bmatrix}3\end{bmatrix} \]
+    </div>
+    <p class="small muted">Named after Camille Jordan: see his history slide in Lecture 2.</p>
+  </section>
 
-	<!-- ################################################### -->
-    <!-- ################################################### -->
-	<section align="left">
-		<h1>Linear Systems L4</h1>
-		<br>
-		<ul>			
-			<li>Introduction to Jordan normal forms</li>			
-			<br>
-			<span style="color: #00FF00"> 
-			<li>The 2 by 2 case</li>
-			</span>
-			<br>
-			<li>Examples</li><br>			
-		</ul>
-	</section>
-	<!-- ################################################### -->
-    <!-- ################################################### -->
+  <section>
+    <h3>Jordan normal form</h3>
+    <p>A matrix is in <em>Jordan normal form</em> (JNF) if it is <em>block diagonal</em> with Jordan blocks on the diagonal:</p>
+    \[ J = \begin{bmatrix}J_{n_1}(\lambda_1)&&&\\&J_{n_2}(\lambda_2)&&\\&&\ddots&\\&&&J_{n_k}(\lambda_k)\end{bmatrix}\in\mathbb{R}^{n\times n},\qquad n_1+n_2+\cdots +n_k=n \]
+    <p class="fragment"><strong>Note.</strong> Diagonal matrices are in JNF, since $1\times1$ blocks are allowed.</p>
+    <div class="fragment box example">
+      <span class="box-title">Example 4.2</span>
+      \[ \begin{bmatrix}3&0&0\\0&-2&1\\0&0&-2\end{bmatrix} = \begin{bmatrix}J_1(3)&\\&J_2(-2)\end{bmatrix},\qquad \begin{bmatrix}4&0\\0&5\end{bmatrix}=\begin{bmatrix}J_1(4)&\\&J_1(5)\end{bmatrix} \]
+    </div>
+  </section>
 
-	<section>
-		<section align="left">
-		<h2>Finding the JNF of a 2 by 2 matrix</h2>
-		<p>Suppose that $A\in\mathbb{R}^{2\times 2}$ there are two cases</p>
-		
-		<h3>Case 1</h3>
-		\[
-		\chi_A(t)=(t-\lambda_1)(t-\lambda_2)
-		\]
-		<p>In this case $J$ is diagonal and given by</p>
-		\[
-		J = \begin{bmatrix}\lambda_1&0\\0&\lambda_2\end{bmatrix}
-		\]
-		<p>Here the eigenvalues are distinct and AM=GM=1 in both cases</p>
-		</section>	
-				
-		
-		<section align="left">
-		<h3>Case 2</h3>
-		\[
-		\chi_A(t)=(t-\lambda)^2
-		\]
-		<p>To start we compute the eigenspace corresponding to $\lambda$</p>
-		
-		<span class="fragment fade-in">
-		<p>If the GM equals 2 then</p>
-		\[
-		 J = \begin{bmatrix}\lambda&0\\0&\lambda\end{bmatrix}
-		\]
-		</span>
-		
-		<span class="fragment fade-in">
-		<p>Otherwise we consider the generlised eigenspace, <em>i.e.</em> find solutions of</p>
-		\[
-		 (A-\lambda I_2)^2\mathbf{u}=\mathbf{0}
-		\]
-		<p>In this case</p>
-		\[
-		 J = \begin{bmatrix}\lambda&1\\0&\lambda\end{bmatrix}
-		\]
-		</span>
-		</section>
-		<section align="left">		
-		<p>To find a basis of eigenvectors and generalised eigenvectors we proceed as follows</p>
-		
-		<ol>
-			<li>Choose a vector $\mathbf{v}$ that does <em>not</em> belong to the $\lambda$-eigenspace</li><br>
-			<li>Define
-			\[
-			\mathbf{u} = (A-\lambda I_2)\mathbf{v}
-			\]
-			</li><br>
-			<li>Construct the matrix $P$ as 
-			\[
-			 P = \begin{bmatrix}\mathbf{u}&\mathbf{v}\end{bmatrix}
-			\]
-			</li><br>
-			<li>Check that
-			\[
-			 P^{-1}AP=J
-			\]
-			</li>
-		</ol>
-		</section>		
-	</section>
+  <section class="dense">
+    <h3>Every matrix has a JNF</h3>
+    <div class="box theorem">
+      <span class="box-title">Key fact</span>
+      <p>Every matrix $A\in\mathbb{R}^{n\times n}$ is similar to a Jordan matrix $J$: $\ A = PJP^{-1}\ $ for some invertible matrix $P$.</p>
+    </div>
+    <div class="box key fragment">
+      <span class="box-title">Note</span>
+      <ol>
+        <li>$J$ is unique up to reordering the blocks.</li>
+        <li class="fragment">$J$ and $A$ have the same characteristic and minimal polynomials.</li>
+        <li class="fragment">The diagonal entries of $J$ are the eigenvalues of $A$.</li>
+        <li class="fragment">The number of times $\lambda$ occurs on the diagonal of $J$ equals the AM of $\lambda$.</li>
+        <li class="fragment">The size of the largest Jordan block for $\lambda$ equals the number of times $(t-\lambda)$ appears in $m_A(t)$.</li>
+        <li class="fragment">If $(t-\lambda)$ appears in $m_A(t)$ with multiplicity $m$, the <em>generalised eigenspace</em> is
+          \[ \answer{\mathrm{Ker}\left[(A-\lambda I_n)^m\right] = \left\{\mathbf{u}\in \mathbb{R}^{n}:(A-\lambda I_n)^m\mathbf{u}=\mathbf{0}\right\}} \]</li>
+      </ol>
+    </div>
+    <aside class="notes">Strictly, when A has complex eigenvalues, J and P are complex; the course meets these later.</aside>
+  </section>
+</section>
 
-	<!-- ################################################### -->
-    <!-- ################################################### -->
-	<section align="left">
-		<h1>Linear Systems L4</h1>
-		<br>
-		<ul>			
-			<li>Introduction to Jordan normal forms</li>			
-			<br>			
-			<li>The 2 by 2 case</li>			
-			<br>
-			<span style="color: #00FF00"> 
-			<li>Example</li><br>	
-			</span>			
-		</ul>
-	</section>	
-	<!-- ################################################### -->
-    <!-- ################################################### -->
-	
-	<section>
-		<section align="left">
-		<h3>Example 4.4</h3>
-		<p>Compute the Jordan normal form of the matrix</p>
-		\[
-		A = \begin{bmatrix}4&1\\-1&6\end{bmatrix}
-		\]
-		<br>
-		<h3>Solution</h3>
-		<span class="fragment fade-in">
-		<p>To start let us compute the eigenvalues of $A$</p>
-		\[
-		\chi_A(t) = \begin{vmatrix}4-t&1\\-1&6-t\end{vmatrix} = (4-t)(6-t)+1 = t^2-10t+25=\color{red}{\boxed{\color{white}{(t-5)^2}}}
-		\]
-		</span>
-		
-		<span class="fragment fade-in">
-		<p> The AM for $\lambda=5$ is two</p> 		
-		
-		<p>To determine $J$ we need to know the GM</p>
-		</span>
-		</section>	
-		
-		<section align="left">
-		<p>Let us determine the corresponding eigenspace</p>
-		\[
-		 A-5I_2 = \begin{bmatrix}-1&1\\-1&1\end{bmatrix} \longrightarrow \begin{bmatrix}1&-1\\0&0\end{bmatrix}
-		\]
-		<p>The eigenspace is thus given by</p>
-		\[
-		\Biggl \{ \alpha\begin{bmatrix}1\\1\end{bmatrix} : \alpha\in\mathbb{R} \Biggr \}
-		\]
-		<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;top:200px;left:700px"				
-				height="300"		
-				src="figures/Ex4p4.png">
-		<span class="fragment fade-in">		
-		<p>And so the GM of $\lambda=5$ is 1 and so less than the AM</p>	
-		<p>We need to compute a generalised eigenvector</p>
-		<p><em>i.e.</em> a vector such that</p>
-		\[
-		(A-5I_2)^2\mathbf{u}=0
-		\]
-		<p>By Cayley-Hamilton any vector $\mathbf{v}\in\mathbb{R}^2$ satisfes the above equation</p>
-		</span>
-		</section>	
-		
-		<section align="left">
-		<font size=5>
-		<p>From the previous slide we see that we are free to set $\mathbf{v}$ equal to any vector that is not a 
-		multiple of $\begin{bmatrix}1&1\end{bmatrix}^T$</p>
-		
-		<span class="fragment fade-in">
-		<p>Choose as our generalised eigenvector</p>
-		\[
-		 \mathbf{v} = \begin{bmatrix}1&0\end{bmatrix}^T
-		\]
-		<p>This is the simplest vector satisfying $(A-5I_2)^2\mathbf{v}=0$ that does not lie in the $\lambda$-eigenspace</p>
-		</span>
-		
-		<span class="fragment fade-in">
-		<p>We need to choose a <em>related</em> eigenvector, <em>i.e.</em> $\mathbf{u}$ and $\mathbf{v}$ must satisfy the equation</p>
-		\[
-		 (A-5I_2)\mathbf{v}=\mathbf{u}
-		\]
-		<p>So we choose</p>
-		\[
-		\begin{align*}
-		\mathbf{u} &= (A-5I_2)\mathbf{v} = \begin{bmatrix}-1&1\\-1&1\end{bmatrix}\begin{bmatrix}1\\0\end{bmatrix} =\begin{bmatrix}-1\\-1\end{bmatrix}\\\\
-		&\implies \color{red}{\boxed{\color{white}{P=\begin{bmatrix}\mathbf{u}&\mathbf{v}\end{bmatrix} = \begin{bmatrix}-1&1\\-1&0\end{bmatrix}}}}
-		\end{align*}
-		\]
-		</span>
-		</font>
-		</section>		
-	</section>
-	
-	<!-- ################################################### -->
-    <!-- ################################################### -->
-	<section>
-		<h2 style="color:#00FF00">Lecture 4 Review</h2>
-										
-		<br>
-		
-			
-		<ul>						
-			<li>In this lecture we covered</li>
-			<ul>
-				<li>computing the Jordan Normal Form of a matrix</li>				
-			</ul><br>
-			<li>After this lecture you should </li>
-		<ul>
-			<li>understand what a generalised eigenspace is</li>
-			<li>be able to compute the JNF of a 2 by 2 matrix</li>						
-		</ul><br>					
-		</ul>			
-		
-		
-	</section>
-	<!-- ################################################### -->
-	<!-- ################################################### -->
+<!-- ===================================================== Motivating generalised eigenspaces (vertical stack) -->
+<section>
+  <section class="dense">
+    <h3>Motivating generalised eigenspaces</h3>
+    <p>Suppose $A\in\mathbb{R}^{2\times2}$ has $A=PJP^{-1}$ with $\ J = \begin{bmatrix}\lambda&1\\0&\lambda\end{bmatrix}$. Then $\lambda$ has AM $=2$ and GM $=1$.</p>
+    <div class="fragment">
+      <p>Write $P=\begin{bmatrix}\mathbf{u}_1&\mathbf{u}_2\end{bmatrix}$ (columns). Then $A=PJP^{-1}\implies AP=PJ$, i.e.</p>
+      \[ \begin{aligned}
+        \begin{bmatrix}A\mathbf{u}_1&A\mathbf{u}_2\end{bmatrix} &= \begin{bmatrix}\mathbf{u}_1&\mathbf{u}_2\end{bmatrix}\begin{bmatrix}\lambda&1\\0&\lambda\end{bmatrix}
+        = \begin{bmatrix}\lambda\mathbf{u}_1&\mathbf{u}_1+\lambda\mathbf{u}_2\end{bmatrix}
+      \end{aligned} \]
+    </div>
+    <div class="fragment">
+      <p>Comparing columns:</p>
+      \[ \begin{aligned}
+        A\mathbf{u}_1 =\lambda \mathbf{u}_1 &\implies (A-\lambda I_2)\mathbf{u}_1=\mathbf{0}\\
+        A\mathbf{u}_2 =\mathbf{u}_1+\lambda \mathbf{u}_2 &\implies (A-\lambda I_2)\mathbf{u}_2 = \mathbf{u}_1
+      \end{aligned} \]
+    </div>
+    <ul>
+      <li class="fragment">The first is the usual eigenvalue–eigenvector equation for $\mathbf{u}_1$.</li>
+      <li class="fragment">The second is not: we call $\mathbf{u}_2$ a <strong>generalised eigenvector</strong>.</li>
+    </ul>
+  </section>
 
-		</div>
-	</div>
+  <section class="dense">
+    <h3>Generalised eigenvectors</h3>
+    <p>Since $\ (A-\lambda I_2)\mathbf{u}_2 = \mathbf{u}_1\implies (A-\lambda I_2)^2\mathbf{u}_2 = (A-\lambda I_2)\mathbf{u}_1 = \mathbf{0}$, we often solve instead</p>
+    \[ \answer{\begin{aligned} (A-\lambda I_2)\mathbf{u}_1 &= \mathbf{0} \\ (A-\lambda I_2)^2\mathbf{u}_2 &= \mathbf{0} \end{aligned}} \]
+    <div class="fragment box key">
+      <span class="box-title">Note</span>
+      <ol>
+        <li>Vectors that solve the second equation are called <em>generalised eigenvectors</em>.</li>
+        <li>The set of all of them, $\ \mathrm{Ker}\left[(A-\lambda I_2)^2\right] = \left\{\mathbf{u}\in\mathbb{R}^2 : (A-\lambda I_2)^2\mathbf{u}=\mathbf{0}\right\}$, is the <em>generalised eigenspace</em>.</li>
+        <li class="fragment">In this $2\times2$ case, $\mathrm{Ker}\left[(A-\lambda I_2)^2\right]=\mathbb{R}^2$. <strong>(Why?)</strong></li>
+        <li class="fragment">Importantly, $\mathrm{Ker}\left[A-\lambda I_2\right]\subset \mathrm{Ker}\left[(A-\lambda I_2)^2\right]$.</li>
+      </ol>
+    </div>
+    <aside class="notes">Why: chi_A(t) = (t - lambda)^2, so by Cayley-Hamilton (Lecture 3) (A - lambda I)^2 = 0, and every vector is in the kernel. The inclusion: if (A - lambda I)u = 0 then (A - lambda I)^2 u = 0 too.</aside>
+  </section>
+</section>
 
-	<script src="dist/reveal.js"></script>
-	<script src="plugin/notes/notes.js"></script>
-	<script src="plugin/markdown/markdown.js"></script>
-	<script src="plugin/highlight/highlight.js"></script>
-	<script src="plugin/zoom/zoom.js"></script>
-	<script>
-		// More info about initialization & config:
-		// - https://revealjs.com/initialization/
-		// - https://revealjs.com/config/
-		Reveal.initialize({
-			hash: true,
-				// Learn about plugins: https://revealjs.com/plugins/
-			plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
-		});
-	</script>
-          <script src="plugin/math/math.js"></script>
-          <script>
-            Reveal.initialize({ plugins:[ RevealMath.KaTeX ] });
-          </script>
+<!-- ===================================================== Ex 4.3 (vertical stack) -->
+<section>
+  <section class="dense">
+    <div class="box example">
+      <span class="box-title">Example 4.3</span>
+      <p>Let $\ A = \begin{bmatrix}5&4&2&1\\0&1&-1&-1\\-1&-1&3&0\\1&1&-1&2\end{bmatrix}$. It can be shown that $\lambda_1=1$, $\lambda_2=2$ and $\lambda_{3,4}=4$. Find the GM of $\lambda=4$.</p>
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      <p>Solve $(A-4I_4)\mathbf{u}=\mathbf{0}$. Row operations reduce $A-4I_4$ as follows (exercise):</p>
+      \[ A-4I_4 = \begin{bmatrix}1&4&2&1\\0&-3&-1&-1\\-1&-1&-1&0\\1&1&-1&-2\end{bmatrix}\longrightarrow \begin{bmatrix}1&4&2&1\\0&1&1&1\\0&0&1&1\\0&0&0&0\end{bmatrix} \]
+    </div>
+    <p class="fragment">Back-substitution: $u^{(3)}=-u^{(4)}$, $u^{(2)}=0$, $u^{(1)}=u^{(4)}$. So $\ \mathbf{u} = \begin{bmatrix}\alpha&0&-\alpha&\alpha\end{bmatrix}^T$.</p>
+  </section>
+
+  <section>
+    <h3>Example 4.3 (ctd)</h3>
+    <p>The eigenspace for $\lambda=4$ is $\ \left\{ \alpha\begin{bmatrix}1&0&-1&1\end{bmatrix}^T: \alpha\in\mathbb{R} \right\}$, so <strong>GM $=1$</strong> $<2=$ AM.</p>
+    <div class="fragment">
+      <p>So $A$ is <strong>not</strong> diagonalisable, but it does have a JNF:</p>
+      \[ A = P\begin{bmatrix}1&0&0&0\\0&2&0&0\\0&0&4&1\\0&0&0&4\end{bmatrix}P^{-1} = P\begin{bmatrix}J_1(1)&&\\&J_1(2)&\\&&J_2(4)\end{bmatrix}P^{-1} \]
+    </div>
+    <div class="fragment">
+      <p>Also</p>
+      \[ \answer{\chi_A(t)=m_A(t)=(t-1)(t-2)(t-4)^2} \]
+    </div>
+    <p class="fragment accent">In the coming lectures we learn how to compute $P$ for a general non-diagonalisable matrix $A$.</p>
+  </section>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 4</h2>
+  <ul class="agenda">
+    <li class="done">Introduction to Jordan normal forms</li>
+    <li class="current">The 2 by 2 case</li>
+    <li>An example</li>
+  </ul>
+</section>
+
+<!-- ===================================================== 2x2 case (vertical stack) -->
+<section>
+  <section>
+    <h3>Finding the JNF of a 2 by 2 matrix</h3>
+    <p>For $A\in\mathbb{R}^{2\times 2}$ there are two cases.</p>
+    <div class="cols even" style="align-items:start">
+      <div class="box key">
+        <span class="box-title">Case 1: $\ \chi_A(t)=(t-\lambda_1)(t-\lambda_2)$, $\ \lambda_1\neq\lambda_2$</span>
+        <p>The eigenvalues are distinct, AM $=$ GM $=1$ for both, and $J$ is diagonal:</p>
+        \[ J = \begin{bmatrix}\lambda_1&0\\0&\lambda_2\end{bmatrix} \]
+      </div>
+      <div class="box key fragment">
+        <span class="box-title">Case 2: $\ \chi_A(t)=(t-\lambda)^2$</span>
+        <p>First compute the eigenspace for $\lambda$.</p>
+        <ul>
+          <li>If GM $=2$: $\ J = \begin{bmatrix}\lambda&0\\0&\lambda\end{bmatrix}$.</li>
+          <li>If GM $=1$: use the generalised eigenspace, $(A-\lambda I_2)^2\mathbf{u}=\mathbf{0}$, and
+            $\ J = \begin{bmatrix}\lambda&1\\0&\lambda\end{bmatrix}$.</li>
+        </ul>
+      </div>
+    </div>
+    <aside class="notes">Case 1 includes complex-conjugate eigenvalues; then J and P are complex.</aside>
+  </section>
+
+  <section>
+    <h3>Case 2 with GM $=1$: building $P$</h3>
+    <p>To find a basis of an eigenvector and a generalised eigenvector:</p>
+    <ol>
+      <li class="fragment">Choose a vector $\mathbf{v}$ that does <strong>not</strong> belong to the $\lambda$-eigenspace.</li>
+      <li class="fragment">Define $\ \mathbf{u} = (A-\lambda I_2)\mathbf{v}$. (This is an eigenvector, because $(A-\lambda I_2)\mathbf{u} = (A-\lambda I_2)^2\mathbf{v}=\mathbf{0}$.)</li>
+      <li class="fragment">Construct $\ \answer{P = \begin{bmatrix}\mathbf{u}&\mathbf{v}\end{bmatrix}}$: eigenvector <strong>first</strong>.</li>
+      <li class="fragment">Check that $\ P^{-1}AP=J$.</li>
+    </ol>
+  </section>
+</section>
+
+<!-- ===================================================== Agenda 3 -->
+<section class="agenda-slide">
+  <h2>Lecture 4</h2>
+  <ul class="agenda">
+    <li class="done">Introduction to Jordan normal forms</li>
+    <li class="done">The 2 by 2 case</li>
+    <li class="current">An example</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Ex 4.4 (vertical stack) -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 4.4</span>
+      <p>Compute the Jordan normal form of $\ A = \begin{bmatrix}4&1\\-1&6\end{bmatrix}$.</p>
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      <p>First the eigenvalues:</p>
+      \[ \chi_A(t) = \begin{vmatrix}4-t&1\\-1&6-t\end{vmatrix} = (4-t)(6-t)+1 = t^2-10t+25=\answer{(t-5)^2} \]
+    </div>
+    <p class="fragment">So $\lambda=5$ has AM $=2$. To determine $J$ we need the GM.</p>
+  </section>
+
+  <section>
+    <h3>Example 4.4 (ctd)</h3>
+    <div class="cols" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start">
+      <div>
+        <p>The eigenspace:</p>
+        \[ A-5I_2 = \begin{bmatrix}-1&1\\-1&1\end{bmatrix} \longrightarrow \begin{bmatrix}1&-1\\0&0\end{bmatrix} \implies \left\{ \alpha\begin{bmatrix}1\\1\end{bmatrix} : \alpha\in\mathbb{R} \right\} \]
+        <div class="fragment">
+          <p>So GM $=1<$ AM, and we need a generalised eigenvector: a vector with $(A-5I_2)^2\mathbf{v}=\mathbf{0}$.</p>
+          <p>By Cayley–Hamilton, $(A-5I_2)^2=0$, so <strong>every</strong> $\mathbf{v}\in\mathbb{R}^2$ satisfies this. We just need $\mathbf{v}$ <em>off</em> the eigenspace line.</p>
+        </div>
+      </div>
+      <figure>
+        <img src="figures/svg/LSL4-ex4.svg" style="height:430px;width:auto;max-width:100%"
+             alt="Axes with the dashed line y = x labelled lambda-eigenspace. An orange arrow v = (1,0) points along the x-axis, off the line. A dotted curved arrow labelled A - 5I maps it to a green arrow u = (-1,-1), which lies on the line.">
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 4.4 (ctd)</h3>
+    <p>Choose the simplest vector that is not a multiple of $\begin{bmatrix}1&1\end{bmatrix}^T$:</p>
+    \[ \mathbf{v} = \begin{bmatrix}1&0\end{bmatrix}^T \]
+    <div class="fragment">
+      <p>The <em>related</em> eigenvector must satisfy $(A-5I_2)\mathbf{v}=\mathbf{u}$:</p>
+      \[ \mathbf{u} = (A-5I_2)\mathbf{v} = \begin{bmatrix}-1&1\\-1&1\end{bmatrix}\begin{bmatrix}1\\0\end{bmatrix} =\begin{bmatrix}-1\\-1\end{bmatrix}
+         \quad\implies\quad \answer{P=\begin{bmatrix}\mathbf{u}&\mathbf{v}\end{bmatrix} = \begin{bmatrix}-1&1\\-1&0\end{bmatrix}} \]
+    </div>
+    <div class="fragment">
+      <p>Check (step 4): $\ P^{-1} = \begin{bmatrix}0&-1\\1&-1\end{bmatrix}$ and</p>
+      \[ P^{-1}AP = \begin{bmatrix}0&-1\\1&-1\end{bmatrix}\begin{bmatrix}4&1\\-1&6\end{bmatrix}\begin{bmatrix}-1&1\\-1&0\end{bmatrix} = \answer{\begin{bmatrix}5&1\\0&5\end{bmatrix}} = J_2(5) \]
+    </div>
+    <aside class="notes">Added: the original stopped at P. Intermediate step: P^{-1}A = [[1,-6],[5,-5]]; times P gives [[5,1],[0,5]].</aside>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: critical damping -->
+<section class="dense">
+  <h3>Where Jordan blocks appear: critical damping</h3>
+  <div class="cols" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start">
+    <div>
+      <p>A car's suspension or a door closer is a damped spring–mass system (Lecture 1). With $x$ the position,</p>
+      \[ \ddot{x}+2\dot{x}+x=0 \;\implies\; \frac{d}{dt}\begin{bmatrix}x\\\dot{x}\end{bmatrix} = \underbrace{\begin{bmatrix}0&1\\-1&-2\end{bmatrix}}_{A}\begin{bmatrix}x\\\dot{x}\end{bmatrix} \]
+      <ul>
+        <li class="fragment">$\chi_A(t)=t^2+2t+1=(t+1)^2$, and $A+I_2\neq0$, so GM $=1$: the JNF is $J_2(-1)$, <strong>not</strong> diagonal.</li>
+        <li class="fragment">The solution is $x=(1+t)e^{-t}$: the extra factor $t$ comes from the Jordan block (later lectures).</li>
+        <li class="fragment">Engineers aim for exactly this case: the door closes as fast as possible <strong>without</strong> slamming or bouncing.</li>
+      </ul>
+    </div>
+    <figure>
+      <img src="figures/svg/LSL4-damping.svg" style="height:290px;width:auto;max-width:100%"
+           alt="Three curves of position against time, all starting at 1. Too little damping oscillates about zero; too much damping decays slowly; the critical curve (1+t)e^{-t} decays fastest without crossing zero.">
+      <figcaption class="small muted">$\ddot{x}+c\,\dot{x}+x=0$, $x(0)=1$, $\dot{x}(0)=0$, with $c=0.5$, $2$ and $4$.</figcaption>
+    </figure>
+  </div>
+  <aside class="notes">NEW, optional motivation; not examinable. Damping c: c < 2 gives complex eigenvalues (oscillation); c > 2 two distinct real eigenvalues (diagonalisable); c = 2 the repeated eigenvalue with a Jordan block. Initial conditions x(0)=1, x'(0)=0 give x = (1+t)e^{-t}.</aside>
+</section>
+
+<!-- ===================================================== NEW: quick check -->
+<section class="dense">
+  <div class="box check">
+    <span class="box-title">Quick check (3 minutes)</span>
+    <p>(a) Is $\ \begin{bmatrix}3&0&0\\0&3&1\\0&0&5\end{bmatrix}\ $ in Jordan normal form?</p>
+    <p>(b) Find the JNF of $\ A=\begin{bmatrix}3&1\\-1&1\end{bmatrix}$, and an eigenvector $\mathbf{u}$ and generalised eigenvector $\mathbf{v}$.</p>
+  </div>
+  <div class="fragment">
+    <p><strong>Answers.</strong> (a) <strong>No</strong>: the lower $2\times2$ block $\begin{bmatrix}3&1\\0&5\end{bmatrix}$ has different diagonal entries, so it is not a Jordan block.</p>
+    <p>(b) $\chi_A(t)=(3-t)(1-t)+1=(t-2)^2$ and $A-2I_2=\begin{bmatrix}1&1\\-1&-1\end{bmatrix}\neq0$, so GM $=1$ and $J=J_2(2)$. Taking $\mathbf{v}=(1,0)^T$ gives $\mathbf{u}=(A-2I_2)\mathbf{v}=(1,-1)^T$.</p>
+  </div>
+  <aside class="notes">Check (b): P = [[1,1],[-1,0]], P^{-1} = [[0,-1],[1,1]], P^{-1}AP = [[2,1],[0,2]].</aside>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes</h3>
+  <div class="cols even" style="align-items:start">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Choosing $\mathbf{v}$ <em>in</em> the eigenspace: then $\mathbf{u}=(A-\lambda I)\mathbf{v}=\mathbf{0}$ and $P$ is not invertible.</li>
+        <li>Putting the columns in the wrong order: $P=[\mathbf{u}\ \mathbf{v}]$, eigenvector first, gives $J$ with the $1$ <strong>above</strong> the diagonal.</li>
+        <li>Choosing $\mathbf{u}$ and $\mathbf{v}$ independently: $\mathbf{u}$ must equal $(A-\lambda I)\mathbf{v}$.</li>
+        <li>Deciding the JNF from the AM alone: you need the GM too.</li>
+      </ul>
+    </div>
+    <div class="box check">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>$\det P\neq0$.</li>
+        <li>$AP=PJ$ is quicker to check than $P^{-1}AP=J$.</li>
+        <li>The number of Jordan blocks for $\lambda$ equals its GM.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 4 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>computing the Jordan Normal Form of a matrix</li>
+      </ul>
+    </li>
+    <li>After this lecture you should
+      <ul>
+        <li>understand what a generalised eigenspace is</li>
+        <li>be able to compute the JNF of a 2 by 2 matrix</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 3, Q1 and Q3(i)</p>
+  <aside class="notes">Review unchanged (word for word).</aside>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]   // named colour: MathJax reads '#' as a parameter and splits options on commas
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
 </html>

@@ -1,379 +1,405 @@
 <!DOCTYPE html>
-<html>
+<!--
+  Restyled Lecture 16 (the controllability matrix; introduction to observability), December 2026.
+  PILOT deck for the Linear Systems restyle (lab meeting 2026-12-11, plan of action Phase 1), in the Advanced Calculus format.
+  New teaching material is marked NEW; every NEW slide is optional and can be skipped (handbook content unchanged).
+  Original backed up; also in Dropbox version history.
+  Also fixes: the original mixed reveal.js v3 CSS with v4 JS, called Reveal.initialize twice and used KaTeX ("latest", CDN)
+  with \color{white} boxes; now one initialise, MathJax 3 and ls-teaching.css (a copy of ac-teaching.css).
+
+  Corrections (please check; error E15 in agent-notes.md):
+    1. Definition 16.1 (observability): the original assumed x(0) known and asked for x(t_f), which is always possible.
+       Now: knowledge of u(t) and y(t) on [0, t_f] determines x(0) uniquely.
+    2. Proof: e^{At} = sum c_r(t) A^r (the coefficients depend on t); "for all r in Z^+" -> r = 0, 1, 2, ... (r = 0 is needed).
+    3. "Recall": controllable iff there is no non-zero x with x^T e^{At} B = 0 for all t in [0, t_f].
+    4. Ex 16.4: "G = |...|" -> |G| = ...
+    5. Capitalisation ("Is controllable", "With") and punctuation; G in R^{n x np} kept.
+  Module code MATH30451 is taken from the online-notes URL on LSL1; please check.
+  History: Kalman (the rank test). Portrait is CC BY-SA 2.0 de (Gert-Martin Greuel, Oberwolfach Photo Collection), not public
+  domain: no public-domain portrait of Kalman exists on Wikimedia Commons. Facts checked against MacTutor, December 2026.
+  Quick checks avoid Problem Sheet 8 (Controllability Q1-Q5, Observability Q1-Q5*).
+  Figure script: ../scripts/makefigs_lsl16.py
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Linear Systems, Lecture 16: The controllability matrix and observability</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ls-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<section>
-		<h1>Linear Systems</h1>
-		<h2>Lecture 16</h2>
-		<p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-		<p style="color: #00FF00">Nottingham Trent University</p>
-    </section>
-	  <!-- ################################################### -->
-      <!-- ################################################### -->
-	<section align="left">
-		<h1>Linear Systems L16</h1>
-		<br>
-		<ul>
-			<span style="color: #00FF00"> 
-			<li>The controllability matrix</li>
-			</span>
-			<br>
-			<li>Introduction to observability theory</li>			
-		</ul>
-	</section>				
-			
-											
-	<section>
-		<section  align="left">					
-			<h2>The Controllability Matrix</h2>					
-					
-			<p>Recall from Lecture 15 that a system of the form</p>					
-					
-			\[
-			\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}+B\mathbf{u}(t):\quad \mathbf{x}(0)=\mathbf{x}_0
-			\]
-			<p>Is controllable if and only if no non-zero solutions of the equation</p>
-			\[
-			 \mathbf{x}^Te^{At}B = 0
-			\]
-			<p>exist</p>
-			
-			
-			<span class="fragment fade-in">
-			<p>Consider now the <em>controllability matrix</em></p>
-			\[
-			\color{red}{\boxed{\color{white}{
-			 G = \begin{bmatrix}B&AB& A^2B&\ldots&A^{n-1}B\end{bmatrix}\in\mathbb{R}^{n\times np}
-			 }}}
-			\]
-			<p>Recall that $\displaystyle A\in\mathbb{R}^{n\times n}$ and $B\in\mathbb{R}^{n\times p}$</p>
-			</span>
-			
-			<p class="fragment fade-in">The maximum rank of this matrix is $n$ but let us suppose it is less...</p>
-		</section>
-		
-		<section  align="left">		
-		<p>If $G$ has rank less than $n$ then we can find a non-zero vector $\mathbf{x}_1^T$ such that</p>		
-		\[
-		 \mathbf{x}_1^TG = \mathbf{x}_1^T\begin{bmatrix}B&AB& A^2B&\ldots&A^{n-1}B\end{bmatrix} = 0
-		\]
-		<p>Clearly $\displaystyle \mathbf{x}_1^Te^{At}B=0$ and the system under consideration is <em>not</em> controllable</p>
-		
-		<h3>Note</h3>
-		<p>This follows since by Cayley-Hamilton we have that</p>
-		\[
-		 e^{At} = \sum_{r=0}^{n-1}c_rA^r \implies \mathbf{x}_1^Te^{At}B=0
-		\]
-		
-		<p class="fragment fade-in" style="color: #00FF00"><b>Thus if $G$ does not have full rank then the system fails to be controllable</b></p>
-		</section>
-		
-		<section  align="left">		
-		<p>Alternatively, suppose the system is not controllable</p>		
-		
-		<p>Then there exists a non-zero vector $\displaystyle \mathbf{x}_1\in\mathbb{R}^n$ such that</p>
-		\[
-		 \mathbf{x}_1^Te^{At}B = \mathbf{x}_1^T\sum_{r=0}^\infty \frac{t^r}{r!}A^rB=0
-		\]
-		
-		<span class="fragment fade-in">
-		<p>Looking at individual powers of $t$ we see that</p>
-		\[
-		\mathbf{x}_1^TA^rB=0, \quad \forall r\in\mathbb{Z}^+
-		\]		
-		</span>
-		
-		<span class="fragment fade-in">
-		<p>And so in particular</p>
-		\[
-		\mathbf{x}_1^TG = \mathbf{x}_1^T\begin{bmatrix}B&AB& A^2B&\ldots&A^{n-1}B\end{bmatrix} = 0
-		\]		
-		<p>And so $G$ is not of full rank</p>
-		</span>
-		<p class="fragment fade-in" style="color:#00FF00"><b>It follows that the ODE system is controllable if and only if the matrix $G$ is of full rank</b></p>
-		</section>
-	</section>
-			
-	<section>
-		<section  align="left">										
-		<h3>Example 16.1</h3>
-		<p>By computing the controllability matrix $G$ deduce whether the system</p>
-		\[
-		\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}+Bu(t)
-		\]
-		<p>With</p>
-		\[
-		A = \begin{bmatrix}0&1&1\\-1&-2&-1\\3&5&2\end{bmatrix}\quad B=\begin{bmatrix}0\\1\\0\end{bmatrix}
-		\]		
-		<p>Is controllable</p>
-		
-		<h3>Solution</h3>
-		<span class="fragment fade-in">
-		<font size="5">
-		\[
-		 AB = \begin{bmatrix}1\\-2\\5\end{bmatrix}  \quad A^2B=A(AB) = \begin{bmatrix}0&1&1\\-1&-2&-1\\3&5&2\end{bmatrix}\begin{bmatrix}1\\-2\\5\end{bmatrix} =\begin{bmatrix}3\\-2\\3\end{bmatrix}
-		 \implies \color{red}{\boxed{\color{white}{G=\begin{bmatrix}0&1&3\\1&-2&-2\\0&5&3\end{bmatrix}}}}
-		\]
-		</font>
-		</span>
-		</section>
-		<section  align="left">											
-		<p>To deduce controllability we compute $|G|$</p>	
-		\[
-		\begin{align*}
-		|G| &=\begin{vmatrix}0&1&3\\1&-2&-2\\0&5&3\end{vmatrix}\\
-		&=-1\begin{vmatrix}1&3\\5&3\end{vmatrix}=12
-		\end{align*}
-		\]
-		
-		<p class="fragment fade-in">Therefore the system <em>is</em> controllable</p>
-		</section>
-		
-	</section>
-			
-	
-	<section  align="left">									
-		<h3>Example 16.2</h3>
-		<p>By computing the controllability matrix $G$ deduce whether the system</p>
-		<font size="5">
-		\[
-		\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}+Bu(t)
-		\]
-		</font>
-		<p>With</p>
-		<font size="5">
-		\[
-		A = \begin{bmatrix}0&1&0\\0&0&1\\0&1&0\end{bmatrix}\quad B=\begin{bmatrix}0\\1\\1\end{bmatrix}
-		\]		
-		</font>
-		<p>Is controllable</p>
-		
-		<h3>Solution</h3>
-		<span class="fragment fade-in">
-		<font size="5">
-		\[
-		 AB = \begin{bmatrix}1\\1\\1\end{bmatrix}  \quad A^2B=A(AB) = \begin{bmatrix}0&1&0\\0&0&1\\0&1&0\end{bmatrix}\begin{bmatrix}1\\1\\1\end{bmatrix} =\begin{bmatrix}1\\1\\1\end{bmatrix}
-		 \implies \color{red}{\boxed{\color{white}{G=\begin{bmatrix}0&1&1\\1&1&1\\1&1&1\end{bmatrix}}}}
-		\]
-		</font>
-		</span>
-		<p class="fragment fade-in">Clearly the system is <em>not</em> controllable as rows 2 and 3 are not linearly independent</p>
-	</section>
-		
-		
+<section class="title-slide">
+  <h1>Linear Systems</h1>
+  <p class="module-code">MATH30451</p>
+  <p class="lecture">Lecture 16: The controllability matrix and observability</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">
+    Pilot deck for the new format. The NEW slides (Kalman, the brain-stimulation example, "where this is used today",
+    quick checks, common mistakes) are optional and can be skipped if time is short.
+  </aside>
+</section>
 
-	  <!-- ################################################### -->
-      <!-- ################################################### -->
-	<section align="left">
-		<h1>Linear Systems L16</h1>
-		<br>
-		<ul>			
-			<li>The controllability matrix</li>			
-			<br>
-			<span style="color: #00FF00"> 
-			<li>Introduction to observability theory</li>			
-			</span>
-		</ul>
-	</section>				
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 16</h2>
+  <ul class="agenda">
+    <li class="current">The controllability matrix</li>
+    <li>Introduction to observability theory</li>
+  </ul>
+</section>
 
-	<section>
-		<section  align="left">									
-				
-		<p>Related to the idea of controllability is that of <em>observability</em></p>
-		
-		<p>Suppose that for a given system of ODEs</p>
-		\[
-		 \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}+B\mathbf{u}(t):\quad \mathbf{x}(0)=\mathbf{x}_0 \qquad(*)
-		\]
-		<p>We cannot observe $\mathbf{x}$ directly, but instead can observe the vector $\displaystyle \mathbf{y}=C\mathbf{x}$ for
-		 some matrix $C\in\mathbb{R}^{q\times n}$</p>
-		 
-		 <span class="fragment fade-in">
-		 <p>Then we say</p>
-		<textBox touch-action="none">
-            <boxTitle>
-              <h3>Definition 16.1 (observability)</h3>
-            </boxTitle>
-			<p>The system (*) is <em>observable</em> on the interval $[0, t_f]$ if knowledge of $\mathbf{x}(0), \mathbf{u}(t)$ and 
-			$\mathbf{y}~ \forall t\in[0, t_f]$ is sufficient to determine $\mathbf{x}(t_f)$ uniquely</p>
-          </textBox>				
-		 </span>
-		</section>
-	
-		<section  align="left">									
-		<p>Importantly, it can be shown that the system (*) is observable if and only if the <em>observability matrix</em></p> 
-		\[
-		\color{red}{\boxed{\color{white}{
-		\theta = \begin{bmatrix}C\\CA\\\vdots\\CA^{n-1}\end{bmatrix}\in\mathbb{R}^{nq\times n}
-		}}}
-		\]
-		<p>is of full rank</p>
-		
-		<p>Recall that $\displaystyle C\in \mathbb{R}^{q\times n}$ and $A\in\mathbb{R}^{n\times n}$</p>
-		</section>
-	
-	</section>
-			
-	
-	<section  align="left">									
-		<h3>Example 16.3</h3>
-		<font size="5">
-		<p>Let </p>
-		\[
-		 A=\begin{bmatrix}0&1&1\\-1&-2&-1\\3&5&2\end{bmatrix}\quad C=\begin{bmatrix}1&0&0\end{bmatrix}
-		\]
-		<p>Then the observed variable is </p>
-		\[
-		 y = C\mathbf{x} = \begin{bmatrix}1&0&0\end{bmatrix}\begin{bmatrix}x^{(1)}\\x^{(2)}\\x^{(3)}\end{bmatrix}=x^{(1)}
-		\]
-		<p><em>i.e.</em> we only have knowledge of the first variable</p>
-		
-		<span class="fragment fade-in">
-		<p>The observability matrix is given by</p>
-		\[
-		\theta = \begin{bmatrix}C\\CA\\CA^2\end{bmatrix} = \begin{bmatrix}1&0&0\\0&1&1\\2&3&1\end{bmatrix}\implies |\theta| = 1\cdot \begin{vmatrix}1&1\\3&1\end{vmatrix}=-2
-		\]
-		</span>
-		<p class="fragment fade-in">Thus despite having access to only one variable the system <em>is</em> observable</p>
-		</font>
-	</section>
-	
-	<section>	
-		<section  align="left">									
-		<h3>Example 16.4</h3>
-		<p>Show that a system of the form</p>
-		<font size="5">
-		\[
-		\begin{align*}
-		\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t}&=A\mathbf{x}+Bu\\
-		y&=C\mathbf{x}
-		\end{align*}
-		\]
-		</font>
-		<p>For which</p>
-		<font size="5">
-		\[
-		A=\begin{bmatrix}1&-1&0\\1&0&1\\0&1&k\end{bmatrix}\quad B=\begin{bmatrix}0\\0\\1\end{bmatrix}\quad C=\begin{bmatrix}-1&1&0\end{bmatrix}
-		\]
-		</font>
-		<p>Is controllable whatever value the constant $k$ takes and observable for all values of $k$ except one, which is to be determined</p>
-		
-		<h3>Solution</h3>
-		<span class="fragment fade-in">
-		<font size="5">
-		\[
-		AB=\begin{bmatrix}0\\1\\k\end{bmatrix}\quad A^2B=\begin{bmatrix}1&-1&0\\1&0&1\\0&1&k\end{bmatrix}\begin{bmatrix}0\\1\\k\end{bmatrix}=\begin{bmatrix}-1\\k\\1+k^2\end{bmatrix}
-		\implies \color{red}{\boxed{\color{white}{G=\begin{bmatrix}0&0&-1\\0&1&k\\1&k&1+k^2\end{bmatrix}}}}
-		\]
-		</font>
-		</span>
-		</section>
-		
-		<section  align="left">									
-		<p>It is straightforward to see that</p>
-			\[
-			\begin{align*}
-			G=\begin{vmatrix}0&0&-1\\0&1&k\\1&k&1+k^2\end{vmatrix}&=-1\begin{vmatrix}0&1\\1&k\end{vmatrix}\\
-			&=-1(0-1)=1
-			\end{align*}
-			\]
-		<p>The system is controllable independent of $k$</p>
-		
-		<span class="fragment fade-in">
-		<p>Now</p>
-		<font size="5">
-			\[
-			CA=\begin{bmatrix}-1&1&0\end{bmatrix}\begin{bmatrix}1&-1&0\\1&0&1\\0&1&k\end{bmatrix}=\begin{bmatrix}0&1&1\end{bmatrix}\quad CA^2=CA(A)=\begin{bmatrix}0&1&1\end{bmatrix}\begin{bmatrix}1&-1&0\\1&0&1\\0&1&k\end{bmatrix}
-			=\begin{bmatrix}1&1&1+k\end{bmatrix}
-			\]
-			</font><br>
-			\[
-		\implies \color{red}{\boxed{\color{white}{\theta=\begin{bmatrix}-1&1&0\\0&1&1\\1&1&1+k\end{bmatrix}}}}
-			\]
-		</span>
-		</section>
-		
-		<section  align="left">									
-				<p>Finally, we need to compute the determinant of $\theta$ to check for what values of $k$ the system is observable</p>
-				\[
-				 \begin{align*}
-				 |\theta|=\begin{vmatrix}-1&1&0\\0&1&1\\1&1&1+k\end{vmatrix}&=-1\begin{vmatrix}1&1\\1&1+k\end{vmatrix}-\begin{vmatrix}0&1\\1&1+k\end{vmatrix}\\
-				 &=-(k)-(-1)\\
-				 &=\color{red}{\boxed{\color{white}{1-k}}}
-				 \end{align*}
-				\]
-				
-			<p class="fragment fade-in">Thus the system is observable except when $k=1$</p>	
-		</section>
-	</section>
+<!-- ===================================================== Controllability matrix (vertical stack) -->
+<section>
+  <section>
+    <h3>The controllability matrix</h3>
+    <p>Recall from Lecture 15 that the system</p>
+    \[ \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}+B\mathbf{u}(t), \qquad \mathbf{x}(0)=\mathbf{x}_0 \]
+    <p>is controllable if and only if there is <strong>no</strong> non-zero vector $\mathbf{x}$ with $\ \mathbf{x}^Te^{At}B = \mathbf{0}^T\ $ for all $t\in[0,t_f]$.</p>
+    <div class="fragment box definition">
+      <span class="box-title">The controllability matrix</span>
+      \[ \answer{G = \begin{bmatrix}B & AB & A^2B & \cdots & A^{n-1}B\end{bmatrix}\in\mathbb{R}^{n\times np}} \]
+      <p>where $A\in\mathbb{R}^{n\times n}$ and $B\in\mathbb{R}^{n\times p}$ ($p$ inputs).</p>
+    </div>
+    <p class="fragment">The largest possible rank of $G$ is $n$. Suppose it is less&hellip;</p>
+  </section>
 
-	<section>
-		<h2 style="color:#00FF00">Lecture 16 Review</h2>
-		<br>				
-		<ul>						
-			<li>In this lecture we covered</li>
-					<ul>
-						<li>the controllability matrix</li>													
-						<li>introduction to observability</li>
-					</ul><br>
-					<li>After this lecture you should </li>
-					<ul>
-						<li>be able to compute the controllability matrix for a system and use it to determine whether the system is controllable</li>												
-						<li>be aware of the concept of Observability and how it relates to Controllability</li>												
-					</ul><br>					
-		</ul>			
-	</section>
-						
-		</div>
-	</div>
+  <section>
+    <h3>If $G$ is not of full rank &hellip;</h3>
+    <p>If $\mathrm{rank}\,G &lt; n$, there is a non-zero vector $\mathbf{x}_1$ with</p>
+    \[ \mathbf{x}_1^TG = \mathbf{x}_1^T\begin{bmatrix}B & AB & \cdots & A^{n-1}B\end{bmatrix} = \mathbf{0}^T,
+       \quad\text{i.e.}\quad \mathbf{x}_1^TA^rB=\mathbf{0}^T \ \text{ for } r=0,1,\ldots,n-1 \]
+    <div class="fragment">
+      <p>By the Cayley–Hamilton theorem (Lecture 3), $e^{At}$ is a polynomial in $A$ of degree at most $n-1$, with coefficients depending on $t$:</p>
+      \[ e^{At} = \sum_{r=0}^{n-1}c_r(t)A^r \implies \mathbf{x}_1^Te^{At}B=\sum_{r=0}^{n-1}c_r(t)\,\mathbf{x}_1^TA^rB=\mathbf{0}^T \]
+    </div>
+    <p class="fragment accent">So if $G$ does not have full rank, the system is not controllable.</p>
+    <aside class="notes">Corrected: the coefficients c_r depend on t (the original wrote c_r).</aside>
+  </section>
 
-	<script src="dist/reveal.js"></script>
-	<script src="plugin/notes/notes.js"></script>
-	<script src="plugin/markdown/markdown.js"></script>
-	<script src="plugin/highlight/highlight.js"></script>
-	<script>
-		// More info about initialization & config:
-		// - https://revealjs.com/initialization/
-		// - https://revealjs.com/config/
-		Reveal.initialize({
-			hash: true,
-				// Learn about plugins: https://revealjs.com/plugins/
-			plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
-		});
-	</script>
-          <script src="plugin/math/math.js"></script>
-          <script>
-            Reveal.initialize({ plugins:[ RevealMath.KaTeX ] });
-          </script>
+  <section>
+    <h3>&hellip; and conversely</h3>
+    <p>Suppose the system is <em>not</em> controllable. Then there is a non-zero $\mathbf{x}_1\in\mathbb{R}^n$ with</p>
+    \[ \mathbf{x}_1^Te^{At}B = \sum_{r=0}^\infty \frac{t^r}{r!}\,\mathbf{x}_1^TA^rB=\mathbf{0}^T \quad\text{for all } t\in[0,t_f] \]
+    <div class="fragment">
+      <p>Comparing coefficients of each power of $t$ (or differentiating $r$ times and setting $t=0$):</p>
+      \[ \mathbf{x}_1^TA^rB=\mathbf{0}^T, \qquad r = 0, 1, 2, \ldots \]
+    </div>
+    <p class="fragment">In particular $\mathbf{x}_1^TG = \mathbf{0}^T$, so $G$ is not of full rank.</p>
+    <div class="fragment box theorem">
+      <span class="box-title">Theorem (the rank test)</span>
+      <p>The system $\dot{\mathbf{x}}=A\mathbf{x}+B\mathbf{u}$ is controllable <strong>if and only if</strong> $\mathrm{rank}\,G = n$. For one input ($p=1$), $G$ is square: controllable $\iff |G|\neq0$.</p>
+    </div>
+    <aside class="notes">Corrected: the original said "for all r in Z^+", which can be read as excluding r = 0; the r = 0 case (x1^T B = 0) is needed.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: Kalman -->
+<section class="dense">
+  <h3>Who was Kalman?</h3>
+  <div class="cols" style="grid-template-columns:minmax(0,1fr) 190px">
+    <ul class="timeline">
+      <li><b>1930</b> Rudolf Emil Kalman born in Budapest on 19 May; the family later emigrates to the United States.</li>
+      <li><b>1953–54</b> Electrical engineering degrees (S.B., S.M.) at MIT.</li>
+      <li><b>1958</b> Doctorate (D.Sci.) at Columbia University, on linear systems with randomly sampled data.</li>
+      <li><b>1958–64</b> Research mathematician in Baltimore. In 1960 he publishes "A new approach to linear filtering and prediction problems": the <em>Kalman filter</em>.</li>
+      <li><b>1964–97</b> Professor at Stanford, then Florida (from 1971) and ETH Zürich (from 1973).</li>
+      <li><b>2016</b> Dies in Gainesville, Florida, on 2 July.</li>
+    </ul>
+    <figure>
+      <img src="figures/Kalman2009.jpg" style="max-height:240px;margin:0"
+           alt="Photograph of Rudolf Kalman in 2009: an older man with white hair and glasses, in a suit and dark tie, in front of a blackboard.">
+      <figcaption class="small muted">Kalman in 2009<br><span style="font-size:0.75em">Photo: G.-M. Greuel, Oberwolfach Photo Collection, CC BY-SA 2.0 de</span></figcaption>
+    </figure>
+  </div>
+  <p class="small">His state-space approach made <em>controllability</em> and <em>observability</em> central ideas of control theory, and the rank test above is usually called the <strong>Kalman rank condition</strong>. His awards include the IEEE Medal of Honor (1974), the Kyoto Prize (1985) and the US National Medal of Science (2009).</p>
+  <p class="small muted">Find out more:
+    <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Kalman/" target="_blank" rel="noopener">MacTutor: Kalman</a> ·
+    <a href="https://en.wikipedia.org/wiki/Kalman_filter" target="_blank" rel="noopener">Wikipedia: Kalman filter</a></p>
+  <aside class="notes">Optional slide. Facts checked against the MacTutor biography, December 2026 (MacTutor gives no year for the emigration, so none is stated). MacTutor quotes Eduardo Sontag: applications of the Kalman filter include "the guidance of the Apollo spacecraft and of commercial airplanes". Portrait: Wikimedia Commons, File:Rudolf Kalman (3x4 cropped).jpg, CC BY-SA 2.0 de, Gert-Martin Greuel (Oberwolfach Photo Collection); no public-domain portrait is available.</aside>
+</section>
+
+<!-- ===================================================== Ex 16.1 (vertical stack) -->
+<section>
+  <section class="dense">
+    <div class="box example">
+      <span class="box-title">Example 16.1</span>
+      <p>By computing the controllability matrix $G$, decide whether the system $\ \dot{\mathbf{x}} = A\mathbf{x}+Bu(t)\ $ with</p>
+      \[ A = \begin{bmatrix}0&1&1\\-1&-2&-1\\3&5&2\end{bmatrix},\qquad B=\begin{bmatrix}0\\1\\0\end{bmatrix} \]
+      <p>is controllable.</p>
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      \[ AB = \begin{bmatrix}1\\-2\\5\end{bmatrix}, \qquad A^2B=A(AB) = \begin{bmatrix}0&1&1\\-1&-2&-1\\3&5&2\end{bmatrix}\begin{bmatrix}1\\-2\\5\end{bmatrix} =\begin{bmatrix}3\\-2\\3\end{bmatrix} \]
+      \[ \implies \answer{G=\begin{bmatrix}0&1&3\\1&-2&-2\\0&5&3\end{bmatrix}} \]
+    </div>
+    <p class="fragment small muted">Tip: compute $A^2B$ as $A(AB)$, a matrix times a vector, not by finding $A^2$ first.</p>
+  </section>
+
+  <section>
+    <h3>Example 16.1 (ctd)</h3>
+    <p>To decide controllability, compute $|G|$, expanding down the first column:</p>
+    \[ |G| =\begin{vmatrix}0&1&3\\1&-2&-2\\0&5&3\end{vmatrix} = -1\cdot\begin{vmatrix}1&3\\5&3\end{vmatrix} = -1\cdot(3-15) = \answer{12} \]
+    <p class="fragment">$|G|\neq0$, so the system <strong>is</strong> controllable, even though $u$ acts directly on $x^{(2)}$ only.</p>
+  </section>
+</section>
+
+<!-- ===================================================== Ex 16.2 -->
+<section class="dense">
+  <div class="box example">
+    <span class="box-title">Example 16.2</span>
+    <p>By computing $G$, decide whether $\ \dot{\mathbf{x}} = A\mathbf{x}+Bu(t)\ $ with</p>
+    \[ A = \begin{bmatrix}0&1&0\\0&0&1\\0&1&0\end{bmatrix},\qquad B=\begin{bmatrix}0\\1\\1\end{bmatrix} \]
+    <p>is controllable.</p>
+  </div>
+  <div class="fragment">
+    <span class="solution-label">Solution</span>
+    \[ AB = \begin{bmatrix}1\\1\\1\end{bmatrix}, \qquad A^2B=A(AB) = \begin{bmatrix}1\\1\\1\end{bmatrix} \implies \answer{G=\begin{bmatrix}0&1&1\\1&1&1\\1&1&1\end{bmatrix}} \]
+  </div>
+  <p class="fragment">Rows 2 and 3 of $G$ are equal, so $\mathrm{rank}\,G = 2 &lt; 3$ and the system is <strong>not</strong> controllable.</p>
+  <p class="fragment small muted">Here $AB = A^2B$: once a new column repeats an earlier direction, later columns add nothing new.</p>
+</section>
+
+<!-- ===================================================== NEW: neuromodulation (vertical stack) -->
+<section>
+  <section>
+    <h3>Application: which brain region should we stimulate?</h3>
+    <p>Lecture 15 mentioned stopping epileptic seizures. A (very) simplified model: three brain regions, activity $x^{(i)}$, each decaying and driving the next one along a chain. We may stimulate <strong>one</strong> region (one electrode):</p>
+    \[ \dot{\mathbf{x}} = \begin{bmatrix}-1&0&0\\1&-1&0\\0&1&-1\end{bmatrix}\mathbf{x} + B\,u(t) \]
+    <figure class="fragment">
+      <img src="figures/svg/LSL16-network.svg" style="height:230px;width:auto;max-width:100%"
+           alt="Two copies of a chain of three brain regions, 1 to 2 to 3. On the left the input u(t) enters region 1 and all regions are reached: controllable. On the right the input enters region 3 only: not controllable.">
+    </figure>
+    <aside class="notes">NEW, optional. A toy model, not a realistic brain: real studies use networks of tens to hundreds of regions built from brain-imaging data, but the question asked is exactly this one: which regions must be stimulated to steer the whole network. Background reading for interested students: Gu et al., "Controllability of structural brain networks", Nature Communications (2015). Related to Problem Sheet 8 Controllability Q4 (why a zero in B need not matter), so do not work through Q4 here.</aside>
+  </section>
+
+  <section class="dense">
+    <h3>Application (ctd): apply the rank test</h3>
+    <div class="cols even" style="align-items:start">
+      <div class="box example">
+        <span class="box-title">Stimulate region 1: $B = (1,0,0)^T$</span>
+        \[ AB = \begin{bmatrix}-1\\1\\0\end{bmatrix},\quad A^2B = \begin{bmatrix}1\\-2\\1\end{bmatrix} \]
+        \[ G = \begin{bmatrix}1&-1&1\\0&1&-2\\0&0&1\end{bmatrix},\quad |G| = 1 \]
+        <p><strong>Controllable:</strong> one electrode can steer all three regions.</p>
+      </div>
+      <div class="box example fragment">
+        <span class="box-title">Stimulate region 3: $B = (0,0,1)^T$</span>
+        \[ AB = \begin{bmatrix}0\\0\\-1\end{bmatrix},\quad A^2B = \begin{bmatrix}0\\0\\1\end{bmatrix} \]
+        \[ G = \begin{bmatrix}0&0&0\\0&0&0\\1&-1&1\end{bmatrix},\quad \mathrm{rank}\,G = 1 \]
+        <p><strong>Not controllable:</strong> region 3 feeds nothing, so regions 1 and 2 are out of reach.</p>
+      </div>
+    </div>
+    <p class="fragment small"><span class="accent">The lesson:</span> where you put the input matters as much as how strong it is. Try region 2 yourself (answer in the speaker notes).</p>
+    <aside class="notes">Region 2, B = (0,1,0)^T: AB = (0,-1,1)^T, A^2B = (0,1,-2)^T, so the first row of G is zero and rank G = 2: not controllable (region 1 is upstream of the electrode). Only region 1 works.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 16</h2>
+  <ul class="agenda">
+    <li class="done">The controllability matrix</li>
+    <li class="current">Introduction to observability theory</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Observability (vertical stack) -->
+<section>
+  <section>
+    <h3>Observability</h3>
+    <p>Related to controllability is <em>observability</em>. For the system</p>
+    \[ \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}+B\mathbf{u}(t), \quad \mathbf{x}(0)=\mathbf{x}_0 \qquad(*) \]
+    <p>suppose we cannot measure $\mathbf{x}$ directly, only the output $\ \mathbf{y}=C\mathbf{x}$, with $C\in\mathbb{R}^{q\times n}$.</p>
+    <div class="fragment box definition">
+      <span class="box-title">Definition 16.1 (observability)</span>
+      <p>The system (*) is <em>observable</em> on the interval $[0, t_f]$ if knowledge of the input $\mathbf{u}(t)$ and the output $\mathbf{y}(t)$ for all $t\in[0, t_f]$ is sufficient to determine the initial state $\mathbf{x}(0)$ uniquely.</p>
+    </div>
+    <p class="fragment small">Once $\mathbf{x}(0)$ is known, $\mathbf{x}(t)$ follows for every $t$ (Lecture 15), so this is the same as recovering the whole trajectory.</p>
+    <aside class="notes">Corrected (E15): the original definition assumed x(0) was known and asked for x(t_f), which is always possible. Observability is about recovering the unknown x(0) from u and y.</aside>
+  </section>
+
+  <section class="dense">
+    <h3>The observability matrix</h3>
+    <p>It can be shown that (*) is observable if and only if the <em>observability matrix</em></p>
+    <div class="box definition">
+      <span class="box-title">The observability matrix</span>
+      \[ \answer{\theta = \begin{bmatrix}C\\CA\\\vdots\\CA^{n-1}\end{bmatrix}\in\mathbb{R}^{nq\times n}} \]
+    </div>
+    <p>has full rank $n$. Recall $C\in \mathbb{R}^{q\times n}$ and $A\in\mathbb{R}^{n\times n}$.</p>
+    <table class="compare fragment">
+      <thead><tr><th></th><th>Controllability</th><th>Observability</th></tr></thead>
+      <tbody>
+        <tr><td>Question</td><td>Can the input reach every state?</td><td>Can the output reveal every state?</td></tr>
+        <tr><td>Matrix</td><td>columns $B, AB, \ldots, A^{n-1}B$</td><td>rows $C, CA, \ldots, CA^{n-1}$</td></tr>
+        <tr><td>Test</td><td>$\mathrm{rank}\,G = n$</td><td>$\mathrm{rank}\,\theta = n$</td></tr>
+      </tbody>
+    </table>
+  </section>
+</section>
+
+<!-- ===================================================== Ex 16.3 -->
+<section class="dense">
+  <div class="box example">
+    <span class="box-title">Example 16.3</span>
+    <p>Let $\ A=\begin{bmatrix}0&1&1\\-1&-2&-1\\3&5&2\end{bmatrix}$ and $C=\begin{bmatrix}1&0&0\end{bmatrix}$.</p>
+    <p>$y = C\mathbf{x} = x^{(1)}$, i.e. we measure only the first variable. Is the system observable?</p>
+  </div>
+  <div class="fragment">
+    <span class="solution-label">Solution</span>
+    \[ \theta = \begin{bmatrix}C\\CA\\CA^2\end{bmatrix} = \begin{bmatrix}1&0&0\\0&1&1\\2&3&1\end{bmatrix}\implies |\theta| = 1\cdot \begin{vmatrix}1&1\\3&1\end{vmatrix}=\answer{-2} \]
+  </div>
+  <p class="fragment">$|\theta|\neq0$: even though we measure only one variable, the system <strong>is</strong> observable.</p>
+  <aside class="notes">Same A as Example 16.1. CA is the first row of A; CA^2 = (CA)A = (2, 3, 1).</aside>
+</section>
+
+<!-- ===================================================== Ex 16.4 (vertical stack) -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 16.4</span>
+      <p>Show that the system $\ \dot{\mathbf{x}}=A\mathbf{x}+Bu,\ \ y=C\mathbf{x}\ $ with</p>
+      \[ A=\begin{bmatrix}1&-1&0\\1&0&1\\0&1&k\end{bmatrix},\quad B=\begin{bmatrix}0\\0\\1\end{bmatrix},\quad C=\begin{bmatrix}-1&1&0\end{bmatrix} \]
+      <p>is controllable whatever the value of the constant $k$, and observable for all values of $k$ except one, which is to be determined.</p>
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      \[ AB=\begin{bmatrix}0\\1\\k\end{bmatrix},\quad A^2B=A(AB)=\begin{bmatrix}-1\\k\\1+k^2\end{bmatrix}
+      \implies \answer{G=\begin{bmatrix}0&0&-1\\0&1&k\\1&k&1+k^2\end{bmatrix}} \]
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 16.4 (ctd)</h3>
+    <p>Expanding along the first row,</p>
+    \[ |G|=\begin{vmatrix}0&0&-1\\0&1&k\\1&k&1+k^2\end{vmatrix}=-1\cdot\begin{vmatrix}0&1\\1&k\end{vmatrix} = -1\cdot(0-1)=1 \]
+    <p>$|G| = 1 \neq 0$ for every $k$: the system is controllable whatever the value of $k$.</p>
+    <div class="fragment">
+      <p>For observability:</p>
+      \[ CA=\begin{bmatrix}0&1&1\end{bmatrix},\qquad CA^2=(CA)A=\begin{bmatrix}1&1&1+k\end{bmatrix}
+      \implies \answer{\theta=\begin{bmatrix}-1&1&0\\0&1&1\\1&1&1+k\end{bmatrix}} \]
+    </div>
+    <aside class="notes">Corrected: the original wrote "G = |...|" for the determinant.</aside>
+  </section>
+
+  <section>
+    <h3>Example 16.4 (ctd)</h3>
+    <p>Finally, compute $|\theta|$ to see for which $k$ the system is observable:</p>
+    \[ \begin{align*}
+      |\theta|=\begin{vmatrix}-1&1&0\\0&1&1\\1&1&1+k\end{vmatrix}&=-1\begin{vmatrix}1&1\\1&1+k\end{vmatrix}-1\begin{vmatrix}0&1\\1&1+k\end{vmatrix}\\
+      &=-k-(-1) = \answer{1-k}
+    \end{align*} \]
+    <p class="fragment">So the system is observable <strong>except when $k=1$</strong>.</p>
+    <p class="fragment small muted">Check: with $k=1$, $\theta$ has rows $(-1,1,0)$, $(0,1,1)$, $(1,1,2)$, and the third row is $-1\times$ the first plus $2\times$ the second.</p>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: where used today -->
+<section>
+  <h3>Where these ideas are used today</h3>
+  <ul>
+    <li class="fragment"><strong>Navigation and sensor fusion.</strong> Kalman's filter estimates a hidden state $\mathbf{x}$ from noisy measurements $\mathbf{y}=C\mathbf{x}$, as in spacecraft and aircraft guidance and the GPS and motion sensors in a phone. It can only succeed if the system is <em>observable</em>.</li>
+    <li class="fragment"><strong>Machine learning.</strong> "State-space" sequence models (for example S4 and Mamba) process text and audio with exactly the equations of this module, $\mathbf{x}_{k+1}=A\mathbf{x}_k+B\mathbf{u}_k$, $\ \mathbf{y}_k=C\mathbf{x}_k$, with $A$, $B$, $C$ learned from data. A direction of the state that is uncontrollable or unobservable can never influence the output: it is wasted model capacity.</li>
+    <li class="fragment"><strong>Network control.</strong> Which nodes of a power grid, a gene network or the brain must we drive to steer the whole network? That is the rank test again.</li>
+  </ul>
+  <aside class="notes">NEW, optional motivation; nothing here is examinable. The discrete-time form x_{k+1} = A x_k + B u_k is the one used in Lecture 17.</aside>
+</section>
+
+<!-- ===================================================== NEW: quick check -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (3 minutes)</span>
+    <p>(a) With $A=\begin{bmatrix}1&0\\0&2\end{bmatrix}$, which input matrix makes $\dot{\mathbf{x}}=A\mathbf{x}+Bu$ controllable?</p>
+    <ol class="choices">
+      <li>$B=(1,0)^T$</li>
+      <li>$B=(0,1)^T$</li>
+      <li>$B=(1,1)^T$</li>
+      <li>none of them</li>
+    </ol>
+    <p>(b) With $A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}$, which output is <strong>not</strong> observable: $\ C=(1,\,0)$, $\ C=(0,\,1)$ or $\ C=(1,\,1)$?</p>
+  </div>
+  <div class="fragment">
+    <p><strong>Answers.</strong> (a) <strong>C:</strong> $AB=(1,2)^T$, so $G=\begin{bmatrix}1&1\\1&2\end{bmatrix}$ and $|G|=1$. For A and B, $AB$ is a multiple of $B$, so $\mathrm{rank}\,G=1$: the two equations are uncoupled and $u$ reaches only one of them.
+    (b) $C=(1,1)$: $CA=(-2,-2)$, so $\theta=\begin{bmatrix}1&1\\-2&-2\end{bmatrix}$ has $|\theta|=0$. (The other two give $|\theta| = 1$ and $2$.)</p>
+  </div>
+  <aside class="notes">Part (b): A has eigenvalues -1 and -2, and the eigenvector (1,-1)^T for -1 satisfies C(1,-1)^T = 0 when C = (1,1), so that mode is invisible in the output.</aside>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes</h3>
+  <div class="cols even" style="align-items:start">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Multiplying in the wrong order: $G$ uses $AB$ (columns), $\theta$ uses $CA$ (rows), never $BA$ or $AC$.</li>
+        <li>Computing $A^2$ first: $A^2B = A(AB)$ and $CA^2=(CA)A$ are quicker.</li>
+        <li>Going past $A^{n-1}B$: by Cayley–Hamilton, $A^nB$ adds nothing.</li>
+        <li>Using a determinant when $G$ is not square ($p&gt;1$ inputs): check the rank instead.</li>
+        <li>Judging from the zeros in $B$: Example 16.1 is controllable although $u$ enters one equation only.</li>
+      </ul>
+    </div>
+    <div class="box check">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>$G$ is $n\times np$; $\theta$ is $nq\times n$.</li>
+        <li>Two equal (or proportional) rows or columns mean the rank is not full.</li>
+        <li>Does the answer make sense physically? Can the input reach every part of the system (look at the network)?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 16 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>the controllability matrix</li>
+        <li>introduction to observability</li>
+      </ul>
+    </li>
+    <li>After this lecture you should
+      <ul>
+        <li>be able to compute the controllability matrix for a system and use it to determine whether the system is controllable</li>
+        <li>be aware of the concept of Observability and how it relates to Controllability</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 8, Controllability Q1–Q4 and Observability Q1–Q3</p>
+  <aside class="notes">Review items unchanged (word for word, including the capitals in "Observability" and "Controllability").</aside>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]   // named colour: MathJax reads '#' as a parameter and splits options on commas
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
 </html>
-
-
-
-
-
-

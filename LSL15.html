@@ -1,403 +1,348 @@
 <!DOCTYPE html>
-<html>
+<!--
+  Restyled Lecture 15 (introduction to controllability theory), December 2026, pilot format.
+  New teaching material is marked NEW; every NEW slide is optional and can be skipped (handbook content unchanged).
+  Original backed up; also in Dropbox version history.
+  Also fixes: v3 CSS with v4 JS, Reveal.initialize twice, KaTeX ("latest", CDN), \color{white} boxes, <font size>,
+  absolutely positioned screenshots with coloured borders.
+
+  Corrections (please check; error E14 in agent-notes.md):
+    1. Solution formula: "\mathrm{f}\tau" -> \mathrm{d}\tau.
+    2. Definition 15.1 now says "for every x_0, x_f": the proof of the converse (steering 0 to x_1) needs this.
+    3. Ex 15.1: "(1-t)(-1+-t)+1" -> "(1-t)(-1-t)+1"; "[alpha beta]^T" (a column) -> the row vector [alpha beta].
+    4. Typos: "satelite" -> "satellite"; "altitude control" -> "attitude (orientation) control" (confirmed by the module leader).
+  The Gramian criterion is now stated in a theorem box (wording of the claim unchanged).
+  Control.png (a hand-drawn sketch) replaced by a computed figure of Ex 15.1 being steered with the Gramian control.
+  Ex 15.1 checked with sympy (e^{At}, H, J); the steering figure hits x_f to 1e-14.
+  No history slide here: the Gramian carries no name; the Kalman history slide is in Lecture 16 (pilot).
+  Neuromodulation example: in Lecture 16 (pilot); here a pointer only.
+  NEW: "what controllability looks like" (reachable targets figure); the steering figure; quick check (no PS8 matrices);
+  common mistakes.
+  Figure script: ../scripts/makefigs_lsl15.py
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
-  
-        <style>
-        .container {
-            display: flex;
-        }
-        
-        .half {
-            flex: 1;
-            padding: 20px;
-        }
-    </style>
-  
+  <title>Linear Systems, Lecture 15: Introduction to controllability</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ls-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<section>
-		<h1>Linear Systems</h1>
-		<h2>Lecture 15</h2>
-		<p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-		<p style="color: #00FF00">Nottingham Trent University</p>
-    </section>
-	  <!-- ################################################### -->
-      <!-- ################################################### -->
-	<section align="left">
-		<h1>Linear Systems L15</h1>
-		<br>
-		<ul>
-			<span style="color: #00FF00"> 
-			<li>Introduction to controllability theory</li>
-			</span>
-			<br>
-			<li>Examples</li>			
-		</ul>
-	</section>				
-			
-											
-	<section>
-		<section  align="left">					
-			<h2>Introduction to controllability theory</h2>					
-					
-			<p>Recall that we previously found that the equation</p>					
-			\[
-			 \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}+\mathbf{f}(t): \quad \mathbf{x}(0)=\mathbf{x}_0
-			\]
-						
-			<p>Has solution</p>
-			\[
-			\color{magenta}{\boxed{\color{white}{
-			\mathbf{x}(t) = e^{At}\mathbf{x}_0+\int_0^te^{A(t-\tau)}\mathbf{f}(\tau)\mathrm{f}\tau
-			}}}
-			\]
-			<span class="fragment fade-in">
-			<p>Now, suppose we consider the following form of inhomogeneity</p>
-			\[
-			\mathbf{f}(t) = B\mathbf{u}(t) \quad\text{where}\quad B\in\mathbb{R}^{n\times p}
-			\]
-			<p>And</p>
-			\[
-			 \mathbf{u}(t)=\begin{bmatrix}u^{(1)}(t)&u^{(2)}(t)&\ldots&u^{(p)}(t)\end{bmatrix}^T\in\mathbb{R}^p
-			\]
-			<p>Then...</p>
-			</span>
-			
-		</section>
-		<section  align="left">		
-		<p>...The system of ODEs becomes</p>
-			\[
-			 \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}+B\mathbf{u}(t): \quad \mathbf{x}(0)=\mathbf{x}_0
-			\]
-		<p>And the solution</p>				
-		\[
-		 \begin{align*}
-		 \mathbf{x}(t_f)&=e^{At_f}\mathbf{x}_0+\int_0^{t_f}e^{A(t_f-\tau)}B\mathbf{u}(\tau)\mathrm{d}\tau\\
-		 &=e^{At_f}\mathbf{x}_0+\int_0^{t_f}e^{A\tau}B\mathbf{u}(t_f-\tau)\mathrm{d}\tau
-		 \end{align*}
-		\]
-		<br>
-		<span class="fragment fade-in">
-		<p>We say that the function $\mathbf{u}(t)$ is a <em>control function</em> and the aim is to choose it so
-		that we can 'control' the system from a point $\mathbf{x}_0$ at time $t=0$ to a point $\mathbf{x}_f$ at time $t=t_f$</p>
-		
-		<img style="margin:0px;padding:0px;position:absolute;top:0px;left:750px"				
-		height="350"					
-		src="figures/Control.png">		
-		</span>		
-		</section>
-		
-		<section  align="left">										
-		<div>
-			<div style="float: left; width: 50%">
-			<p>Real-world controllability problems include, for example:</p>
-			<ul>
-				<li class="fragment fade-in" data-fragment-index="1">autonomous vehicles</li><br>
-				<li class="fragment fade-in" data-fragment-index="2">altitude control in satelite communication</li><br>
-				<li class="fragment fade-in" data-fragment-index="3">seizure termination in epilepsy</li><br>
-				<li class="fragment fade-in">other computer systems</li>			
-			</ul>
-				
-			<br>	
-			<p class="fragment fade-in" style="color:#00FF00"><b>What is $\mathbf{x}_0$ and $\mathbf{x}_f$ in the above examples?</b></p>
-			</div>
-			<div class="r-stack" style="float: right; width: 50%">
-            <!-- Content for the second section -->            
-			
-			<img class="fragment" data-fragment-index="1" src="figures/Vehicles.png" style="position:absolute;top:0px;left:500px;border: 3px solid #00FF00" height="250">
-			<img class="fragment" data-fragment-index="2" src="figures/Satellite.png" style="position:absolute;top:200px;left:450px;border: 3px solid red" height="250">
-			<img class="fragment" data-fragment-index="3" src="figures/Epillepsy.png" style="position:absolute;top:350px;left:600px;border: 3px solid yellow" height="250">
-			</div>
-		</div>
-		
-		</section>
-	</section>
-			
-	
-	<section  align="left">										
-		<textBox touch-action="none">
-            <boxTitle>
-              <h3>Definition 15.1 (controllability)</h3>
-            </boxTitle>
-			<p>Given $t_f\in\mathbb{R}$ and $\mathbf{x}_0, \mathbf{x}_f\in\mathbb{R}^n$ a system of the form</p>            
-			\[
-			\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}+B\mathbf{u}(t):\quad \mathbf{x}(0)=\mathbf{x}_0
-			\]
-			<p>is said to be <em>controllable</em> on the interval $[0, t_f]$ if there exists a <em>control</em> $\mathbf{u}(t)$
-			defined on $[0, t_f]$ such that if $\mathbf{x}(0)=\mathbf{x}_0$ then $\mathbf{x}(t_f)=\mathbf{x}_f$</p>
-          </textBox>
-			
-			<br>
-			<p class="fragment fade-in" style="color:#00FF00"><b>Over the next few lectures we shall derive conditions for such a system to be controllable</b></p>
-	</section>
-	
-	<section>
-		<section  align="left">										
-		<p>It can be shown that a system is controllable on $[0, t_f]$ iff the following matrix is <em>nonsingular</em></p>
-		\[
-		 W(0,t_f) = \int_0^{t_f}e^{A\tau}BB^Te^{A^T\tau}\mathrm{d}\tau
-		\]
-		
-		<span class="fragment fade-in">
-		<p>To see this suppose that $W$ is nonsingular and set </p>
-		\[
-		\mathbf{u}(t) = B^Te^{A^T(t_f-t)}W^{-1}(0,t_f)\left[\mathbf{x}_f-e^{At_f}\mathbf{x}_0\right]
-		\]
-		</span>
-		
-		<span class="fragment fade-in">
-		<p>Substituting this into the solution of our ODE gives</p>
-		<font size="5">
-		\[
-		\begin{align*}
-		\mathbf{x}_f &=e^{At_f}\mathbf{x}_0+\int_0^{t_f}e^{A(t_f-\tau)}B\mathbf{u}(\tau)\mathrm{d}\tau\\
-		&=e^{At_f}\mathbf{x}_0+\int_0^{t_f}e^{A(t_f-\tau)}BB^Te^{A^T(t_f-\tau)}W^{-1}(0,t_f)\left[\mathbf{x}_f-e^{At_f}\mathbf{x}_0\right]\mathrm{d}\tau\\
-		&= e^{At_f}\mathbf{x}_0+\color{red}{\boxed{\color{white}{\int_0^{t_f}e^{A(t_f-\tau)}BB^Te^{A^T(t_f-\tau)}\mathrm{d}\tau}}}\color{white}{
-		\cdot W^{-1}(0,t_f)\left[\mathbf{x}_f-e^{At_f}\mathbf{x}_0\right]}
-		\end{align*}
-		\]
-		</font>
-		<p>The integral in the red box looks a lot like $\displaystyle W(0,t_f)$ ...</p>
-		</span>
-		</section>
-		
-		<section  align="left">		
-		<p>Let $\xi=t_f-\tau$</p>
-		<p>Then we can rewrite the integral</p>
-		\[
-		\int_0^{t_f}e^{A(t_f-\tau)}BB^Te^{A^T(t_f-\tau)}\mathrm{d}\tau = \int_0^{t_f}e^{A\xi}BB^Te^{A^T\xi}\mathrm{d}\xi=W(0,t_f)
-		\]
-		
-		<span class="fragment fade-in">
-		<p>This means we can write the RHS of the last equation on the previous slide as</p>
-		<font size="5">
-		\[
-		\begin{align*}
-		e^{At_f}\mathbf{x}_0+\int_0^{t_f}e^{A(t_f-\tau)}BB^Te^{A^T(t_f-\tau)}\mathrm{d}\tau
-		\cdot W^{-1}(0,t_f)\left[\mathbf{x}_f-e^{At_f}\mathbf{x}_0\right] &= e^{At_f}\mathbf{x}_0+W(0,t_f)W^{-1}(0,t_f)\left[\mathbf{x}_f-e^{At_f}\mathbf{x}_0\right]\\
-		&=e^{At_f}\mathbf{x}_0+\mathbf{x}_f-e^{At_f}\mathbf{x}_0\\
-		&=\mathbf{x}_f
-		\end{align*}		
-		\]
-		</font>
-		<p>Which gives the required result</p>			
-		</span>
-		
-		<p class="fragment fade-in">Thus if $W(0,t_f)$ is nonsingular (<em>i.e.</em> invertible) then we can control the system of ODEs</p>
-		</section>
-		
-		<section  align="left">	
-		<p>To show controllability implies nonsingularity of $W(0,t_f)$	we suppose instead that $W(0, t_f)$ is singular</p>
-		
-		<span class="fragment fade-in">
-		<p>For a singular matrix we can always find non-zero solutions to the equation</p>
-		\[
-		 \mathbf{x}_1^TW(0,t_f)=\mathbf{0}
-		\]
-		<p>So that</p>
-		\[
-		 \mathbf{x}_1^TW(0,t_f)\mathbf{x}_1=0
-		\]
-		</span>
-		
-		<span class="fragment fade-in">
-		<p>And</p>
-		\[
-		 \begin{align*}
-		 \mathbf{x}_1^TW(0,t_f)\mathbf{x}_1&=\mathbf{x}_1^T\int_0^{t_f}e^{A\tau}BB^Te^{A^T\tau}\mathrm{d}\tau\mathbf{x}_1\\
-		 &=\int_0^{t_f}\left(\mathbf{x}_1^Te^{A\tau}B\right)\cdot\left(B^Te^{A^T\tau}\mathbf{x}_1\right)\mathrm{d}\tau\\
-		 &=\int_0^{t_f}\left(B^Te^{A^T\tau}\mathbf{x}_1\right)^T\cdot\left(B^Te^{A^T\tau}\mathbf{x}_1\right)\mathrm{d}\tau = \int_0^{t_f}||B^Te^{A^T\tau}\mathbf{x}_1||^2\mathrm{d}\tau
-		 \end{align*}
-		\]
-		</span>
-		</section>
-		
-		<section  align="left">	
-		<p>Now since</p>
-		\[
-		\int_0^{t_f}||B^Te^{A^T\tau}\mathbf{x}_1||^2\mathrm{d}\tau = 0
-		\]
-		<p>We deduce that</p>
-		\[
-		 B^Te^{A^T\tau}\mathbf{x}_1 = \mathbf{x}_1^Te^{A\tau}B =  0
-		\]
-		<span class="fragment fade-in">
-		<p>Now if a system is controllable we can take it from $0$ at time $t=0$ to $\mathbf{x}_1$ at time $t=t_f$ so that</p>
-		\[
-		\mathbf{x}(t_f) = \mathbf{x}_1=e^{At_f}\cdot\mathbf{0}+\int_0^{t_f}e^{A\tau}B\mathbf{u}(t_f-\tau)\mathrm{d}\tau =\int_0^{t_f}e^{A\tau}B\mathbf{u}(t_f-\tau)\mathrm{d}\tau
-		\]
-		<p>Thus</p>
-		\[
-		\color{#00FF00}{\boxed{\color{white}{
-		\begin{align*}
-		\mathbf{x}_1^T\mathbf{x}_1 =\mathbf{x}_1^T\int_0^{t_f}e^{A\tau}B\mathbf{u}(t_f-\tau)\mathrm{d}\tau&=\int_0^{t_f}\mathbf{x}_1^Te^{A\tau}B\mathbf{u}(t_f-\tau)\mathrm{d}\tau\\
-		&=0 \implies \text{a contradiction since $\mathbf{x}_1$ was assumed non-zero}
-		\end{align*}
-		}}}
-		\]
-		</span>
-		</section>
-	</section>
-		
-			
-		  <!-- ################################################### -->
-      <!-- ################################################### -->
-	<section align="left">
-		<h1>Linear Systems L15</h1>
-		<br>
-		<ul>			
-			<li>Introduction to controllability theory</li>			
-			<br>
-			<span style="color: #00FF00"> 
-			<li>Examples</li>			
-			</span>
-		</ul>
-	</section>				
-			
-	<section>
-		<section  align="left">									
-		
-		<h3>Example 15.1</h3> 
-		<p>Show that the system</p>
-		\[
-		 \frac{\mathrm{d}}{\mathrm{d}t}\begin{bmatrix}x^{(1)}\\x^{(2)}\end{bmatrix} = \begin{bmatrix}1&-1\\1&-1\end{bmatrix}\begin{bmatrix}x^{(1)}\\x^{(2)}\end{bmatrix}+\begin{bmatrix}1\\0\end{bmatrix}u
-		\]
-		<p>Is controllable</p>
-		
-		<h3>Solution</h3>
-		<span class="fragment fade-in">
-		<p>Note that it is sometimes easier to check that no non-zero solutions of the equation</p>
-		\[
-		 \mathbf{x}^Te^{At}B=0
-		\]
-		<p>exist. This is equivalent to showing that $W(0,t_f)$ is non-singular</p>
-		</span>
-		
-		<span class="fragment fade-in">
-		<p>Thus we need to compute $e^{At}$, where</p>
-		\[
-		 A = \begin{bmatrix}1&-1\\1&-1\end{bmatrix}
-		\]		
-		</span>
-		</section>
-		
-		<section  align="left">									
-		<p>The characteristic polynomial of $A$ is</p>
-		\[
-		\chi_A(t) = \begin{vmatrix}1-t&-1\\1&-1-t\end{vmatrix} = (1-t)(-1+-t)+1 = t^2
-		\]
-		
-		<span class="fragment fade-in">
-		<p>To find the eigenvectors we solve</p>
-		\[
-		A\mathbf{u}=\mathbf{0}\implies \begin{bmatrix}1&-1\\1&-1\end{bmatrix}\mathbf{u}=\mathbf{0}\quad\text{or}\quad \begin{bmatrix}1&-1\\0&0\end{bmatrix}\mathbf{u}=\mathbf{0}
-		\]
-		<p>So that the eigenspace is given by</p>
-		\[
-		\color{magenta}{\boxed{\color{white}{
-		\Biggl \{ \alpha\begin{bmatrix}1\\1\end{bmatrix}: \alpha\in\mathbb{R} \Biggr \}
-		}}}
-		\]
-		</span>
-		
-		<span class="fragment fade-in">
-		<p>To find a generalised eigenvector we choose any vector not in the eigenspace <em>e.g.</em> $\displaystyle \mathbf{v}=\begin{bmatrix}0&-1\end{bmatrix}^T$ which has related eigenvector</p>
-		\[
-		 \mathbf{u} = \begin{bmatrix}1&-1\\1&-1\end{bmatrix}\begin{bmatrix}0\\-1\end{bmatrix} = \begin{bmatrix}1\\1\end{bmatrix}\implies 
-		 \color{#00FF00}{\boxed{\color{white}{
-		 H =\begin{bmatrix}1&0\\1&-1\end{bmatrix} = H^{-1} \quad\text{and}\quad J=\begin{bmatrix}0&1\\0&0\end{bmatrix}
-		 }}}
-		\]
-		</span>
-		</section>
-		
-		<section  align="left">									
-		<p>It follows that</p>
-		\[
-		\begin{align*}
-		e^{At} = He^{Jt}H^{-1} &= \begin{bmatrix}1&0\\1&-1\end{bmatrix} \begin{bmatrix}1&t\\0&1\end{bmatrix}\begin{bmatrix}1&0\\1&-1\end{bmatrix}\\
-		&=\begin{bmatrix}1&0\\1&-1\end{bmatrix}\begin{bmatrix}1+t&-t\\1&-1\end{bmatrix} = \color{#00FF00}{\boxed{\color{white}{\begin{bmatrix}1+t&-t\\t&1-t\end{bmatrix}}}}
-		\end{align*}
-		\]
-		
-		<span class="fragment fade-in">
-		<p>Now </p>
-		\[
-		e^{At}B = \begin{bmatrix}1+t&-t\\t&1-t\end{bmatrix}\begin{bmatrix}1\\0\end{bmatrix} = \begin{bmatrix}1+t\\t\end{bmatrix} 
-		\]
-		</span>
-		
-		<span class="fragment fade-in">
-		<p>And setting $\displaystyle \mathbf{x}=\begin{bmatrix}\alpha&\beta\end{bmatrix}^T$ arbitrarily</p>
-		\[
-		\mathbf{x}^Te^{At}B = \begin{bmatrix}\alpha&\beta\end{bmatrix}^T\begin{bmatrix}1+t\\t\end{bmatrix} = \alpha +(\alpha + \beta)t = 0
-		\]
-		<p>Which $\displaystyle \implies \alpha = \alpha+\beta = 0$ so that $\mathbf{x}=0$</p>
-		</span>
-		<p class="fragment fade-in">We see that <em>no</em> non-zero solutions exist and so the system <em>is</em> controllable</p>
-		</section>
-	</section>
+<section class="title-slide">
+  <h1>Linear Systems</h1>
+  <p class="module-code">MATH30451</p>
+  <p class="lecture">Lecture 15: Introduction to controllability theory</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">The NEW slides (what controllability looks like, steering Example 15.1, quick check, common mistakes) are optional.</aside>
+</section>
 
-	<section>
-		<h2 style="color:#00FF00">Lecture 15 Review</h2>
-		<br>				
-		<ul>						
-			<li>In this lecture we covered</li>
-					<ul>
-						<li>introduction to controllability</li>													
-						<li>examples</li>
-					</ul><br>
-					<li>After this lecture you should </li>
-					<ul>
-						<li>have an awareness of mathematical control theory and its applications</li>												
-						<li>be able to solve simple controllability problems</li>												
-					</ul><br>					
-		</ul>			
-	</section>
-						
-		</div>
-	</div>
+<section class="agenda-slide">
+  <h2>Lecture 15</h2>
+  <ul class="agenda">
+    <li class="current">Introduction to controllability theory</li>
+    <li>Examples</li>
+  </ul>
+</section>
 
-	<script src="dist/reveal.js"></script>
-	<script src="plugin/notes/notes.js"></script>
-	<script src="plugin/markdown/markdown.js"></script>
-	<script src="plugin/highlight/highlight.js"></script>
-	<script>
-		// More info about initialization & config:
-		// - https://revealjs.com/initialization/
-		// - https://revealjs.com/config/
-		Reveal.initialize({
-			hash: true,
-				// Learn about plugins: https://revealjs.com/plugins/
-			plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
-		});
-	</script>
-          <script src="plugin/math/math.js"></script>
-          <script>
-            Reveal.initialize({ plugins:[ RevealMath.KaTeX ] });
-          </script>
+<!-- ===================================================== Introduction (vertical stack) -->
+<section>
+  <section>
+    <h3>Introduction to controllability theory</h3>
+    <p>Recall (Lecture 13) that</p>
+    \[ \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}+\mathbf{f}(t),\qquad \mathbf{x}(0)=\mathbf{x}_0 \]
+    <p>has solution</p>
+    \[ \answer{\mathbf{x}(t) = e^{At}\mathbf{x}_0+\int_0^te^{A(t-\tau)}\mathbf{f}(\tau)\,\mathrm{d}\tau} \]
+    <div class="fragment">
+      <p>Now suppose the inhomogeneity has the form</p>
+      \[ \mathbf{f}(t) = B\mathbf{u}(t),\qquad B\in\mathbb{R}^{n\times p},\qquad \mathbf{u}(t)=\begin{bmatrix}u^{(1)}(t)&u^{(2)}(t)&\cdots&u^{(p)}(t)\end{bmatrix}^T\in\mathbb{R}^p. \]
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>Control functions</h3>
+    <p>The system of ODEs becomes</p>
+    \[ \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}+B\mathbf{u}(t),\qquad \mathbf{x}(0)=\mathbf{x}_0 \]
+    <p>with solution at time $t_f$</p>
+    \[ \begin{aligned}
+      \mathbf{x}(t_f)&=e^{At_f}\mathbf{x}_0+\int_0^{t_f}e^{A(t_f-\tau)}B\mathbf{u}(\tau)\,\mathrm{d}\tau
+      =e^{At_f}\mathbf{x}_0+\int_0^{t_f}e^{A\tau}B\mathbf{u}(t_f-\tau)\,\mathrm{d}\tau
+    \end{aligned} \]
+    <div class="fragment box definition">
+      <span class="box-title">Control function</span>
+      <p>We call $\mathbf{u}(t)$ a <em>control function</em>. The aim is to choose it so that we can "control" the system from a point $\mathbf{x}_0$ at time $t=0$ to a point $\mathbf{x}_f$ at time $t=t_f$.</p>
+    </div>
+    <aside class="notes">The second form uses the change of variable tau -> t_f - tau (Lecture 13).</aside>
+  </section>
+
+  <section class="dense">
+    <h3>Real-world controllability problems</h3>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:end">
+      <figure class="fragment" data-fragment-index="1"><img src="figures/Vehicles.png" style="max-height:200px" alt="Diagram of an automated car sensing its surroundings and controlling steering, braking and acceleration."><figcaption class="small">autonomous vehicles</figcaption></figure>
+      <figure class="fragment" data-fragment-index="2"><img src="figures/Satellite.png" style="max-height:200px" alt="Diagram of a space robot on a tether approaching a target satellite in orbit."><figcaption class="small">attitude (orientation) control of satellites</figcaption></figure>
+      <figure class="fragment" data-fragment-index="3"><img src="figures/Epillepsy.png" style="max-height:200px" alt="Brain-computer interface: EEG electrodes on a head with recorded signals."><figcaption class="small">seizure termination in epilepsy</figcaption></figure>
+    </div>
+    <p class="fragment">… and many other computer-controlled systems.</p>
+    <div class="fragment box check">
+      <span class="box-title">Think</span>
+      <p>What are $\mathbf{x}_0$ and $\mathbf{x}_f$ in each of these examples?</p>
+    </div>
+    <aside class="notes">Lecture 16 works a small model of the epilepsy example (steering activity in three brain regions). "Altitude" in the original corrected to "attitude" (confirmed by the module leader).</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Definition -->
+<section>
+  <div class="box definition">
+    <span class="box-title">Definition 15.1 (controllability)</span>
+    <p>Given $t_f&gt;0$, the system</p>
+    \[ \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}+B\mathbf{u}(t),\qquad \mathbf{x}(0)=\mathbf{x}_0 \]
+    <p>is said to be <em>controllable</em> on the interval $[0, t_f]$ if, <strong>for every</strong> $\mathbf{x}_0, \mathbf{x}_f\in\mathbb{R}^n$, there exists a <em>control</em> $\mathbf{u}(t)$ defined on $[0, t_f]$ such that if $\mathbf{x}(0)=\mathbf{x}_0$ then $\mathbf{x}(t_f)=\mathbf{x}_f$.</p>
+  </div>
+  <p class="fragment accent"><strong>Over the next few lectures we shall derive conditions for such a system to be controllable.</strong></p>
+  <aside class="notes">Correction: "for every x_0, x_f" added (E14). Without it, any single pair might be reachable by luck, and the proof below steers 0 to an arbitrary x_1.</aside>
+</section>
+
+<!-- NEW: what controllability looks like -->
+<section class="dense">
+  <h3>What controllability looks like</h3>
+  <p>Start at $\mathbf{0}$ and try to reach eight targets on the unit circle by time $t_f=1$, with one control $u$:</p>
+  <figure>
+    <img src="figures/svg/LSL15-reach.svg" style="height:340px;width:auto;max-width:100%"
+         alt="Left: for Example 15.1, eight curves from the origin each end exactly on one of eight targets on the unit circle. Right: for A = diag(-1,-2) with B = e_1, trajectories from the origin stay on the x1-axis; six of the eight targets (open circles) are never reached.">
+  </figure>
+  <p class="fragment">On the right, $\dot x^{(2)}=-2x^{(2)}$ never feels the control, so $x^{(2)}$ stays $0$: the control cannot reach most of the plane.</p>
+  <aside class="notes">NEW, optional. Left: the Gramian control constructed on the next slides. Right: constant controls u = a for nine values of a; any control gives x^(2) = 0.</aside>
+</section>
+
+<!-- ===================================================== Gramian (vertical stack) -->
+<section>
+  <section class="dense">
+    <div class="box theorem">
+      <span class="box-title">The controllability Gramian</span>
+      <p>It can be shown that a system is controllable on $[0, t_f]$ if and only if the following matrix is <em>nonsingular</em>:</p>
+      \[ W(0,t_f) = \int_0^{t_f}e^{A\tau}BB^Te^{A^T\tau}\,\mathrm{d}\tau \]
+    </div>
+    <div class="fragment">
+      <p>To see this, suppose that $W$ is nonsingular and set</p>
+      \[ \mathbf{u}(t) = B^Te^{A^T(t_f-t)}W^{-1}(0,t_f)\left[\mathbf{x}_f-e^{At_f}\mathbf{x}_0\right] \]
+    </div>
+    <div class="fragment">
+      <p>Substituting this into the solution of our ODE gives</p>
+      \[ \begin{aligned}
+        \mathbf{x}(t_f) &=e^{At_f}\mathbf{x}_0+\int_0^{t_f}e^{A(t_f-\tau)}B\mathbf{u}(\tau)\,\mathrm{d}\tau\\
+        &= e^{At_f}\mathbf{x}_0+\underbrace{\int_0^{t_f}e^{A(t_f-\tau)}BB^Te^{A^T(t_f-\tau)}\,\mathrm{d}\tau}_{\text{looks a lot like } W(0,t_f)}\, W^{-1}(0,t_f)\left[\mathbf{x}_f-e^{At_f}\mathbf{x}_0\right]
+      \end{aligned} \]
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>Nonsingular $W$ $\Rightarrow$ controllable</h3>
+    <p>Let $\xi=t_f-\tau$. Then</p>
+    \[ \int_0^{t_f}e^{A(t_f-\tau)}BB^Te^{A^T(t_f-\tau)}\,\mathrm{d}\tau = \int_0^{t_f}e^{A\xi}BB^Te^{A^T\xi}\,\mathrm{d}\xi=W(0,t_f) \]
+    <div class="fragment">
+      <p>So the right-hand side on the previous slide is</p>
+      \[ \begin{aligned}
+        e^{At_f}\mathbf{x}_0+W(0,t_f)W^{-1}(0,t_f)\left[\mathbf{x}_f-e^{At_f}\mathbf{x}_0\right]
+        &=e^{At_f}\mathbf{x}_0+\mathbf{x}_f-e^{At_f}\mathbf{x}_0 =\answer{\mathbf{x}_f}
+      \end{aligned} \]
+      <p>which gives the required result.</p>
+    </div>
+    <p class="fragment accent">Thus if $W(0,t_f)$ is nonsingular (i.e. invertible) then we can control the system of ODEs.</p>
+  </section>
+
+  <!-- NEW: steering figure -->
+  <section class="dense">
+    <h3>The control in action: Example 15.1</h3>
+    <p>For the system of Example 15.1 (below), steering $\mathbf{x}_0=(1,0)^T$ to $\mathbf{x}_f=(-1,1)^T$ in time $t_f=2$ with the control above:</p>
+    <figure>
+      <img src="figures/svg/LSL15-steer.svg" style="height:340px;width:auto;max-width:100%"
+           alt="Left: phase plane; without control the state runs off along a straight line, with the control it curves round and lands on the target x_f. Right: the control u(t) is a straight line falling from about 1.5 at t = 0 to about -4.5 at t = 2.">
+    </figure>
+    <aside class="notes">NEW, optional. Computed numerically (scipy): the trajectory reaches x_f to within 1e-14. Here u is linear in t because e^{A^T t} is linear in t (A is nilpotent). Not examinable aside: this u is the control with the least energy, the integral of u^2.</aside>
+  </section>
+
+  <section class="dense">
+    <h3>Controllable $\Rightarrow$ nonsingular $W$</h3>
+    <p>Suppose instead that $W(0, t_f)$ is singular.</p>
+    <div class="fragment">
+      <p>For a singular matrix we can always find non-zero solutions of $\ \mathbf{x}_1^TW(0,t_f)=\mathbf{0}$, so that $\ \mathbf{x}_1^TW(0,t_f)\mathbf{x}_1=0$.</p>
+    </div>
+    <div class="fragment">
+      <p>And</p>
+      \[ \begin{aligned}
+        \mathbf{x}_1^TW(0,t_f)\mathbf{x}_1&=\mathbf{x}_1^T\left(\int_0^{t_f}e^{A\tau}BB^Te^{A^T\tau}\,\mathrm{d}\tau\right)\mathbf{x}_1
+        =\int_0^{t_f}\left(\mathbf{x}_1^Te^{A\tau}B\right)\left(B^Te^{A^T\tau}\mathbf{x}_1\right)\mathrm{d}\tau\\
+        &=\int_0^{t_f}\left(B^Te^{A^T\tau}\mathbf{x}_1\right)^T\left(B^Te^{A^T\tau}\mathbf{x}_1\right)\mathrm{d}\tau = \int_0^{t_f}\left\|B^Te^{A^T\tau}\mathbf{x}_1\right\|^2\mathrm{d}\tau
+      \end{aligned} \]
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>Controllable $\Rightarrow$ nonsingular $W$ (continued)</h3>
+    <p>Since $\ \displaystyle\int_0^{t_f}\left\|B^Te^{A^T\tau}\mathbf{x}_1\right\|^2\mathrm{d}\tau = 0$, we deduce that $\ B^Te^{A^T\tau}\mathbf{x}_1 = \left(\mathbf{x}_1^Te^{A\tau}B\right)^T = \mathbf{0}$ for all $\tau\in[0,t_f]$.</p>
+    <div class="fragment">
+      <p>Now if the system is controllable we can take it from $\mathbf{0}$ at time $t=0$ to $\mathbf{x}_1$ at time $t=t_f$, so that</p>
+      \[ \mathbf{x}(t_f) = \mathbf{x}_1=e^{At_f}\mathbf{0}+\int_0^{t_f}e^{A\tau}B\mathbf{u}(t_f-\tau)\,\mathrm{d}\tau =\int_0^{t_f}e^{A\tau}B\mathbf{u}(t_f-\tau)\,\mathrm{d}\tau \]
+    </div>
+    <div class="fragment">
+      <p>Thus</p>
+      \[ \answer{\mathbf{x}_1^T\mathbf{x}_1 =\int_0^{t_f}\mathbf{x}_1^Te^{A\tau}B\,\mathbf{u}(t_f-\tau)\,\mathrm{d}\tau=0} \]
+      <p>a contradiction, since $\mathbf{x}_1$ was assumed non-zero.</p>
+    </div>
+    <aside class="notes">This is where "for every x_0, x_f" in Definition 15.1 is used: we steer 0 to the particular vector x_1.</aside>
+  </section>
+</section>
+
+<section class="agenda-slide">
+  <h2>Lecture 15</h2>
+  <ul class="agenda">
+    <li class="done">Introduction to controllability theory</li>
+    <li class="current">Examples</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Ex 15.1 (vertical stack) -->
+<section>
+  <section class="dense">
+    <div class="box example">
+      <span class="box-title">Example 15.1</span>
+      <p>Show that the system</p>
+      \[ \frac{\mathrm{d}}{\mathrm{d}t}\begin{bmatrix}x^{(1)}\\x^{(2)}\end{bmatrix} = \begin{bmatrix}1&-1\\1&-1\end{bmatrix}\begin{bmatrix}x^{(1)}\\x^{(2)}\end{bmatrix}+\begin{bmatrix}1\\0\end{bmatrix}u \]
+      <p>is controllable.</p>
+    </div>
+    <div class="fragment">
+      <p class="solution-label">Solution</p>
+      <p>It is sometimes easier to check that the equation</p>
+      \[ \mathbf{x}^Te^{At}B=0\quad\text{for all } t\in[0,t_f] \]
+      <p>has no non-zero solutions $\mathbf{x}$. By the proof above, this is equivalent to showing that $W(0,t_f)$ is nonsingular.</p>
+    </div>
+    <p class="fragment">So we need $e^{At}$, where $\ A = \begin{bmatrix}1&-1\\1&-1\end{bmatrix}$.</p>
+  </section>
+
+  <section class="dense">
+    <h3>Example 15.1: the Jordan form</h3>
+    <p>The characteristic polynomial of $A$ is</p>
+    \[ \chi_A(t) = \begin{vmatrix}1-t&-1\\1&-1-t\end{vmatrix} = (1-t)(-1-t)+1 = t^2 \]
+    <div class="fragment">
+      <p>For the eigenvectors we solve $\ A\mathbf{u}=\mathbf{0}$, i.e. $\begin{bmatrix}1&-1\\0&0\end{bmatrix}\mathbf{u}=\mathbf{0}$, so the eigenspace is</p>
+      \[ \left\{ \alpha\begin{bmatrix}1\\1\end{bmatrix}: \alpha\in\mathbb{R} \right\} \]
+    </div>
+    <div class="fragment">
+      <p>For a generalised eigenvector choose any vector not in the eigenspace, e.g. $\mathbf{v}=\begin{bmatrix}0&-1\end{bmatrix}^T$, with related eigenvector</p>
+      \[ \mathbf{u} = A\mathbf{v}= \begin{bmatrix}1&-1\\1&-1\end{bmatrix}\begin{bmatrix}0\\-1\end{bmatrix} = \begin{bmatrix}1\\1\end{bmatrix}\implies
+      \answer{H =\begin{bmatrix}1&0\\1&-1\end{bmatrix} = H^{-1}, \quad J=\begin{bmatrix}0&1\\0&0\end{bmatrix}} \]
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>Example 15.1: the test</h3>
+    \[ e^{At} = He^{Jt}H^{-1} = \begin{bmatrix}1&0\\1&-1\end{bmatrix} \begin{bmatrix}1&t\\0&1\end{bmatrix}\begin{bmatrix}1&0\\1&-1\end{bmatrix}
+      =\begin{bmatrix}1&0\\1&-1\end{bmatrix}\begin{bmatrix}1+t&-t\\1&-1\end{bmatrix} = \answer{\begin{bmatrix}1+t&-t\\t&1-t\end{bmatrix}} \]
+    <div class="fragment">
+      <p>Now</p>
+      \[ e^{At}B = \begin{bmatrix}1+t&-t\\t&1-t\end{bmatrix}\begin{bmatrix}1\\0\end{bmatrix} = \begin{bmatrix}1+t\\t\end{bmatrix} \]
+    </div>
+    <div class="fragment">
+      <p>Setting $\mathbf{x}=\begin{bmatrix}\alpha&\beta\end{bmatrix}^T$ arbitrarily,</p>
+      \[ \mathbf{x}^Te^{At}B = \begin{bmatrix}\alpha&\beta\end{bmatrix}\begin{bmatrix}1+t\\t\end{bmatrix} = \alpha +(\alpha + \beta)t = 0 \quad\text{for all } t \]
+      <p>which implies $\alpha = \alpha+\beta = 0$, so $\mathbf{x}=\mathbf{0}$.</p>
+    </div>
+    <p class="fragment accent">No non-zero solutions exist, so the system <em>is</em> controllable.</p>
+    <aside class="notes">Corrections (E14): "(-1+-t)" typo; [alpha beta] is a row vector here (it was written with a transpose). e^{At} checked with sympy.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: quick check -->
+<section class="dense">
+  <div class="box check">
+    <span class="box-title">Quick check (4 minutes)</span>
+    <p>Let $A=\begin{bmatrix}-1&0\\0&-2\end{bmatrix}$, so $e^{At}=\begin{bmatrix}e^{-t}&0\\0&e^{-2t}\end{bmatrix}$. Use the test $\mathbf{x}^Te^{At}B=0$ for all $t$.</p>
+    <p>(a) Is the system controllable with $B=\begin{bmatrix}1&1\end{bmatrix}^T$?</p>
+    <p>(b) Is it controllable with $B=\begin{bmatrix}0&1\end{bmatrix}^T$? Which non-zero $\mathbf{x}$ makes the test fail?</p>
+    <p>(c) For $A=0$ and $B=I_2$, compute $W(0,t_f)$.</p>
+  </div>
+  <div class="fragment">
+    <p><strong>Answers.</strong> (a) $\alpha e^{-t}+\beta e^{-2t}=0$ for all $t$ forces $\alpha=\beta=0$: controllable.
+    (b) $\beta e^{-2t}=0$ only forces $\beta=0$; $\mathbf{x}=(1,0)^T$ works, so not controllable ($x^{(1)}$ never feels the control).
+    (c) $W(0,t_f)=\int_0^{t_f}I_2\,\mathrm{d}\tau=t_fI_2$, nonsingular for $t_f&gt;0$.</p>
+  </div>
+  <aside class="notes">Checked with sympy. None of these is on Problem Sheet 8 (which uses the Example 15.1 matrix with general B in Q2: not used here).</aside>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes</h3>
+  <div class="cols even" style="align-items:start">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Checking $\mathbf{x}^Te^{At}B=0$ at one value of $t$: it must hold <em>for all</em> $t\in[0,t_f]$.</li>
+        <li>Writing $\mathbf{x}^T$ as a column: it is a row vector, so $\mathbf{x}^Te^{At}B$ is a number (for one control).</li>
+        <li>Concluding "controllable" because <em>one</em> target can be reached: every $\mathbf{x}_0,\mathbf{x}_f$ must be.</li>
+        <li>Errors in $e^{At}$: check $e^{A\cdot0}=I$ and $\frac{\mathrm{d}}{\mathrm{d}t}e^{At}=Ae^{At}$.</li>
+      </ul>
+    </div>
+    <div class="box check">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>A state that is never pushed by $B$, directly or through $A$, cannot be controlled.</li>
+        <li>Coefficients of different functions of $t$ ($1,\ t,\ e^{-t},\dots$) must each vanish.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="review">
+  <h2>Lecture 15 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>introduction to controllability</li>
+        <li>examples</li>
+      </ul>
+    </li>
+    <li>After this lecture you should
+      <ul>
+        <li>have an awareness of mathematical control theory and its applications</li>
+        <li>be able to solve simple controllability problems</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 8, Controllability Q2–Q3</p>
+  <aside class="notes">Review unchanged (word for word).</aside>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]   // named colour: MathJax reads '#' as a parameter and splits options on commas
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
 </html>

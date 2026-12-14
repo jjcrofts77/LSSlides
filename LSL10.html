@@ -1,367 +1,470 @@
 <!DOCTYPE html>
-<html>
+<!--
+  Restyled Lecture 10 (Markov processes), December 2026, pilot format.
+  New teaching material is marked NEW; every NEW slide is optional and can be skipped (handbook content unchanged).
+  Original backed up; also in Dropbox version history.
+  Also fixes: v3 CSS with v4 JS, Reveal.initialize twice, KaTeX ("latest", CDN), \color{white} boxes, <font> tags,
+  absolutely positioned screenshots, typos ("tomorrows", "fomulation", "correct 75%").
+
+  Corrections (please check; error E11 in agent-notes.md):
+    1. E11: "stochastic since sum_i P_ij = sum_j P_ij = 1" describes a DOUBLY stochastic matrix. The slide now
+       defines a transition (row-stochastic) matrix by row sums = 1, and notes that the weather P is also doubly
+       stochastic.
+    2. E11: row 2 of the determinant |P^T - I| had its indices transposed (p21, ..., p2n); now p12, p22-1, ..., pn2.
+    3. E11: 10/16 and 6/16 are 62.5% and 37.5% (were "62%" and "38%").
+    4. Figure Ex10p1.png labelled all four arrows "P(1,1)"; redrawn (LSL10-weather-gen.svg) with p11, p12, p21, p22.
+    5. "P_ij gives the probability of moving between states i and j" now says FROM state i TO state j.
+    6. Ex 10.3: the J given is not a Jordan matrix (superdiagonal 1/4, not 1). Kept as given (it matches PS6 Q4 and
+       the arithmetic is right); a note says that scaling column 4 of H by 4 gives J_2(1/4) and the same answers.
+  Screenshots redrawn as SVG: Ex10p1.png, Ex10p1b.png (weather state diagrams), Ex10p2.png (Ex 10.2 oscillation);
+  RowOps.png replaced by a text box.
+  NEW: forecast figure (weather forgets today); every eigenvalue has |lambda| <= 1 (fills the gap behind PS6 Q1,
+  noted in agent-notes); Markov history slide; Ex 10.3 state diagram; PageRank application (4 slides: the idea,
+  worked example, simulated surfer figure, the real web; lab-meeting plan);
+  quick check (no PS6 matrices); common mistakes.
+  All examples re-checked with sympy.
+  Figure script: ../scripts/makefigs_lsl10.py
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Linear Systems, Lecture 10: Markov processes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ls-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<section>
-		<h1>Linear Systems</h1>
-		<h2>Lecture 10</h2>
-		<p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-		<p style="color: #00FF00">Nottingham Trent University</p>
-    </section>
-	  <!-- ################################################### -->
-      <!-- ################################################### -->
-	<section align="left">
-		<h1>Linear Systems L10</h1>
-		<br>
-		<ul>
-			<span style="color: #00FF00"> 
-			<li>Introduction to Markov processes</li>
-			</span>
-			<br>
-			<li>Examples</li>			
-		</ul>
-	</section>				
-			
-											
-	<section>
-		<section  align="left">					
-			<h2>Markov Processes</h2>					
-					
-			<p>A <em>Markov process</em> describes a system made up of elements that can be in one of several <em>states</em>, such that
-			after a transition, the numbers in each state changes according to certain probabilities</p>					
-			
-			<span class="fragment fade-in">
-			<h3>Example 10.1 (Nottingham weather)</h3>
-			<p>Model assumptions:</p>
-			<ol>
-			 <li>The best way to predict tomorrows weather is to say it will be the same as today</li>
-			 <li class="fragment fade-in">Two types of weather: sunshine or rain</li>
-			</ol>
-			
-			<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;top:500px;left:150px"				
-			class="fragment fade-in" height="125" src="figures/Ex10p1.png">
-			
-			</span>
-			
-			
-		</section>
-		<section  align="left">		
-		
-		<span>
-		<p>Markov weather model (ctd)</p>
-		
-		<p>Suppose the model predicts the weather correct 75% of the time</p>
-				
-		
-		<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;top:150px;left:150px"				
-		height="135" src="figures/Ex10p1b.png">
-		</span>
-		
-		<br><br><br><br>
-		<span class="fragment fade-in">
-		<p>We can write down a matrix description of the above model</p>
-		\[
-		 P = \begin{bmatrix}\frac{3}{4}&\frac{1}{4}\\\frac{1}{4}&\frac{3}{4}\end{bmatrix}
-		\]
-		<p>The matrix $P$ is called the <em>transition matrix</em> of the Markov process</p>
-		</span>
-		</section>
-		
-		<section  align="left">		
-		
-		<span>
-		<h3>Note</h3>
-		
-		<ol>
-		 <li><p>We say that $P$ is a <em>stochastic matrix</em> since</p>
-		 \[
-		  \sum_iP_{ij}=\sum_jP_{ij}=1
-		 \]
-		 </li>
-		 
-		 <li class="fragment fade-in"><p>Typically $P$ will only be <em>row stochastic</em> meaning that $\displaystyle \sum_jP_{ij}=1$ only</p>
-		 </li>		 
-		 <li class="fragment fade-in"><p>The above fomulation provides a simple model for describing the Nottingham weather:</p>
-		 \[
-		  \begin{align*}
-		   \mathbf{x}_{k+1} &= P^T\mathbf{x}_k\\
-		   &=\begin{bmatrix}\frac{3}{4}&\frac{1}{4}\\\frac{1}{4}&\frac{3}{4}\end{bmatrix}\mathbf{x}_k\qquad \mathbf{x}_0=\mathbf{c}
-		  \end{align*}
-		 \]
-		<p>$\mathbf{x}_k$ gives the probability of rain or sunshine on the $k$th day</p> 
-		 </li>
-		</ol>
-		
-		</section>
-		
-		<section  align="left">		
-		<p>Multiplying out we see that</p>
-		\[
-		 \begin{align*}
-		 x^{(1)}_{k+1}&=\frac{3}{4}x^{(1)}_k+\frac{1}{4}x^{(2)}_k\quad x^{(1)}_0=c^{(1)}\\
-		 x^{(2)}_{k+1}&=\frac{1}{4}x^{(1)}_k+\frac{3}{4}x^{(2)}_k\quad x^{(2)}_0=c^{(2)}
-		 \end{align*}
-		\]
-		
-		<span class="fragment fade-in">
-		<p>Now suppose that $\displaystyle c^T=\begin{bmatrix}1&0\end{bmatrix}$, that is it is sunny today, then</p>
-		\[
-		\begin{align*}
-		\begin{bmatrix}x^{(1)}_1\\x^{(2)}_1\end{bmatrix}&=\begin{bmatrix}\frac{3}{4}\\\frac{1}{4}\end{bmatrix}\qquad \text{\textcolor{red}{75\% chance of sunshine;~~ 25\% chance of rain}}\\
-		\begin{bmatrix}x^{(1)}_2\\x^{(2)}_2\end{bmatrix}&=\begin{bmatrix}\frac{3}{4}\cdot\frac{3}{4}+\frac{1}{4}\cdot\frac{1}{4}\\\frac{1}{4}\cdot\frac{3}{4}+\frac{3}{4}\cdot\frac{1}{4}\end{bmatrix}\\
-		&=\begin{bmatrix}\frac{10}{16}\\\frac{6}{16}\end{bmatrix}\qquad \text{\textcolor{red}{62\% chance of sunshine;~~ 38\% chance of rain}}
-		\end{align*}
-		\]
-		</span>
-		<p class="fragment fade-in">Importantly we see that uncertainty increases as we move further in to the future, as expected</p>
-		</section>
-		
-		<section  align="left">		
-		 <p>Note that</p>
-		 \[
-		  \chi_{P^T}(t) = (t-1)\left(t-\frac{1}{2}\right)
-		 \]
-		 <p>Thus $\lambda=1$ is a <em>dominant eigenvalue</em> and so for large $k$ the vector $\mathbf{x}_k$ will tend to a constant vector $\mathbf{x}^*$</p>
-		 
-		 <span class="fragment fade-in">
-		 <p>It can be shown that this constant vector is given by the eigenvector $\mathbf{v}$ of $P^T$ corresponding to $\lambda=1$</p>
-		 
-		 <p>Thus in our model</p>
-		 \[
-		  \mathbf{x}_k\longrightarrow \mathbf{x}^*=\begin{bmatrix}0.5\\0.5\end{bmatrix} \quad\text{as $k\longrightarrow \infty$}
-		 \]		 
-		 </span>
-		 
-		 <span class="fragment fade-in">
-		 <p>Since $\mathbf{x}^*$ is a probability vector we have to normalise the eigenvector $\mathbf{v}$ as follows 
-		 \[
-		  \mathbf{x}^* = \frac{\mathbf{v}}{\sum_iv^{(i)}}
-		 \]
-		 </span>
-		</section>
-	</section>
-			
-	<section>
-		<section  align="left">										
-		<p>More generally we define an $n$-state Markov process by a transition matrix $P\in\mathbb{R}^{n\times n}$ given by</p>
-		\[
-		P = \begin{bmatrix}p_{11}&p_{12}&\cdots&p_{1n}\\p_{21}&&&p_{2n}\\\vdots&&&\vdots\\p_{n1}&p_{n2}&\cdots&p_{nn}\end{bmatrix}
-		\]
-		<p>Here, $\displaystyle P_{ij}$ gives the probability of moving between states $i$ and $j$</p>
-		
-		<span class="fragment fade-in">
-			<p>The state vector $\mathbf{x}_k$ contains the probabilities of being in each state at time $t=k$ and so</p>
-			\[
-			 0\leq x^{(i)}_k\leq 1 \forall i\qquad \text{and} \qquad \sum_{i}x^{(i)}_k=1
-			\]
-			</span>
-					
-		</section>
-		
-		<section  align="left">											
-			<p>Since states at different 'times' are related by the equation</p>
-			\[
-				\mathbf{x}_{k+1} = P^T\mathbf{x}_k
-			\]
-			<p>We have that for a given initial condition $\mathbf{x}_0$ the solution is</p>
-			\[
-			\color{red}{\boxed{\color{white}{
-				\mathbf{x}_{k} = \left(P^T\right)^k\mathbf{x}_0
-				}}}
-			\]
-			
-			<span class="fragment fade-in">
-			<p>As usual we can use the eigendecomposition of $P^T$ in order to compute powers of $P^T$:</p>
-			\[
-			P^T=HJH^{-1} \implies \mathbf{x}_k = HJ^kH^{-1}\mathbf{x}_0
-			\]
-			<p>And so again we deploy known results on powers of Jordan matrices</p>
-			</span>
-				
-		</section>
-		
-	</section>
-	
-	<section  align="left">									
-		<p>It is easy to show $\lambda=1$ is an eigenvalue of $P^T$ since</p>
-		\[
-		 \begin{align*}
-		 \left|P^T-1\cdot I_n\right|&=\begin{vmatrix}p_{11}-1&p_{21}&\cdots&p_{n1}\\p_{21}&p_{22}-1&\cdots&p_{2n}\\\vdots&&\ddots&\vdots\\p_{1n}&p_{2n}&\cdots&p_{nn}-1\end{vmatrix}
-		 \quad \text{\textcolor{red}{$(R_1\longrightarrow R_1+R_2+\cdots+R_n)$}}
-		 \\
-		 &=\begin{vmatrix}\sum_ip_{1i}-1&\sum_ip_{2i}-1&\cdots&\sum_ip_{ni}-1\\p_{21}&p_{22}-1&\cdots&p_{2n}\\\vdots&&\ddots&\vdots\\p_{1n}&p_{2n}&\cdots&p_{nn}-1\end{vmatrix}\\
-		 &= \begin{vmatrix}0&0&\cdots&0\\p_{21}&p_{22}-1&\cdots&p_{2n}\\\vdots&&\ddots&\vdots\\p_{1n}&p_{2n}&\cdots&p_{nn}-1\end{vmatrix} = 0
-		 \end{align*}
-		\]
-		<span class="fragment fade-in">
-		<p>From which the result follows</p>	
+<section class="title-slide">
+  <h1>Linear Systems</h1>
+  <p class="module-code">MATH30451</p>
+  <p class="lecture">Lecture 10: Markov processes</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">The NEW slides (forecast figure, |lambda| &lt;= 1, history, Ex 10.3 state diagram, PageRank, quick check, common mistakes) are optional.</aside>
+</section>
 
-		<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;top:450px;left:700px"				
-				height="200"		
-				src="figures/RowOps.png">		
-				</span>
-	</section>
-	
-	 <!-- ################################################### -->
-     <!-- ################################################### -->
-	<section align="left">
-		<h1>Linear Systems L10</h1>
-		<br>
-		<ul>			
-			<li>Introduction to Markov processes</li>			
-			<br>
-			<span style="color: #00FF00"> 
-			<li>Examples</li>			</span>
-		</ul>
-	</section>			
-	
-	<section  align="left">									
-		
-		<h3>Example 10.2</h3> 
-		<p>The transition matrix $\displaystyle P_1=\begin{bmatrix}0&1\\1&0\end{bmatrix}$ has characteristic polynomial given by</p>
-		\[
-		\chi_{P_1^T}(t) = (t+1)(t-1)
-		\]
-		<p>And the eigenvector corresponding to $\lambda=1$ is</p>
-		\[
-		 \mathbf{v}=\begin{bmatrix}0.5 &0.5\end{bmatrix}^T\qquad \text{\textcolor{red}{(Exercise)}}
-		\]
-		<p>However $\mathbf{x}_k$ does <em>not</em> tend to $\mathbf{x}^*=\mathbf{v}$ for large $k$</p>
-		
-		<span class="fragment fade-in">
-		<p>To see this let $\mathbf{x_0}=\begin{bmatrix}1&0\end{bmatrix}^T$ then</p>
-		\[
-		\mathbf{x}_1=\begin{bmatrix}0\\1\end{bmatrix}, \quad\mathbf{x}_2=\begin{bmatrix}1\\0\end{bmatrix}, \quad\mathbf{x}_3=\begin{bmatrix}0\\1\end{bmatrix}\ldots
-		\]
-		<p>This sequence is periodic and so does not converge to $\mathbf{x}^*$</p>
-		
-		<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;top:300px;left:725px"				
-			height="250" src="figures/Ex10p2.png">
-		</span>
-		
-	</section>
-			
-	<section>
-		
-		<section  align="left">									
-		
-		<h3>Example 10.3</h3> 
-		<font size="5">
-		<p>Let $P$ be the following matrix</p>
-		\[
-		 P = \frac{1}{4}\begin{bmatrix}2&2&0&0\\0&4&0&0\\2&0&1&1\\3&0&0&1\end{bmatrix}
-		\]
-		<p>Such that $P=HJH^{-1}$ where</p>
-		\[
-		 H =\begin{bmatrix}1&1&0&0\\1&0&0&0\\1&5&1&0\\1&3&0&1\end{bmatrix} \quad H^{-1}=\begin{bmatrix}0&1&0&0\\1&-1&0&0\\-5&4&1&0\\-3&2&0&1\end{bmatrix}\quad J=\frac{1}{4}\begin{bmatrix}4&0&0&0\\0&2&0&0\\0&0&1&1\\0&0&0&1\end{bmatrix}
-		\]
-		<p>Compute the probability that after 10 transitions an element that (a) started in the first state will still be in the first state; and (b) started in the third state will have moved to the second</p>
-		</section>
-		
-		<section  align="left">									
-		<h3>Solution</h3>
-		<p>Recall that $\displaystyle (P^k)_{ij}$ is the probability of moving from state $i$ to state $j$ in $k$ steps</p>
-		
-		<span class="fragment fade-in">
-		<p>(a) </p>
-		<p>We know that  $\displaystyle P^k = HJ^kH^{-1}$ and that</p>
-				
-		\[
-		J^{10} = \frac{1}{4^{10}}\begin{bmatrix}4^{10}&&&\\&2^{10}&&\\&&1&10\\&&0&1\end{bmatrix}
-		\]
-		</span>
-		
-		<span class="fragment fade-in">
-		<p>Thus</p>
-		\[
-		\begin{align*}
-		 (P^{10})_{11} = \left(HJ^{10}H^{-1}\right)_{11}
-		 &= \frac{1}{4^{10}}\begin{bmatrix}1&1&0&0\\1&0&0&0\\1&5&1&0\\1&3&0&1\end{bmatrix}\begin{bmatrix}4^{10}&&&\\&2^{10}&&\\&&1&10\\&&0&1\end{bmatrix}
-		 \begin{bmatrix}0&1&0&0\\1&-1&0&0\\-5&4&1&0\\-3&2&0&1\end{bmatrix}\\
-		 &=\frac{1}{4^{10}}\begin{bmatrix}1&1&0&0\\*&*&*&*\\*&*&*&*\\*&*&*&*\end{bmatrix}\begin{bmatrix}0&*&*&*\\2^{10}&*&*&*\\-5-3\cdot 10&*&*&*\\-3&*&*&*\end{bmatrix} = \frac{1}{4^{10}}2^{10}
-		 =\color{red}{\boxed{\color{white}{\left(\frac{1}{2}\right)^{10}}}}
-		\end{align*}
-		\]
-		</span>
-		</font>
-		</section>
-		
-		<section  align="left">									
-		<p>(b) </p>
-		\[
-		\begin{align*}
-		 (P^{10})_{32} = \left(HJ^{10}H^{-1}\right)_{32}
-		 &= \frac{1}{4^{10}}\begin{bmatrix}1&1&0&0\\1&0&0&0\\1&5&1&0\\1&3&0&1\end{bmatrix}\begin{bmatrix}4^{10}&&&\\&2^{10}&&\\&&1&10\\&&0&1\end{bmatrix}
-		 \begin{bmatrix}0&1&0&0\\1&-1&0&0\\-5&4&1&0\\-3&2&0&1\end{bmatrix}\\
-		 &=\frac{1}{4^{10}}\begin{bmatrix}*&*&*&*\\*&*&*&*\\1&5&1&0\\*&*&*&*\end{bmatrix}\begin{bmatrix}*&4^{10}&*&*\\*&-2^{10}&*&*\\*&4+2\cdot 10&*&*\\*&2&*&*\end{bmatrix}\\ 
-		 &= \frac{1}{4^{10}}\left(4^{10}-5\cdot 2^{10}+24\right)\\
-		 &=1-5\left(\frac{1}{2}\right)^{10}+24\left(\frac{1}{4}\right)^{10} \approx \color{red}{\boxed{\color{white}{0.9951}}}
-		\end{align*}
-		\]
-		</section>
-	</section>
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 10</h2>
+  <ul class="agenda">
+    <li class="current">Introduction to Markov processes</li>
+    <li>Examples</li>
+  </ul>
+</section>
 
-	<section>
-		<h2 style="color:#00FF00">Lecture 10 Review</h2>
-		<br>				
-		<ul>						
-			<li>In this lecture we covered</li>
-					<ul>
-						<li>an introduction to Markov processes</li>													
-						<li>examples</li>
-					</ul><br>
-					<li>After this lecture you should</li>
-					<ul>
-						<li>have acquired knowledge of the basic properties of Markov processes</li>												
-						<li>be able to use these properties to investigate simple Markov models</li>												
-					</ul><br>					
-		</ul>			
-	</section>
-						
-		</div>
-	</div>
+<!-- ===================================================== Weather model (vertical stack) -->
+<section>
+  <section>
+    <h3>Markov processes</h3>
+    <p>A <em>Markov process</em> describes a system whose elements can be in one of several <em>states</em>. At each transition, elements move between states according to fixed probabilities.</p>
+    <div class="fragment box example">
+      <span class="box-title">Example 10.1 (Nottingham weather)</span>
+      <p>Model assumptions:</p>
+      <ol>
+        <li>The best way to predict tomorrow's weather is to say it will be the same as today's.</li>
+        <li class="fragment">There are two types of weather: sunshine (state S1) or rain (state S2).</li>
+      </ol>
+    </div>
+    <figure class="fragment">
+      <img src="figures/svg/LSL10-weather-gen.svg" style="height:190px;width:auto;max-width:100%"
+           alt="State diagram with two circles, S1 sunny and S2 rainy. Each has a loop back to itself, labelled p11 and p22, and there are arrows S1 to S2 labelled p12 and S2 to S1 labelled p21.">
+      <figcaption class="small muted">The <em>state diagram</em>: $p_{ij}$ is the probability of moving from S$i$ to S$j$.</figcaption>
+    </figure>
+    <aside class="notes">Corrected figure: the original screenshot (Ex10p1.png) labelled all four arrows P(1,1).</aside>
+  </section>
 
-	<script src="dist/reveal.js"></script>
-	<script src="plugin/notes/notes.js"></script>
-	<script src="plugin/markdown/markdown.js"></script>
-	<script src="plugin/highlight/highlight.js"></script>
-	<script>
-		// More info about initialization & config:
-		// - https://revealjs.com/initialization/
-		// - https://revealjs.com/config/
-		Reveal.initialize({
-			hash: true,
-				// Learn about plugins: https://revealjs.com/plugins/
-			plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
-		});
-	</script>
-          <script src="plugin/math/math.js"></script>
-          <script>
-            Reveal.initialize({ plugins:[ RevealMath.KaTeX ] });
-          </script>
+  <section>
+    <h3>The weather model (ctd)</h3>
+    <p>Suppose the model predicts the weather correctly 75% of the time:</p>
+    <figure>
+      <img src="figures/svg/LSL10-weather.svg" style="height:230px;width:auto;max-width:100%"
+           alt="The same state diagram with numbers: each loop has probability 3/4 and each arrow between S1 and S2 has probability 1/4.">
+    </figure>
+    <div class="fragment">
+      <p>We can write the model as a matrix; row $i$ lists the probabilities of leaving state $i$:</p>
+      \[ P = \begin{bmatrix}\frac{3}{4}&\frac{1}{4}\\\frac{1}{4}&\frac{3}{4}\end{bmatrix} \]
+      <p>$P$ is called the <em>transition matrix</em> of the Markov process.</p>
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>Transition matrices</h3>
+    <div class="box definition">
+      <span class="box-title">Definition</span>
+      <p>A transition matrix has entries $0\le P_{ij}\le1$ and each <strong>row</strong> sums to 1: $\displaystyle\sum_jP_{ij}=1$. Such a matrix is called (row) <em>stochastic</em>.</p>
+    </div>
+    <ol>
+      <li class="fragment">If the columns also sum to 1, $\displaystyle\sum_iP_{ij}=1$, $P$ is <em>doubly stochastic</em>. The weather matrix happens to be doubly stochastic; usually a transition matrix is only row stochastic.</li>
+      <li class="fragment">The weather model is the system of difference equations
+        \[ \mathbf{x}_{k+1} = P^T\mathbf{x}_k =\begin{bmatrix}\frac{3}{4}&\frac{1}{4}\\\frac{1}{4}&\frac{3}{4}\end{bmatrix}\mathbf{x}_k,\qquad \mathbf{x}_0=\mathbf{c}, \]
+        where $\mathbf{x}_k$ holds the probabilities of sunshine and of rain on day $k$.</li>
+    </ol>
+    <aside class="notes">Corrected (E11): the original defined "stochastic" by both row and column sums equal to 1, which is doubly stochastic. Here P is symmetric, so P^T = P, but in general the transpose matters.</aside>
+  </section>
+
+  <section class="dense">
+    <h3>Forecasting with the model</h3>
+    <p>Multiplying out:</p>
+    \[ x^{(1)}_{k+1}=\tfrac{3}{4}x^{(1)}_k+\tfrac{1}{4}x^{(2)}_k,\quad x^{(1)}_0=c^{(1)};\qquad x^{(2)}_{k+1}=\tfrac{1}{4}x^{(1)}_k+\tfrac{3}{4}x^{(2)}_k,\quad x^{(2)}_0=c^{(2)} \]
+    <div class="fragment">
+      <p>Suppose it is sunny today, $\mathbf{c}=\begin{bmatrix}1&0\end{bmatrix}^T$. Then</p>
+      \[ \begin{aligned}
+        \mathbf{x}_1&=\begin{bmatrix}\frac{3}{4}\\\frac{1}{4}\end{bmatrix} &&\text{75% chance of sunshine, 25% chance of rain}\\
+        \mathbf{x}_2&=\begin{bmatrix}\frac{3}{4}\cdot\frac{3}{4}+\frac{1}{4}\cdot\frac{1}{4}\\\frac{1}{4}\cdot\frac{3}{4}+\frac{3}{4}\cdot\frac{1}{4}\end{bmatrix}=\begin{bmatrix}\frac{10}{16}\\\frac{6}{16}\end{bmatrix} &&\text{62.5% chance of sunshine, 37.5% chance of rain}
+      \end{aligned} \]
+    </div>
+    <p class="fragment accent">Uncertainty increases as we look further into the future, as expected.</p>
+    <aside class="notes">Corrected (E11): 10/16 = 62.5% and 6/16 = 37.5% (were rounded to 62% and 38%).</aside>
+  </section>
+
+  <!-- NEW: figure -->
+  <section>
+    <h3>The forecast forgets today's weather</h3>
+    <figure>
+      <img src="figures/svg/LSL10-weather-conv.svg" style="height:330px;width:auto;max-width:100%"
+           alt="Probability of sun on day k, for k from 0 to 10. Starting sunny it falls 1, 0.75, 0.625 and so on towards 0.5; starting rainy it rises 0, 0.25, 0.375 towards 0.5.">
+    </figure>
+    <p class="fragment">Either way, $\mathbf{x}_k\to(0.5,\,0.5)^T$. The gap to $0.5$ halves every day: it is $\tfrac12\left(\tfrac12\right)^k$, from the second eigenvalue $\tfrac12$.</p>
+    <aside class="notes">NEW, optional figure. Exact values: x_k^(1) = 1/2 + (1/2)(1/2)^k from a sunny start, 1/2 - (1/2)(1/2)^k from a rainy start.</aside>
+  </section>
+
+  <section>
+    <h3>The long-term behaviour</h3>
+    \[ \chi_{P^T}(t) = (t-1)\left(t-\tfrac{1}{2}\right) \]
+    <p>So $\lambda=1$ is a strictly dominant eigenvalue (Lecture 9), and for large $k$ the vector $\mathbf{x}_k$ tends to a constant vector $\mathbf{x}^*$.</p>
+    <div class="fragment">
+      <p>This constant vector is a multiple of the eigenvector $\mathbf{v}$ of $P^T$ for $\lambda=1$. Since $\mathbf{x}^*$ is a probability vector, we normalise $\mathbf{v}$:</p>
+      \[ \mathbf{x}^* = \frac{\mathbf{v}}{\sum_iv^{(i)}},\qquad\text{so in our model}\qquad \mathbf{x}_k\longrightarrow \answer{\mathbf{x}^*=\begin{bmatrix}0.5\\0.5\end{bmatrix}} \text{ as } k\to\infty. \]
+    </div>
+    <aside class="notes">Lecture 9 gives x_k -> h_n h^_n x_0, a multiple of the eigenvector h_n. Here v = (1, 1)^T.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== General theory (vertical stack) -->
+<section>
+  <section>
+    <h3>$n$-state Markov processes</h3>
+    <p>An $n$-state Markov process has a transition matrix $P\in\mathbb{R}^{n\times n}$,</p>
+    \[ P = \begin{bmatrix}p_{11}&p_{12}&\cdots&p_{1n}\\p_{21}&p_{22}&\cdots&p_{2n}\\\vdots&&\ddots&\vdots\\p_{n1}&p_{n2}&\cdots&p_{nn}\end{bmatrix}, \]
+    <p>where $p_{ij}$ is the probability of moving <strong>from</strong> state $i$ <strong>to</strong> state $j$.</p>
+    <div class="fragment">
+      <p>The state vector $\mathbf{x}_k$ holds the probabilities of being in each state at time $k$, so</p>
+      \[ 0\leq x^{(i)}_k\leq 1 \ \text{ for all } i\qquad \text{and} \qquad \sum_{i}x^{(i)}_k=1. \]
+    </div>
+  </section>
+
+  <section>
+    <h3>Solving the model</h3>
+    <p>States at successive times are related by</p>
+    \[ \mathbf{x}_{k+1} = P^T\mathbf{x}_k, \]
+    <p>so for a given initial condition $\mathbf{x}_0$ the solution is</p>
+    \[ \answer{\mathbf{x}_{k} = \left(P^T\right)^k\mathbf{x}_0} \]
+    <div class="fragment">
+      <p>As usual, we use the Jordan decomposition of $P^T$ to compute its powers:</p>
+      \[ P^T=HJH^{-1} \implies \mathbf{x}_k = HJ^kH^{-1}\mathbf{x}_0, \]
+      <p>and again use the known results on powers of Jordan matrices (Lectures 7 and 9).</p>
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>$\lambda=1$ is always an eigenvalue of $P^T$</h3>
+    <p>Row $i$ of $P^T$ is column $i$ of $P$. Add all the rows to row 1 $\ (R_1\to R_1+R_2+\cdots+R_n)$:</p>
+    \[ \begin{aligned}
+      \left|P^T-I_n\right|&=\begin{vmatrix}p_{11}-1&p_{21}&\cdots&p_{n1}\\p_{12}&p_{22}-1&\cdots&p_{n2}\\\vdots&&\ddots&\vdots\\p_{1n}&p_{2n}&\cdots&p_{nn}-1\end{vmatrix}
+      =\begin{vmatrix}\sum_ip_{1i}-1&\sum_ip_{2i}-1&\cdots&\sum_ip_{ni}-1\\p_{12}&p_{22}-1&\cdots&p_{n2}\\\vdots&&\ddots&\vdots\\p_{1n}&p_{2n}&\cdots&p_{nn}-1\end{vmatrix}\\[4pt]
+      &= \begin{vmatrix}0&0&\cdots&0\\p_{12}&p_{22}-1&\cdots&p_{n2}\\\vdots&&\ddots&\vdots\\p_{1n}&p_{2n}&\cdots&p_{nn}-1\end{vmatrix} = 0,
+    \end{aligned} \]
+    <p>because each row of $P$ sums to 1. So $\lambda=1$ is an eigenvalue of $P^T$.</p>
+    <div class="fragment box key">
+      <span class="box-title">Reminder</span>
+      <p>Adding multiples of rows does not change a determinant; scaling or swapping rows does.</p>
+    </div>
+    <aside class="notes">Corrected (E11): row 2 of the determinant was printed with its indices transposed (p21, p22-1, ..., p2n); row 2 of P^T - I is p12, p22-1, ..., pn2. The "Reminder" box replaces the RowOps.png screenshot.</aside>
+  </section>
+
+  <!-- NEW: |lambda| <= 1 -->
+  <section class="dense">
+    <h3>No eigenvalue is bigger than 1</h3>
+    <div class="box theorem">
+      <span class="box-title">Result</span>
+      <p>Every eigenvalue $\lambda$ of a transition matrix $P$ (and so of $P^T$) satisfies $|\lambda|\le1$.</p>
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Why</span>
+      <p>$P$ and $P^T$ have the same characteristic polynomial, so work with $P\mathbf{v}=\lambda\mathbf{v}$. Pick $i$ with $|v_i|$ as large as possible. Row $i$ gives</p>
+      \[ |\lambda|\,|v_i| = \Big|\sum_j p_{ij}v_j\Big| \le \sum_j p_{ij}|v_j| \le \Big(\sum_j p_{ij}\Big)|v_i| = |v_i|, \]
+      <p>so $|\lambda|\le1$.</p>
+    </div>
+    <p class="fragment">So $\lambda=1$ is always a <em>dominant</em> eigenvalue. Whether it is <em>strictly</em> dominant is another matter (Example 10.2).</p>
+    <aside class="notes">NEW, optional. This fills a gap logged in agent-notes: PS6 Q1 (second part) needs |lambda| &lt;= 1 for transition matrices, which the slides never showed. It also explains why Lecture 9's "strictly dominant eigenvalue 1" set-up is the natural one for Markov chains.</aside>
+  </section>
+
+  <!-- NEW: history -->
+  <section class="dense">
+    <h3>Who was Markov?</h3>
+    <div class="cols" style="grid-template-columns:190px minmax(0,1fr);align-items:start">
+      <figure>
+        <img src="figures/Markov1886.jpg" style="max-height:250px;margin:0" alt="Oval photographic portrait of Andrey Markov as a young man with dark swept-back hair and a full beard.">
+        <figcaption class="small muted">Andrey Markov (1856–1922)<br><span style="font-size:0.75em">Photo, 1886</span></figcaption>
+      </figure>
+      <ul class="timeline">
+        <li><b>1856</b> Andrey Andreyevich Markov born in Ryazan, Russia, on 14 June.</li>
+        <li><b>1874</b> Enters St Petersburg University; studies with Korkin and Zolotarev and attends Chebyshev's lectures.</li>
+        <li><b>1878</b> Graduates with a gold medal; doctorate in 1884, on continued fractions.</li>
+        <li><b>1886</b> Professor at St Petersburg; full member of the Academy of Sciences by 1896.</li>
+        <li><b>1906</b> Publishes the "law of large numbers" for variables that depend on each other: the first Markov chains.</li>
+        <li><b>1913</b> Counts vowels and consonants in the first 20,000 letters of Pushkin's <em>Eugene Onegin</em>, and finds the chances of each letter type depend on the one before.</li>
+        <li><b>1913</b> When Russia celebrates 300 years of the Romanovs, he celebrates 200 years of the law of large numbers instead.</li>
+      </ul>
+    </div>
+    <p class="small">Markov's letter counts are the ancestor of language models: predict the next item from the current one. Modern AI models use the same idea with far longer memories.</p>
+    <p class="small muted">Find out more:
+      <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Markov/" target="_blank" rel="noopener">MacTutor: Markov</a> ·
+      <a href="https://en.wikipedia.org/wiki/Andrey_Markov" target="_blank" rel="noopener">Wikipedia: Andrey Markov</a></p>
+    <aside class="notes">Optional slide. Checked against MacTutor, December 2026: birth date and place; 1874 St Petersburg University, Korkin and Zolotarev, Chebyshev's lectures; 1878 graduation with gold medal; 1884 doctorate on continued fractions; 1886 extraordinary professor (ordinary 1893), Academy adjunct 1886, extraordinary member 1890, ordinary academician 1896; the 1913 "200 years of the Law of Large Numbers" celebration; death 20 July 1922. MacTutor gives no year for the chains or the Onegin study: the 1906 paper (Kazan, "Extension of the law of large numbers to quantities depending on each other") and the 1913 Onegin study (first 20,000 letters, vowels and consonants) are from Wikipedia. Portrait: Wikimedia Commons "Andrei Markov.jpg", public domain, 1886; printed caption cropped.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 10</h2>
+  <ul class="agenda">
+    <li class="done">Introduction to Markov processes</li>
+    <li class="current">Examples</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Ex 10.2 -->
+<section class="dense">
+  <div class="box example">
+    <span class="box-title">Example 10.2</span>
+    <p>The transition matrix $P_1=\begin{bmatrix}0&1\\1&0\end{bmatrix}$ has $\chi_{P_1^T}(t) = (t+1)(t-1)$, and the normalised eigenvector for $\lambda=1$ is $\mathbf{v}=\begin{bmatrix}0.5 &0.5\end{bmatrix}^T$ (exercise).</p>
+  </div>
+  <p>However, $\mathbf{x}_k$ does <em>not</em> tend to $\mathbf{v}$ for large $k$.</p>
+  <div class="fragment">
+    <p style="margin-bottom:0.3em">Take $\mathbf{x}_0=\begin{bmatrix}1&0\end{bmatrix}^T$. Then
+      $\ \mathbf{x}_1=\begin{bmatrix}0\\1\end{bmatrix},\ \mathbf{x}_2=\begin{bmatrix}1\\0\end{bmatrix},\ \mathbf{x}_3=\begin{bmatrix}0\\1\end{bmatrix},\ \ldots$
+      This sequence is periodic, so it does not converge.</p>
+    <figure>
+      <img src="figures/svg/LSL10-ex2.svg" style="height:250px;width:auto;max-width:100%;max-height:none"
+           alt="Left: state diagram where S1 goes to S2 with probability 1 and S2 goes back to S1 with probability 1. Right: the two components of x_k swap between 1 and 0 at every step and never approach 0.5.">
+    </figure>
+  </div>
+  <p class="fragment">The eigenvalue $-1$ also has $|\lambda|=1$, so $\lambda=1$ is not <em>strictly</em> dominant.</p>
+  <aside class="notes">The figure replaces the Ex10p2.png screenshot. Lecture 11 (regular chains) gives a condition that rules this out.</aside>
+</section>
+
+<!-- ===================================================== Ex 10.3 (vertical stack) -->
+<section>
+  <section class="dense">
+    <div class="box example">
+      <span class="box-title">Example 10.3</span>
+      <p>Let $\ P = \dfrac{1}{4}\begin{bmatrix}2&2&0&0\\0&4&0&0\\2&0&1&1\\3&0&0&1\end{bmatrix}=HJH^{-1}$, where</p>
+      \[ H =\begin{bmatrix}1&1&0&0\\1&0&0&0\\1&5&1&0\\1&3&0&1\end{bmatrix}, \quad H^{-1}=\begin{bmatrix}0&1&0&0\\1&-1&0&0\\-5&4&1&0\\-3&2&0&1\end{bmatrix},\quad J=\frac{1}{4}\begin{bmatrix}4&0&0&0\\0&2&0&0\\0&0&1&1\\0&0&0&1\end{bmatrix}. \]
+      <p>Find the probability that after 10 transitions an element that (a) started in state 1 is still in state 1; (b) started in state 3 has moved to state 2.</p>
+    </div>
+    <p class="small muted">Note: this $J$ has $\tfrac14$ (not $1$) above the diagonal, so strictly it is not a Jordan matrix. Multiplying column 4 of $H$ by 4 gives the true Jordan form $J_1(1)\oplus J_1(\tfrac12)\oplus J_2(\tfrac14)$; the answers are the same.</p>
+    <aside class="notes">Kept as in the original (and PS6 Q4, which uses the same P, H and J). Checked with sympy: H J H^{-1} = P. Also note this is a decomposition of P, not P^T: here we want (P^k)_ij directly.</aside>
+  </section>
+
+  <!-- NEW: state diagram -->
+  <section>
+    <h3>Example 10.3: the state diagram first</h3>
+    <div class="cols" style="grid-template-columns:1.1fr 1fr;align-items:center">
+      <figure>
+        <img src="figures/svg/LSL10-ex3.svg" style="height:330px;width:auto;max-width:100%"
+             alt="State diagram with four states. S1 loops to itself with 1/2 and goes to S2 with 1/2. S2 loops to itself with probability 1 and is marked absorbing. S3 loops with 1/4, goes to S1 with 1/2 and to S4 with 1/4. S4 loops with 1/4 and goes to S1 with 3/4.">
+      </figure>
+      <ul>
+        <li class="fragment">State 2 is <em>absorbing</em>: once there, you stay.</li>
+        <li class="fragment">From S1 you can only stay put or fall into S2, so (a) needs 10 loops: $\left(\tfrac12\right)^{10}$.</li>
+        <li class="fragment">From S3, almost every path ends up in S2, so expect (b) to be close to 1.</li>
+      </ul>
+    </div>
+    <aside class="notes">NEW, optional. A diagram-first sanity check for both answers; PS6 Q4 asks students to do the same.</aside>
+  </section>
+
+  <section class="dense">
+    <h3>Example 10.3: solution (a)</h3>
+    <p>$(P^k)_{ij}$ is the probability of moving from state $i$ to state $j$ in $k$ steps. We know $P^k = HJ^kH^{-1}$ and</p>
+    \[ J^{10} = \frac{1}{4^{10}}\begin{bmatrix}4^{10}&&&\\&2^{10}&&\\&&1&10\\&&0&1\end{bmatrix}. \]
+    <div class="fragment">
+      <p>We need only row 1 of $HJ^{10}$ and column 1 of $H^{-1}$:</p>
+      \[ (P^{10})_{11}
+         =\frac{1}{4^{10}}\begin{bmatrix}4^{10}&2^{10}&0&0\end{bmatrix}\begin{bmatrix}0\\1\\-5\\-3\end{bmatrix} = \frac{2^{10}}{4^{10}} =\answer{\left(\frac{1}{2}\right)^{10}} \]
+      <p class="small">This matches the state diagram: ten loops of probability $\tfrac12$.</p>
+    </div>
+    <aside class="notes">Row 1 of H J^10 (times 4^10) is (4^10, 2^10, 0, 0). The original showed the full product with starred entries; this is the same calculation.</aside>
+  </section>
+
+  <section class="dense">
+    <h3>Example 10.3: solution (b)</h3>
+    <p>Row 3 of $H$ is $(1,5,1,0)$, so row 3 of $4^{10}HJ^{10}$ is $(4^{10},\ 5\cdot2^{10},\ 1,\ 10)$. Column 2 of $H^{-1}$ is $(1,-1,4,2)^T$:</p>
+    \[ \begin{aligned}
+      (P^{10})_{32} &= \frac{1}{4^{10}}\left(4^{10}\cdot1+5\cdot2^{10}\cdot(-1)+1\cdot4+10\cdot2\right) = \frac{1}{4^{10}}\left(4^{10}-5\cdot 2^{10}+24\right)\\
+      &=1-5\left(\frac{1}{2}\right)^{10}+24\left(\frac{1}{4}\right)^{10} \approx \answer{0.9951}
+    \end{aligned} \]
+    <p class="fragment small">As expected from the diagram: after 10 steps an element that started in S3 has almost certainly been absorbed into S2.</p>
+    <aside class="notes">Checked with sympy: (P^10)_32 = 130435/131072 = 0.99514. The original grouped this as row 3 of H times column 2 of J^10 H^{-1}, i.e. (1,5,1,0)·(4^10, -2^10, 4+20, 2)/4^10; same number.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: PageRank application (vertical stack) -->
+<section>
+  <section class="dense">
+    <h3>An application: how a search engine ranks web pages</h3>
+    <p>A search for "matrix" matches millions of pages. Which should come first? In 1998 Sergey Brin and Larry Page, the founders of Google, used a Markov process to decide.</p>
+    <ul>
+      <li class="fragment"><strong>Idea:</strong> a link from page $i$ to page $j$ is a "vote" for $j$, and votes from important pages should count for more.</li>
+      <li class="fragment"><strong>Model:</strong> a "random surfer" starts on some page and, at every step, clicks one of that page's links at random.</li>
+    </ul>
+    <table class="compare fragment">
+      <tr><th>Markov process</th><th>The web</th></tr>
+      <tr><td>state $i$</td><td>web page $i$</td></tr>
+      <tr><td>one transition</td><td>one click</td></tr>
+      <tr><td>$p_{ij}$</td><td>$\dfrac{1}{\text{number of links on page } i}$ if page $i$ links to page $j$, otherwise $0$</td></tr>
+      <tr><td>$\mathbf{x}_k$</td><td>probabilities of the surfer being on each page after $k$ clicks</td></tr>
+      <tr><td>$\mathbf{x}^*$ (eigenvector of $P^T$ for $\lambda=1$)</td><td><strong>PageRank</strong>: the long-run fraction of time spent on each page</td></tr>
+    </table>
+    <aside class="notes">NEW, optional application; not examinable. Brin and Page, "The anatomy of a large-scale hypertextual web search engine" (1998). The key point: a page is important if important pages link to it. That sounds circular, and the eigenvector equation P^T x = x is exactly how the circle is resolved.</aside>
+  </section>
+
+  <section class="dense">
+    <h3>PageRank: a worked example</h3>
+    <div class="cols" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start">
+      <div>
+        <p>Four pages, with links A→B, A→C, B→C, C→A, C→D, D→A. Ordering the states A, B, C, D:</p>
+        \[ P=\begin{bmatrix}0&\frac12&\frac12&0\\0&0&1&0\\\frac12&0&0&\frac12\\1&0&0&0\end{bmatrix} \]
+        <div class="fragment">
+          <p>$P^T\mathbf{v}=\mathbf{v}$ says each page's score is the sum of the shares it receives:</p>
+          \[ v_A=\tfrac12v_C+v_D,\quad v_B=\tfrac12v_A,\quad v_C=\tfrac12v_A+v_B,\quad v_D=\tfrac12v_C. \]
+        </div>
+        <p class="fragment">So $\mathbf{v}=(2,1,2,1)^T$ and $\ \answer{\mathbf{x}^*=\left(\tfrac13,\tfrac16,\tfrac13,\tfrac16\right)^T}$</p>
+      </div>
+      <figure>
+        <img src="figures/svg/LSL10-pagerank.svg" style="height:300px;width:auto;max-width:100%"
+             alt="Four web pages A, B, C, D with links A to B, A to C, B to C, C to A, C to D and D to A. Circles are sized by PageRank: A and C are large with rank 1/3, B and D small with rank 1/6.">
+        <figcaption class="small muted">Circle size shows PageRank.</figcaption>
+      </figure>
+    </div>
+    <p class="fragment small">A and C rank highest. C gets votes from two pages; A gets only two votes too, but one is C's, and C is important.</p>
+    <aside class="notes">Checked with sympy: the other eigenvalues of P^T are -1/2 and -1/4 ± i sqrt(7)/4 (modulus sqrt(1/2)), so lambda = 1 is strictly dominant and x_k converges from any start. Each page splits its own score equally among its outgoing links: that is the "votes from important pages count for more" idea.</aside>
+  </section>
+
+  <section>
+    <h3>PageRank: simulating the random surfer</h3>
+    <figure>
+      <img src="figures/svg/LSL10-surfer.svg" style="height:330px;width:auto;max-width:100%"
+           alt="Running fraction of time a simulated random surfer spends on each of pages A, B, C and D over 3000 clicks, on a log scale. After wild swings early on, A and C settle at 1/3 and B and D at 1/6.">
+    </figure>
+    <p class="fragment">A computer surfer clicking at random for 3000 clicks spends a third of its time on A and on C, and a sixth on B and on D: exactly the eigenvector we found.</p>
+    <aside class="notes">NEW, optional figure: one seeded random run starting on page A (see the figure script). The agreement is the law of large numbers for Markov chains, which is what Markov proved in 1906.</aside>
+  </section>
+
+  <section class="dense">
+    <h3>PageRank on the real web</h3>
+    <ul>
+      <li>Some pages have <strong>no links out</strong> (a row of zeros, so $P$ is not a transition matrix), and some groups of pages only link to each other (the surfer gets trapped).</li>
+      <li class="fragment">Google's fix: at each step, follow a link with probability $0.85$, or jump to a random page with probability $0.15$. For $n$ pages,
+        \[ G = 0.85\,P + \frac{0.15}{n}\begin{bmatrix}1&\cdots&1\\\vdots&&\vdots\\1&\cdots&1\end{bmatrix}. \]</li>
+      <li class="fragment">Every entry of $G$ is positive, so (next lecture) $G$ is <em>regular</em>: there is exactly one ranking, and every starting point leads to it.</li>
+      <li class="fragment">With billions of pages there is no hope of finding $H$ and $J$. Instead the ranking is computed by just iterating $\mathbf{x}_{k+1}=G^T\mathbf{x}_k$: the difference equation of this lecture, run until it stops changing.</li>
+    </ul>
+    <aside class="notes">NEW, optional. 0.85 is the "damping factor" from Brin and Page's paper. The "no links out" rows are usually replaced by uniform rows (1/n each) before mixing. Repeated multiplication is called the power method; it converges at the rate |lambda_2| &lt;= 0.85.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: quick check -->
+<section class="dense">
+  <div class="box check">
+    <span class="box-title">Quick check (4 minutes)</span>
+    <p>(a) Is $\begin{bmatrix}0.5&0.6\\0.5&0.4\end{bmatrix}$ a transition matrix?</p>
+    <p>For (b) and (c), let $Q=\begin{bmatrix}0.9&0.1\\0.5&0.5\end{bmatrix}$.</p>
+    <p>(b) What is the probability of moving from state 1 to state 2 in exactly two steps?</p>
+    <p>(c) In the long run, what fraction of the time is spent in state 1?</p>
+  </div>
+  <div class="fragment">
+    <p><strong>Answers.</strong> (a) No: the rows sum to $1.1$ and $0.9$. (Its columns sum to 1, so its <em>transpose</em> is one.)
+    (b) $(Q^2)_{12}=0.9\cdot0.1+0.1\cdot0.5=0.14$.
+    (c) $Q^T\mathbf{v}=\mathbf{v}$ gives $0.1v_1=0.5v_2$, so $\mathbf{v}=(5,1)^T$ and $\mathbf{x}^*=\left(\tfrac56,\tfrac16\right)^T$: $\tfrac56$ of the time.</p>
+  </div>
+  <aside class="notes">Checked with sympy: the eigenvalues of Q are 1 and 2/5, so the limit exists.</aside>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes</h3>
+  <div class="cols even" style="align-items:start">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Iterating with $P$ instead of $P^T$ (they agree only when $P$ is symmetric, as in the weather model).</li>
+        <li>Taking the eigenvector of $P$, not $P^T$, for the long-run distribution.</li>
+        <li>Forgetting to normalise $\mathbf{v}$ so its entries sum to 1.</li>
+        <li>Assuming $\mathbf{x}_k$ always converges: not if another eigenvalue has $|\lambda|=1$ (Example 10.2).</li>
+      </ul>
+    </div>
+    <div class="box check">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>Each row of $P$ (and of every $P^k$) sums to 1.</li>
+        <li>Every $\mathbf{x}_k$ has entries in $[0,1]$ summing to 1.</li>
+        <li>Draw the state diagram: absorbing states and cycles show up at once.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 10 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>an introduction to Markov processes</li>
+        <li>examples</li>
+      </ul>
+    </li>
+    <li>After this lecture you should
+      <ul>
+        <li>have acquired knowledge of the basic properties of Markov processes</li>
+        <li>be able to use these properties to investigate simple Markov models</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 6, Q1–Q4</p>
+  <aside class="notes">Review unchanged (word for word).</aside>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]   // named colour: MathJax reads '#' as a parameter and splits options on commas
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
 </html>

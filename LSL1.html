@@ -1,485 +1,423 @@
 <!DOCTYPE html>
-<html>
+<!--
+  Restyled Lecture 1 (introduction; real-world examples of linear systems), December 2026, in the format piloted on LSL16.
+  New teaching material is marked NEW; every NEW slide is optional and can be skipped (handbook content unchanged).
+  Original backed up; also in Dropbox version history.
+  Also fixes: v3 CSS with v4 JS, Reveal.initialize called twice, KaTeX ("latest", CDN), \color{white} boxes, images at
+  fixed pixel positions on chalkboard backgrounds. Now one initialise, MathJax 3, ls-teaching.css, SVG figures.
+
+  Corrections (please check; errors E1 and E2 in agent-notes.md):
+    1. Ex 1.3 (E1): the equations have d_{k+1} = s_2 m_k + s_3 d_k (and the state diagram has an s_3 loop), but the Leslie
+       matrix had L_33 = 0. Now L_33 = s_3. The "Assumptions" figure said "No deaths", which contradicts survival rates
+       s_i; now "only mature and old animals give birth; s_i are the fractions surviving to the next year".
+    2. Companion matrix (E2): row 3 was all zeros; it needs a 1 in column 4. A\mathrm{x} -> A\mathbf{x}.
+    3. Typos: "similarty", "catagories", "ODEof"; "Lecturer: 10-11" -> "Lecture: 10-11" on the timetable.
+    4. Age classes written out: young (first year), mature (1-2 years), old (over 2 years).
+  The course-information, timetable and assessment slides are unchanged in content: please update them for 2026-27.
+  Review: lead-in "should be" + "able to ..." is grammatical, so it is unchanged; items word for word.
+  History: Leslie is a secondary name; MacTutor has no biography and Wikimedia Commons has no portrait, so a short
+  name note only (source: Wikipedia, in the speaker notes). Newton and Hooke are passing mentions.
+  Quick checks avoid Problem Sheet 1. Figure script: ../scripts/makefigs_lsl1.py
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Linear Systems, Lecture 1: Introduction and real-world linear systems</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ls-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<section>
-		<h1>Linear Systems</h1>
-		<h2>Lecture 1</h2>
-		<p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-		<p style="color: #00FF00">Nottingham Trent University</p>
-    </section>
-	  
-	<!-- ################################################### -->
-    <!-- ################################################### -->							
-	<section align="left">
-		<h1>Linear Systems L1</h1>
-		<br>
-		<ul>
-			<span style="color: #00FF00"> 
-			<li>Introductory slides</li>
-			</span>
-			<br>
-			<li>Real-world examples of linear systems</li>
-			<br>
-			<ul>
-				<li>Spring-mass system</li><br>
-				<li>Population dynamics</li>
-			</ul>
-		</ul>
-	</section>
-	
-	<section>
-	
-	<h3><b>Course Information</b></h3>
-	<font size="6">
-	<p style="border-width:2px; border-style:solid; border-color:white; padding: .5em;">
-	Lecturer: Dr Jonathan Crofts<br>
-	Mary Ann Evans: Room 303<br>
-	Email: jonathan.crofts@ntu.ac.uk
-	</p>
-	
-	<h3><b>Timetable</b></h3>
-	<p style="border-width:2px; border-style:solid; border-color:white; padding: .5em;">
-	Lecturer: 10-11, Monday CTLB P08<br>		
-	&emsp;&emsp;&emsp;&emsp;All groups, 10-11, Wednesday CTLB P09
-	</p>
-				
-	<h3><b>Office hours</b></h3>
-	<p style="border-width:2px; border-style:solid; border-color:white; padding: .5em;">
-	9:00-10:00 Monday
-	</p>
-	</font>
-	</section>
-			
-	<section align="left">
-	<h3><b>Module content</b></h3>
-	<br>
-	<ul>
-		<span> <li><b>Linear systems of differential and difference equations</b></li></span>
-		<ul>
-			<li>Solving using similarty transformations</li>
-			<li>Jordan canonical forms</li>
-			<li>Laplace and z-transforms</li>
-		</ul><br>
-		<span  class = "fragment fade-in"><li><b>Controllability, observability and stability</b></li>	
-		<ul>
-			<li>Classical controllability theory</li>
-			<li>Stability of linear systems</li>
-		</ul><br></span>
-		<span  class = "fragment fade-in"><li><b>System and transfer functions and matrices</b></li>
-		<ul>
-			<li>State-space representation  of physical systems</li>						
-		</ul></span>
-	</ul>
-	</font>
-	</section>
-			
-	<section align="left">
-	<h3 ><b>Reading list</b></h3>
-				
-	
-	<ul>
-		<li>You will probably not need to buy a book for this module as <a href="https://jjcrofts77.github.io/Linear-Systems-MATH30451/intro.html" target="_blank" style="color: red">notes</a> are provided, as well 
-		as supplementary material during seminars and via the <a href="https://now.ntu.ac.uk/" target="_blank" style="color: red">University's virtual learning service</a></li>
-		<br>
-		<li>However, the following books cover most of the material to be presented as well as providing a good basis for additional reading and learning</li><br>			
-		<ul>
-			<li>Lay, David C (2003), <a href="https://www.amazon.co.uk/Linear-Algebra-Its-Applications-David/dp/032198238X"; target="_blank"; style="color: white"><em>Linear algebra and its applications 
-			for the engineering, physical and mathematical sciences</em></a></li><br>
-			<li>Kolman <em>et al.</em> (1997), <a href="https://www.amazon.co.uk/Introductory-Linear-Algebra-Applications-Bernard/dp/0132663139"; target="_blank"; style="color: white"><em>Introductory linear algebra with applications</em></a></li><br>						
-			<li>Goode, Stephen W (2000), <a href="https://www.amazon.co.uk/Differential-Equations-Linear-Algebra-Books/dp/0321985818"; target="_blank"; style="color: white"><em>Differential equations and linear algebra</em></a></li>
-		</ul>
-	</ul>
+<section class="title-slide">
+  <h1>Linear Systems</h1>
+  <p class="module-code">MATH30451</p>
+  <p class="lecture">Lecture 1: Introduction and real-world linear systems</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">The NEW slides (a modern example from machine learning, quick check, common mistakes) are optional.</aside>
+</section>
 
-	</section>
-			
-	<section align="left">	
-	<h3><b>Assessment</b></h3>
-	
-	<ul>		
-		<li>The module consists of two elements</li>
-		<ul>
-			<li>Coursework (E1): Element 1 is a coursework worth 40% and covers the first half of the module (handed out in February) </li>
-			<li>Summer Exam (E2): Element 2 is worth 60% and covers all material covered throughout the year</li>
-		</ul>
-		<br>
-		<li>See <a href="https://now.ntu.ac.uk/" target="_blank" style="color: #00FF00"><b>NOW</b></a> for assessment details</li>				
-		<br>	
-		<span class="fragment fade-in">
-		<li>Seminars are absolutely vital for high attainment in this course</li>
-		</span>
-		<br>
-		<span class="fragment fade-in">
-		<li>GOOD LUCK!!!</li>					
-		</span>
-	</ul>
-	
-	</section>
-			
-	<section align="left">
-		<h1>Linear Systems L1</h1>
-		<br>
-		<ul>
-			
-			<li>Introductory slides</li>
-			
-			<span style="color: #00FF00"> 
-			<br>
-			<li>Real-world examples of linear systems</li></span>
-			<br>
-			<ul>
-				<span style="color: #00FF00"> <li>Spring-mass system</li></span><br>
-				<li>Population dynamics</li>
-			</ul>
-		</ul>
-	</section>
-					
-	<section>			
-		
-		<section  align="left">								
-		<h2>Spring-mass system</h2>	<br>				
-		<h3>Example 1.1</h3> 
-			<p>Suppose we have a spring-mass system such as the one shown in the figure above</p>	
-			
-						
-			<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;top:0px;left:600px"				
-				height="200"		
-				src="figures/SpringMass.png">
-			
-			
-			<p>We would like to write down equations describing the behaviour of the system with time; in general these equations will be <em>non-linear</em>, but we can write down a <em>linear</em>
-			system if we make some modelling assumptions
-			</p>			
-			
-			<span class="fragment fade-in">
-			<p><b>Model assumptions:</b></p>
-			<ul>
-				<li>Ignore gravity</li>
-				<li>Assume the system is frictionless</li>
-			</ul>
-									
-			<p style="color:#00FF00"><b>i.e. the only forces acting on the masses are due to the springs</b></p>
-			</span>
-		</section>	
-				
-		<section  align="left">						
-		<p><b>Note that</b></p>
-		<br>
-		<ul>
-			<li>$x_1=x_2=0$ gives the positions of the masses when the spring is <em>unextended</em></li>
-			<li>$m_i$ the masses  and $k_i$ the spring constants</li>
-		</ul>
-		<br>
-		<img style="margin:0px;padding:0px;border: 3px solid black;position:absolute;top:300px;left:100px"				
-				height="600"		
-				src="figures/HookesLaw.png">
-		
-		<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;top:200px;left:650px"				
-				height="200"		
-				src="figures/SpringMass.png">
-		</section>	
-				
-		<section  align="left">								
-			<p>Therefore the force acting on the first mass is</p>
-			
-			\[
-			 F_1 = -k_1x_1 + k_3(x_2-x_1)
-			\]					
-		<span class="fragment fade-in">	
-			<p>And the force acting on the second mass is</p>
-			
-			\[
-			\begin{align*}
-			 F_2 &= -k_3(x_2-x_1)+k_2(-x_2)\\
-			 &= -k_2x_2 - k_3(x_2-x_1) 
-			\end{align*}			 
-			\]
-		</span>
-		<span class="fragment fade-in">	
-			<p>Now, using Newton's second law (<em>i.e.</em> $F=ma$) we have</p>
-			
-			\[
-			\color{red}{\boxed{\color{white}{
-			\begin{align*}
-			 m_1\ddot{x}_1 &= -k_1x_1 + k_3(x_2-x_1)\\
-			 m_2\ddot{x}_2 &= -k_2x_2 - k_3(x_2-x_1) 
-			\end{align*}
-			}}}			
-			\]
-			
-			<p style="color: #00FF00"><b>This is a pair of second order ODEs describing the motion of the Spring-mass system</b></p>
-		</span>	
-		<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;top:0px;left:700px"				
-				height="200"		
-				src="figures/SpringMass.png">
-		</section>	
-											
-	</section>
-			
-	<section>
-		<section  align="left">									
-			<p>Note that we can rewrite this system of two second order ODEs as a larger system of first order equations</p>
-			
-			<span class="fragment fade-in">
-			<p>To see this, write</p>
-			\[
-			 \frac{\mathrm{d}x_1}{\mathrm{d}t} = v_1 \qquad \text{and} \qquad \frac{\mathrm{d}x_2}{\mathrm{d}t} = v_2
-			\]
-			<p>so that the equations on the previous slide become</p>
-			
-			\[			
-			\begin{align*}
-			 m_1\dot{v}_1 &= -k_1x_1 + k_3(x_2-x_1)\\
-			 m_2\dot{v}_2 &= -k_2x_2 - k_3(x_2-x_1) 
-			\end{align*}			
-			\]
-			</span>
-			<span class="fragment fade-in">
-			<p>Thus we have four equations which we can write in matrix form as</p>
-			
-			\[
-			\color{red}{\boxed{\color{white}{
-			\frac{d}{dt}\left[\begin{array}{c}x_1\\x_2\\v_1\\v_2\end{array}\right] = 
-			\left[\begin{array}{cccc}0&0&1&0\\0&0&0&1\\-\frac{k_1+k_3}{m_1}&\frac{k_3}{m_1}
-			&0&0\\\frac{k_3}{m_2}&-\frac{k_2+k_3}{m_2}&0&0\end{array}\right]
-			\begin{bmatrix} x_1\\x_2\\v_1\\v_2\end{bmatrix} \qquad\text{or} \qquad\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathrm{x}
-			}}}
-			\]
-			
-			<p>With $A$ the matrix of coefficients and the vector $\mathbf{x} = \begin{bmatrix}x_1&x_2&v_1&v_2\end{bmatrix}^T$</p>
-			</span>
-		</section>	
-				
-		<section  align="left">						
-		<p>We can use the above technique to write a single $n$th order ODEof the form</p>
-		\[
-		\frac{d^nx}{dt^n}+a_1\frac{d^{n-1}x}{dt^{n-1}}+a_2\frac{d^{n-2}x}{dt^{n-2}}
-		+\cdots +a_{n-1}\frac{dx}{dt}+a_nx = 0
-		\]
-		<p>by a system of first order differential equations by writing</p>
-		\[
-		x_1=x, ~x_2=\frac{dx}{dt}, ~x_3=\frac{d^2x}{dt^2},\ldots, ~x_{n}=\frac{d^{n-1}x}{dt^{n-1}}
-		\]
-		<p>so that</p>
-		\[
-		\frac{dx_{n}}{dt}+a_1x_{n}+a_2x_{n-1}+\cdots+a_{n-1}x_2+a_nx_1 = 0
-		\]
-		<p>Then ...</p>
-		</section>	
-				
-		<section  align="left">		
-		
-		<p>Then</p>
-		\[
-		 \frac{d}{dt}\left[\begin{array}{c}x_1\\x_2\\x_3\\\vdots\\x_{n-1}\\x_{n}\end{array}\right]
-		 =\left[\begin{array}{cccccc}0&1&0&\ldots&0&0\\0&0&1&\ldots&0&0\\0&0&0&\ldots&0&0\\
-		 \vdots&\vdots&\vdots&&\vdots&\vdots\\0&0&0&\ldots&0&1\\-a_n&-a_{n-1}&-a_{n-2}
-		 &\ldots&-a_2&-a_1\end{array}\right]
-		 \left[\begin{array}{c}x_1\\x_2\\x_3\\\vdots\\x_{n-1}\\x_{n}\end{array}\right]
-		\]
-		
-		<br>
-		<span class="fragment fade-in">
-		<p>Again this can be written in matrix vector form</p>
-		\[
-		\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}
-		\]
-		<br>
-		<p style="color:#00FF00"><b>In this course we shall consider solutions of such first order systems</b></p>
-		</span>
-		</section>	
-				  
-	</section>
-		
-	<section  align="left">						
-	<h3>Example 1.2</h3> 
-		<p>Rewrite the third order ODE</p>
-		\[
-		\frac{\mathrm{d}^3x}{\mathrm{d}t^3}+2\frac{\mathrm{d}^2x}{\mathrm{d}t^2}+\frac{\mathrm{d}x}{\mathrm{d}t}+x=0
-		\]
-		<p>as a first order system of ODEs</p>
-				
-			
-		<h3>Solution</h3>
-		<span  class="fragment fade-in">
-		<p>Let</p>
-		\[
-		 x = v_1, \quad \frac{\mathrm{d}x}{\mathrm{d}t} = v_2 \quad\text{and}\quad \frac{\mathrm{d}^2x}{\mathrm{d}t^2} = v_3
-		\]
-		<p>so that</p>
-		\[
-		\frac{\mathrm{d}v_3}{\mathrm{d}t} = -v_1-v_2-2v_3 \implies 
-		\color{red}{\boxed{\color{white}{
-		\frac{d}{dt}\left[\begin{array}{c}v_1\\v_2\\v_3\end{array}\right] = 
-		\left[\begin{array}{rrr}0&1&0\\0&0&1\\
-		-1&-1&-2\end{array}\right]
-		\begin{bmatrix} v_1\\v_2\\v_3\end{bmatrix}}}}
-		\]
-		</span>
-	</section>	
-		
-						
-	<!-- ################################################### -->
-    <!-- ################################################### -->	
-	<section align="left">
-		<h1>Linear Systems L1</h1>
-		<br>
-		<ul>
-			
-			<li>Introductory slides</li>
-			
-			<span style="color: #00FF00"> 
-			<br>
-			<li>Real-world examples of linear systems</li></span>
-			<br>
-			<ul>
-				<li>Spring-mass system</li>
-				<span style="color: #00FF00"><li>Population dynamics</li></span><br>
-				
-			</ul>
-		</ul>
-	</section>
-	
-	<section>		
-		<section  align="left">		
-		<h3>Example 1.3</h3> 
-		<p>Suppose that an animal population can be classified in one of three ways</p>
-		\[
-		\begin{align*}
-		 S_1:&\quad \text{young} (1)\\
-		 S_2:&\quad \text{mature} (1-2)\\
-		 S_3:&\quad \text{old} (2+)\\
-		\end{align*}
-		\]
-		
-		<span class="fragment fade-in">
-		<p>Then if $y_k$, $m_k$ and $d_k$ are the number in each category at the start of the $k$th year, it follows</p>
-		
-		\[
-		 \begin{align*}
-		  y_{k+1}&=b_1m_k + b_2d_k\\
-		  m_{k+1}&=s_1y_k\\
-		  d_{k+1}&=s_2m_k+s_3d_k
-		 \end{align*}
-		\]
-		
-		<p>Here</p>
-		\[
-		 b_i - \text{ birth rates} \qquad s_i - \text{ survival rates}
-		\]
-		
-		<img style="margin:0px;padding:0px;position:absolute;top:350px;left:675px"				
-		height="200" src="figures/Ex1p3.png">
-		</span>
-		</section>	
-		
-		<section  align="left">						
-		<p>We can draw a <span style="color: #00FF00"><b>state diagram</b></span> to better understand the process		
-		<ul>
-			<li>The state diagram describes how each state<br> <span style="color: #00FF00"><b>transitions</b></span> to the next</li>
-			<br>
-			<li>For example, looking at the $y$-equations
-			\[
-			 y_{k+1} = b_1m_k + b_2d_k
-			\]
-			<br>
-			</li>
-			<li>The young category increases depending upon the<br> rate of births from the mature and old catagories</li>
-			<br>
-			<li>This is signified by incoming arrows in the state diagram</li>
-		</ul>
-		<img style="margin:0px;padding:2px;border: 3px solid; float:right" height="300" src="figures/PopDyn.png">		
-		</section>
-		
-		<section  align="left">						
-		<p>Just as with the ODE system, we can rewrite the above <em>difference equations</em> describing the animal population using vector-matrix notation as follows:</p>
-		\[
-		 \mathbf{p}_{k+1} = L\mathbf{p}_k
-		\]	
-		<p>Here, </p>
-		\[
-		 \mathbf{p}_k = \begin{bmatrix}y_k\\m_k\\d_k\end{bmatrix}\quad \text{and}\quad L = \begin{bmatrix}0&b_1&b_2\\s_1&0&0\\0&s_2&0\end{bmatrix}
-		\]	
-		
-		<span class="fragment fade-in">
-		<h3>Note</h3>
-		<ul>
-			<li>The model above is termed a <span style="color: #00FF00"><b>Leslie model</b></span> and the matrix $L$ a <span style="color: red"><b>Leslie matrix</b></span></li><br></span>
-			<li class="fragment fade-in">We could also consider the introduction/removal of animals at times by adding a <em>forcing term</em> thus giving an <span style="color: #00FF00"><b>inhomogeneous</b></span> system of difference equations
-			 \[
-			  \mathbf{p}_{k+1} = L\mathbf{p}_k+\mathbf{f}_k			
-			 \]
-			</li>
-		</ul>
-		</section>
-	</section>
-			
-		
-	<section>
-		<h2 style="color:#00FF00">Lecture 1 Review</h2>
-		<br>				
-		<ul>						
-			<li>In this lecture we covered</li>
-			<ul>
-				<li>The module content and assessment criteria</li>
-				<li>Examples of real-world systems that can be modelled by linear systems</li>												
-			</ul><br>
-			<li>After this lecture you should be </li>
-			<ul>
-				<li>able to provide examples of real-world linear systems of ODEs and difference equations</li>						
-				<li>able to rewrite an $n$th order ODE as a first order system</li>
-			</ul><br>					
-		</ul>			
-	</section>
-						
-		</div>
-	</div>
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 1</h2>
+  <ul class="agenda">
+    <li class="current">Introductory slides</li>
+    <li>Real-world examples of linear systems: a spring–mass system</li>
+    <li>Real-world examples of linear systems: population dynamics</li>
+  </ul>
+</section>
 
-	<script src="dist/reveal.js"></script>
-	<script src="plugin/notes/notes.js"></script>
-	<script src="plugin/markdown/markdown.js"></script>
-	<script src="plugin/highlight/highlight.js"></script>
-	<script src="plugin/zoom/zoom.js"></script>
-	<script>
-		// More info about initialization & config:
-		// - https://revealjs.com/initialization/
-		// - https://revealjs.com/config/
-		Reveal.initialize({
-			hash: true,
-				// Learn about plugins: https://revealjs.com/plugins/
-			plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
-		});
-	</script>
-          <script src="plugin/math/math.js"></script>
-          <script>
-            Reveal.initialize({ plugins:[ RevealMath.KaTeX ] });
-          </script>
+<!-- ===================================================== Course information -->
+<section>
+  <h3>Course information</h3>
+  <div class="cols even" style="align-items:start">
+    <div class="box key">
+      <span class="box-title">Lecturer</span>
+      <p>Dr Jonathan Crofts<br>Mary Ann Evans: Room 303<br>Email: jonathan.crofts@ntu.ac.uk</p>
+    </div>
+    <div>
+      <div class="box key">
+        <span class="box-title">Timetable</span>
+        <p>Lecture: 10–11, Monday, CTLB P08<br>All groups: 10–11, Wednesday, CTLB P09</p>
+      </div>
+      <div class="box key">
+        <span class="box-title">Office hours</span>
+        <p>9:00–10:00 Monday</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Content unchanged from last year: check rooms, times and office hours for 2026-27.</aside>
+</section>
+
+<section>
+  <h3>Module content</h3>
+  <ul>
+    <li><strong>Linear systems of differential and difference equations</strong>
+      <ul><li>Solving using similarity transformations</li><li>Jordan canonical forms</li><li>Laplace and $z$-transforms</li></ul></li>
+    <li class="fragment"><strong>Controllability, observability and stability</strong>
+      <ul><li>Classical controllability theory</li><li>Stability of linear systems</li></ul></li>
+    <li class="fragment"><strong>System and transfer functions and matrices</strong>
+      <ul><li>State-space representation of physical systems</li></ul></li>
+  </ul>
+</section>
+
+<section>
+  <h3>Reading list</h3>
+  <ul>
+    <li>You will probably not need to buy a book: <a href="https://jjcrofts77.github.io/Linear-Systems-MATH30451/intro.html" target="_blank" rel="noopener">notes</a> are provided, as well as supplementary material in seminars and on the <a href="https://now.ntu.ac.uk/" target="_blank" rel="noopener">University's virtual learning service (NOW)</a>.</li>
+    <li>The following books cover most of the material and are a good basis for further reading:
+      <ul>
+        <li>Lay, David C. (2003), <a href="https://www.amazon.co.uk/Linear-Algebra-Its-Applications-David/dp/032198238X" target="_blank" rel="noopener"><em>Linear algebra and its applications</em></a></li>
+        <li>Kolman <em>et al.</em> (1997), <a href="https://www.amazon.co.uk/Introductory-Linear-Algebra-Applications-Bernard/dp/0132663139" target="_blank" rel="noopener"><em>Introductory linear algebra with applications</em></a></li>
+        <li>Goode, Stephen W. (2000), <a href="https://www.amazon.co.uk/Differential-Equations-Linear-Algebra-Books/dp/0321985818" target="_blank" rel="noopener"><em>Differential equations and linear algebra</em></a></li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<section>
+  <h3>Assessment</h3>
+  <ul>
+    <li>The module has two elements:
+      <ul>
+        <li><strong>Coursework (E1):</strong> worth 40%, covering the first half of the module (handed out in February).</li>
+        <li><strong>Summer exam (E2):</strong> worth 60%, covering all the material from the year.</li>
+      </ul>
+    </li>
+    <li>See <a href="https://now.ntu.ac.uk/" target="_blank" rel="noopener"><strong>NOW</strong></a> for assessment details.</li>
+    <li class="fragment">Seminars are absolutely vital for high attainment in this course.</li>
+    <li class="fragment">Good luck!</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 1</h2>
+  <ul class="agenda">
+    <li class="done">Introductory slides</li>
+    <li class="current">Real-world examples of linear systems: a spring–mass system</li>
+    <li>Real-world examples of linear systems: population dynamics</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Spring-mass (vertical stack) -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 1.1 (a spring–mass system)</span>
+      <p>Two masses $m_1$, $m_2$ are joined to each other and to two walls by springs with spring constants $k_1$, $k_2$, $k_3$. We want equations for how the system behaves in time.</p>
+    </div>
+    <figure>
+      <img src="figures/svg/LSL1-springmass.svg" style="height:200px;width:auto;max-width:100%"
+           alt="Two masses m1 and m2 between two walls, joined by three springs: k1 from the left wall to m1, k3 between the masses, k2 from m2 to the right wall. Dashed lines mark x1 = 0 and x2 = 0, with arrows showing the positive x1 and x2 directions.">
+    </figure>
+    <p class="fragment">In general such equations are <em>non-linear</em>, but they become <em>linear</em> under some modelling assumptions: <strong>ignore gravity</strong> and assume the system is <strong>frictionless</strong>. Then the only forces on the masses come from the springs.</p>
+  </section>
+
+  <section>
+    <h3>Example 1.1 (ctd): the forces</h3>
+    <div class="cols" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start">
+      <ul>
+        <li>$x_1=x_2=0$ are the positions of the masses when the springs are <em>unextended</em>.</li>
+        <li>$m_i$ are the masses and $k_i$ the spring constants.</li>
+      </ul>
+      <div class="box key">
+        <span class="box-title">Hooke's law</span>
+        <p>$F=-kx$: the restoring force is proportional to the displacement $x$ of the free end; $k$ is the spring constant.</p>
+      </div>
+    </div>
+    <div class="fragment">
+      <p>So the force on the first mass is</p>
+      \[ F_1 = -k_1x_1 + k_3(x_2-x_1) \]
+    </div>
+    <div class="fragment">
+      <p>and the force on the second mass is</p>
+      \[ F_2 = -k_3(x_2-x_1)+k_2(-x_2) = -k_2x_2 - k_3(x_2-x_1) \]
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 1.1 (ctd): Newton's second law</h3>
+    <p>Using Newton's second law, $F=ma$:</p>
+    \[ \answer{\begin{aligned}
+      m_1\ddot{x}_1 &= -k_1x_1 + k_3(x_2-x_1)\\
+      m_2\ddot{x}_2 &= -k_2x_2 - k_3(x_2-x_1)
+    \end{aligned}} \]
+    <p class="accent">A pair of second-order ODEs describing the motion of the spring–mass system.</p>
+    <figure>
+      <img src="figures/svg/LSL1-springmass.svg" style="height:150px;width:auto;max-width:100%" alt="The spring-mass system again.">
+    </figure>
+  </section>
+</section>
+
+<!-- ===================================================== First-order form (vertical stack) -->
+<section>
+  <section class="dense">
+    <h3>Rewriting as a first-order system</h3>
+    <p>We can rewrite these two second-order ODEs as a larger system of <strong>first-order</strong> equations.</p>
+    <div class="fragment">
+      <p>Introduce the velocities $\ \dfrac{\mathrm{d}x_1}{\mathrm{d}t} = v_1\ $ and $\ \dfrac{\mathrm{d}x_2}{\mathrm{d}t} = v_2$, so that the equations become</p>
+      \[ m_1\dot{v}_1 = -k_1x_1 + k_3(x_2-x_1), \qquad m_2\dot{v}_2 = -k_2x_2 - k_3(x_2-x_1) \]
+    </div>
+    <div class="fragment">
+      <p>Four first-order equations, which in matrix form read</p>
+      \[ \frac{\mathrm{d}}{\mathrm{d}t}\begin{bmatrix}x_1\\x_2\\v_1\\v_2\end{bmatrix} =
+      \begin{bmatrix}0&0&1&0\\0&0&0&1\\-\frac{k_1+k_3}{m_1}&\frac{k_3}{m_1}&0&0\\\frac{k_3}{m_2}&-\frac{k_2+k_3}{m_2}&0&0\end{bmatrix}
+      \begin{bmatrix} x_1\\x_2\\v_1\\v_2\end{bmatrix}
+      \qquad\text{or}\qquad \answer{\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}} \]
+      <p>with $A$ the matrix of coefficients and $\mathbf{x} = \begin{bmatrix}x_1&x_2&v_1&v_2\end{bmatrix}^T$.</p>
+    </div>
+  </section>
+
+  <section>
+    <h3>Any $n$th-order ODE</h3>
+    <p>The same technique turns a single $n$th-order ODE</p>
+    \[ \frac{\mathrm{d}^nx}{\mathrm{d}t^n}+a_1\frac{\mathrm{d}^{n-1}x}{\mathrm{d}t^{n-1}}+\cdots +a_{n-1}\frac{\mathrm{d}x}{\mathrm{d}t}+a_nx = 0 \]
+    <p>into a system of first-order ODEs. Write</p>
+    \[ x_1=x, \quad x_2=\frac{\mathrm{d}x}{\mathrm{d}t}, \quad x_3=\frac{\mathrm{d}^2x}{\mathrm{d}t^2},\quad\ldots, \quad x_{n}=\frac{\mathrm{d}^{n-1}x}{\mathrm{d}t^{n-1}} \]
+    <p class="fragment">so that $\ \dot{x}_1 = x_2,\ \dot{x}_2 = x_3,\ \ldots,\ \dot{x}_{n-1} = x_n\ $ and the ODE itself becomes</p>
+    <div class="fragment">\[ \frac{\mathrm{d}x_{n}}{\mathrm{d}t} = -a_nx_1-a_{n-1}x_2-\cdots-a_1x_{n} \]</div>
+  </section>
+
+  <section>
+    <h3>Any $n$th-order ODE (ctd)</h3>
+    \[ \frac{\mathrm{d}}{\mathrm{d}t}\begin{bmatrix}x_1\\x_2\\x_3\\\vdots\\x_{n-1}\\x_{n}\end{bmatrix}
+    =\begin{bmatrix}0&1&0&0&\cdots&0\\0&0&1&0&\cdots&0\\0&0&0&1&\cdots&0\\
+    \vdots&\vdots&\vdots&&\ddots&\vdots\\0&0&0&0&\cdots&1\\-a_n&-a_{n-1}&-a_{n-2}&-a_{n-3}&\cdots&-a_1\end{bmatrix}
+    \begin{bmatrix}x_1\\x_2\\x_3\\\vdots\\x_{n-1}\\x_{n}\end{bmatrix} \]
+    <div class="fragment">
+      <p>Again this is the matrix–vector form $\ \dfrac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}$: 1s just above the diagonal, minus the coefficients (in reverse order) along the bottom row.</p>
+      <p class="accent">In this course we study the solutions of such first-order systems.</p>
+    </div>
+    <aside class="notes">Corrected (E2): row 3 of the original matrix was all zeros; it needs a 1 in column 4.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Ex 1.2 -->
+<section>
+  <div class="box example">
+    <span class="box-title">Example 1.2</span>
+    <p>Rewrite the third-order ODE $\displaystyle\ \frac{\mathrm{d}^3x}{\mathrm{d}t^3}+2\frac{\mathrm{d}^2x}{\mathrm{d}t^2}+\frac{\mathrm{d}x}{\mathrm{d}t}+x=0\ $ as a first-order system of ODEs.</p>
+  </div>
+  <div class="fragment">
+    <span class="solution-label">Solution</span>
+    <p>Let $\ v_1 = x,\ \ v_2 = \dfrac{\mathrm{d}x}{\mathrm{d}t},\ \ v_3 = \dfrac{\mathrm{d}^2x}{\mathrm{d}t^2}$. Then $\dot v_1 = v_2$, $\dot v_2 = v_3$ and</p>
+    \[ \frac{\mathrm{d}v_3}{\mathrm{d}t} = -v_1-v_2-2v_3 \implies
+    \answer{\frac{\mathrm{d}}{\mathrm{d}t}\begin{bmatrix}v_1\\v_2\\v_3\end{bmatrix} =
+    \begin{bmatrix}0&1&0\\0&0&1\\-1&-1&-2\end{bmatrix}\begin{bmatrix} v_1\\v_2\\v_3\end{bmatrix}} \]
+  </div>
+  <p class="fragment small muted">Check the bottom row against the ODE: the coefficients $1, 1, 2$ of $x, \dot x, \ddot x$ appear with minus signs, in that order.</p>
+</section>
+
+<!-- ===================================================== Agenda 3 -->
+<section class="agenda-slide">
+  <h2>Lecture 1</h2>
+  <ul class="agenda">
+    <li class="done">Introductory slides</li>
+    <li class="done">Real-world examples of linear systems: a spring–mass system</li>
+    <li class="current">Real-world examples of linear systems: population dynamics</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Ex 1.3 (vertical stack) -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 1.3 (population dynamics)</span>
+      <p>An animal population is divided into three age classes:</p>
+      <p>$S_1$: young (in their first year), &nbsp; $S_2$: mature (1–2 years), &nbsp; $S_3$: old (over 2 years).</p>
+    </div>
+    <div class="fragment">
+      <p>Let $y_k$, $m_k$ and $d_k$ be the numbers in each class at the start of year $k$. Then</p>
+      \[ \begin{aligned}
+        y_{k+1}&=b_1m_k + b_2d_k\\
+        m_{k+1}&=s_1y_k\\
+        d_{k+1}&=s_2m_k+s_3d_k
+      \end{aligned} \]
+      <p>where the $b_i$ are <strong>birth rates</strong> and the $s_i$ are <strong>survival rates</strong> (the fraction surviving to the next year).</p>
+    </div>
+    <p class="fragment small"><span class="accent">Assumption:</span> only mature and old animals give birth.</p>
+    <aside class="notes">Corrected: the old figure listed "No deaths" as an assumption, which contradicts survival rates s_i &lt; 1.</aside>
+  </section>
+
+  <section>
+    <h3>The state diagram</h3>
+    <div class="cols" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center">
+      <ul>
+        <li>A <strong>state diagram</strong> shows how each class <strong>transitions</strong> to the next.</li>
+        <li class="fragment">For example, the $y$-equation $\ y_{k+1} = b_1m_k + b_2d_k\ $ says the young class is filled by births from the mature and old classes: two arrows <strong>into</strong> $y_k$.</li>
+        <li class="fragment">The loop on $d_k$ is the term $s_3d_k$: old animals that survive stay old.</li>
+      </ul>
+      <figure>
+        <img src="figures/svg/LSL1-leslie.svg" style="height:330px;width:auto;max-width:100%"
+             alt="State diagram with three nodes y_k, m_k and d_k. Arrows: y to m labelled s1, m to y labelled b1, m to d labelled s2, d to y labelled b2, and a loop from d to itself labelled s3.">
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h3>Matrix form: the Leslie model</h3>
+    <p>Just as with the ODE system, we can write these <em>difference equations</em> in vector–matrix form:</p>
+    \[ \answer{\mathbf{p}_{k+1} = L\mathbf{p}_k}, \qquad
+       \mathbf{p}_k = \begin{bmatrix}y_k\\m_k\\d_k\end{bmatrix}, \qquad
+       L = \begin{bmatrix}0&b_1&b_2\\s_1&0&0\\0&s_2&s_3\end{bmatrix} \]
+    <ul>
+      <li class="fragment">This is a <strong>Leslie model</strong> and $L$ a <strong>Leslie matrix</strong>. Row $i$ says where class $i$ comes <em>from</em>; column $j$ says where class $j$ goes <em>to</em>.</li>
+      <li class="fragment">Adding or removing animals (a <em>forcing term</em> $\mathbf{f}_k$) gives an <strong>inhomogeneous</strong> system of difference equations
+        \[ \mathbf{p}_{k+1} = L\mathbf{p}_k+\mathbf{f}_k \]</li>
+    </ul>
+    <p class="fragment small muted">Named after Patrick Holt Leslie (1900–1972), who worked at Oxford's Bureau of Animal Population and introduced these matrices in 1945.</p>
+    <aside class="notes">Corrected (E1): the original matrix had L_33 = 0, which drops the s_3 d_k term. Leslie facts from Wikipedia ("Patrick Holt Leslie"; MacTutor has no biography): born near Edinburgh 1900; joined Charles Elton's Bureau of Animal Population in 1935; "On the use of matrices in certain population mathematics", Biometrika 1945; died 1972.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: machine learning example (vertical stack) -->
+<section>
+  <section class="dense">
+    <h3>A modern example: how a face-recognition network learns</h3>
+    <ul>
+      <li>The face unlock on a phone uses a <strong>neural network</strong>: a function that takes a photo and outputs "this is the owner" or "this is not". Its behaviour is set by a long list of adjustable numbers called <strong>weights</strong>.</li>
+      <li class="fragment"><strong>Training</strong> means choosing good weights. We show the network thousands of labelled photos, and a <strong>loss function</strong> $f$ measures how wrong its answers are: the smaller $f$, the better the network.</li>
+      <li class="fragment"><strong>Gradient descent:</strong> repeatedly move each weight $x$ a small step "downhill" on $f$:
+        \[ x_{k+1} = x_k - \eta\, f'(x_k), \]
+        where $k=0,1,2,\ldots$ counts the steps (like the year $k$ in Example 1.3) and $\eta&gt;0$ is the step size (the <em>learning rate</em>).</li>
+      <li class="fragment"><strong>Momentum:</strong> also keep a fraction $\beta$ (between $0$ and $1$) of the previous step, $x_k - x_{k-1}$. Like a heavy ball rolling downhill, the weight keeps moving in the direction it was already going, which usually speeds training up:
+        \[ x_{k+1} = x_k - \eta\, f'(x_k) + \beta\,(x_k - x_{k-1}) \]</li>
+    </ul>
+    <aside class="notes">NEW, optional motivation; not examinable. Real networks have millions of weights, so x is really a vector and f is not exactly quadratic, but the structure of the update is the same. Momentum is used by standard training algorithms (e.g. "SGD with momentum", Adam).</aside>
+  </section>
+
+  <section class="dense">
+    <h3>The modern example as a linear system</h3>
+    <p>Near its best value, any smooth loss looks like a parabola, so take one weight and $f(x)=\tfrac{q}{2}x^2$ (best weight $x=0$; $q&gt;0$ measures how steep the valley is). Then $f'(x) = qx$ and the update becomes</p>
+    \[ x_{k+1} = (1+\beta-\eta q)\,x_k - \beta\, x_{k-1} \]
+    <div class="fragment">
+      <p>This is a <strong>second-order</strong> difference equation: each new weight needs the current <em>and</em> the previous one. As in Example 1.2, collect what we need to remember into one vector, the <strong>state</strong></p>
+      \[ \mathbf{p}_k = \begin{bmatrix}x_k\\x_{k-1}\end{bmatrix} = \begin{bmatrix}\text{weight now}\\\text{weight one step ago}\end{bmatrix}, \qquad
+         \answer{\mathbf{p}_{k+1} = \begin{bmatrix}1+\beta-\eta q & -\beta\\ 1 & 0\end{bmatrix}\mathbf{p}_k} \]
+      <p class="small">Row 1 is the update rule; row 2 just says "the new previous weight is the current one". Compare the spring–mass system, where the state holds position <em>and</em> velocity.</p>
+    </div>
+    <div class="fragment">
+      <p class="small">For example, with $q=1$, $\eta=0.5$, $\beta=0.25$ and $x_0=x_{-1}=1$, the weights are $1,\ 0.5,\ 0.125,\ -0.031,\ -0.055,\ \ldots$: they overshoot the best value $0$, then settle towards it.</p>
+      <p class="accent">Whether training settles down or blows up depends on the eigenvalues of the matrix: Lecture 9.</p>
+    </div>
+    <aside class="notes">Example values: matrix [[0.75, -0.25], [1, 0]]; x1 = 0.75(1) - 0.25(1) = 0.5; x2 = 0.75(0.5) - 0.25(1) = 0.125; x3 = 0.75(0.125) - 0.25(0.5) = -0.03125; x4 = 0.75(-0.03125) - 0.25(0.125) = -0.0547. The eigenvalues are (3 +/- i sqrt 7)/8, modulus 1/2, so the weights spiral in to 0.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: quick check -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (3 minutes)</span>
+    <p>(a) Which matrix $A$ writes $\ \ddot x + 5\dot x + 6x = 0\ $ as $\dot{\mathbf{x}}=A\mathbf{x}$, with $\mathbf{x}=(x,\dot x)^T$?</p>
+    <ol class="choices">
+      <li>$\begin{bmatrix}0&1\\-6&-5\end{bmatrix}$</li>
+      <li>$\begin{bmatrix}0&1\\6&5\end{bmatrix}$</li>
+      <li>$\begin{bmatrix}0&1\\-5&-6\end{bmatrix}$</li>
+      <li>$\begin{bmatrix}1&0\\-6&-5\end{bmatrix}$</li>
+    </ol>
+    <p>(b) A two-class population has $L=\begin{bmatrix}0&2\\0.5&0.8\end{bmatrix}$ and starts with $\mathbf{p}_0=(10,0)^T$. Find $\mathbf{p}_2$.</p>
+  </div>
+  <div class="fragment">
+    <p><strong>Answers.</strong> (a) <strong>A</strong>: $\ddot x = -6x-5\dot x$. B forgets the minus signs; C reverses the coefficients; D misplaces the 1.
+    (b) $\mathbf{p}_1 = L\mathbf{p}_0 = (0,5)^T$, then $\mathbf{p}_2 = L\mathbf{p}_1 = (10,4)^T$.</p>
+  </div>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes</h3>
+  <div class="cols even" style="align-items:start">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Sign errors in the bottom row: the coefficients move to the right-hand side, so they appear as $-a_n, \ldots, -a_1$.</li>
+        <li>Coefficients in the wrong order: $a_n$ (the coefficient of $x$) goes in the <strong>first</strong> column.</li>
+        <li>Putting a forcing term (e.g. $\sin 2t$ or a constant) into $A$: it belongs in a separate vector $\mathbf{b}$.</li>
+        <li>Mixing up rows and columns of a Leslie matrix: row $i$ collects everything flowing <em>into</em> class $i$.</li>
+      </ul>
+    </div>
+    <div class="box check">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>An $n$th-order ODE gives an $n\times n$ matrix; two second-order ODEs give a $4\times4$ one.</li>
+        <li>Multiply out $A\mathbf{x}$ and check you get back the original equations.</li>
+        <li>Every arrow in a state diagram is one non-zero entry of $L$.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 1 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>The module content and assessment criteria</li>
+        <li>Examples of real-world systems that can be modelled by linear systems</li>
+      </ul>
+    </li>
+    <li>After this lecture you should be
+      <ul>
+        <li>able to provide examples of real-world linear systems of ODEs and difference equations</li>
+        <li>able to rewrite an $n$th order ODE as a first order system</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 1, Q1–Q2</p>
+  <aside class="notes">Review unchanged (lead-in and items word for word).</aside>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]   // named colour: MathJax reads '#' as a parameter and splits options on commas
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
-
 </html>
-
-

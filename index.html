@@ -1,78 +1,86 @@
-<!doctype html>
-<html>
-	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<!DOCTYPE html>
+<!--
+  Lecture index, restyled 2026-12-14 to match the restyled decks (light theme, ls-teaching.css),
+  in the same layout as the Advanced Calculus index. The previous version (dark black.css theme,
+  highlight/markdown plugins, two Reveal.initialize calls, absolute GitHub links) is in
+  ../archive-2026-12-14-before-cleanup.zip.
+  Links are relative, so they work both locally and when published next to the decks.
+-->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <title>Linear Systems: lecture slides</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ls-teaching.css">
+  <style>
+    .reveal section.index-slide { text-align: center; }
+    .reveal section.index-slide h1 { margin: 0.1em 0 0.05em; font-size: 1.5em; }
+    .reveal .terms { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2em; text-align: left; margin-top: 0.4em; }
+    .reveal .terms h2 { font-size: 0.85em; margin: 0 0 0.35em; color: var(--ac-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .reveal ol.lecture-list { list-style: none; margin: 0; padding: 0; font-size: 0.56em; }
+    .reveal ol.lecture-list li { margin: 0 0 0.26em; }
+    .reveal ol.lecture-list a { display: block; color: var(--ac-text); text-decoration: none;
+      border-left: 0.25em solid var(--ac-accent); padding: 0.05em 0 0.05em 0.55em; }
+    .reveal ol.lecture-list a:hover, .reveal ol.lecture-list a:focus { background: var(--ac-theorem-bg); }
+    .reveal ol.lecture-list .num { font-weight: 600; color: var(--ac-accent); display: inline-block; min-width: 2.2em; }
+    .reveal ol.lecture-list li.intermission a { border-left-style: dashed; font-style: italic; }
+    .reveal .index-foot { margin-top: 0.6em; font-size: 0.55em; color: var(--ac-muted); }
+  </style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
 
-		<title>LS Lecture Notes</title>
+<section class="index-slide">
+  <h1>Linear Systems</h1>
+  <p style="margin:0;color:var(--ac-muted);font-size:0.8em">Lecture slides</p>
+  <div class="terms">
+    <div>
+      <h2>Term 1</h2>
+      <ol class="lecture-list">
+        <li><a href="LSL1.html"><span class="num">1</span>Introduction and real-world linear systems</a></li>
+        <li><a href="LSL2.html"><span class="num">2</span>Similarity transformations and the Jordan normal form</a></li>
+        <li><a href="LSL3.html"><span class="num">3</span>The Cayley&ndash;Hamilton theorem and the minimal polynomial</a></li>
+        <li><a href="LSL4.html"><span class="num">4</span>The Jordan normal form</a></li>
+        <li><a href="LSL5.html"><span class="num">5</span>The Jordan normal form of a 3 by 3 matrix</a></li>
+        <li><a href="LSL6.html"><span class="num">6</span>Jordan normal form examples</a></li>
+        <li><a href="LSL7.html"><span class="num">7</span>Powers of Jordan blocks and the matrix exponential</a></li>
+        <li><a href="LSL8.html"><span class="num">8</span>The matrix exponential</a></li>
+        <li><a href="LSL9.html"><span class="num">9</span>Systems of difference equations</a></li>
+        <li><a href="LSL10.html"><span class="num">10</span>Markov processes</a></li>
+      </ol>
+    </div>
+    <div>
+      <h2>Term 2</h2>
+      <ol class="lecture-list">
+        <li><a href="LSL11.html"><span class="num">11</span>Regular Markov processes</a></li>
+        <li><a href="LSL12.html"><span class="num">12</span>Inhomogeneous systems of ODEs</a></li>
+        <li><a href="LSL13.html"><span class="num">13</span>Inhomogeneous systems of ODEs (continued)</a></li>
+        <li class="intermission"><a href="LSLZ.html"><span class="num">&ndash;</span>Intermission: the $z$-transform</a></li>
+        <li><a href="LSL14.html"><span class="num">14</span>Inhomogeneous difference equations</a></li>
+        <li><a href="LSL15.html"><span class="num">15</span>Introduction to controllability</a></li>
+        <li><a href="LSL16.html"><span class="num">16</span>The controllability matrix and observability</a></li>
+        <li><a href="LSL17.html"><span class="num">17</span>Controllability and observability of discrete systems</a></li>
+        <li><a href="LSL18.html"><span class="num">18</span>Linear stability</a></li>
+        <li><a href="LSL19.html"><span class="num">19</span>BIBO stability and feedback</a></li>
+        <li><a href="LSL20.html"><span class="num">20</span>System and transfer functions</a></li>
+      </ol>
+    </div>
+  </div>
+  <p class="index-foot">NTU weeks 24, 25 and 38, 39 are to be used as revision weeks</p>
+</section>
 
-		<link rel="stylesheet" href="dist/reset.css">
-		<link rel="stylesheet" href="dist/reveal.css">
-		<link rel="stylesheet" href="dist/theme/black.css">
+</div>
+</div>
 
-		<!-- Theme used for syntax highlighted code -->
-		<link rel="stylesheet" href="plugin/highlight/monokai.css">
-	</head>
-	<body>
-		<div class="reveal">
-			<div class="slides">				
-			<section>
-				<h4 style="color:#FF33F9">Linear Systems Lecture Slides</h4>
-				<font size="6">				
-				<p style="text-align: left; color: yellow">Term 1</p>
-				<p>
-				<div class="r-hstack">
-				<ul>
-					<li><a href="https://jjcrofts77.github.io/LSSlides/LSL1.html" target="_blank" style="color: yellow">Lecture 1</a></li>					
-					<li><a href="https://jjcrofts77.github.io/LSSlides/LSL2.html" target="_blank" style="color: yellow">Lecture 2</a></li>
-					<li><a href="https://jjcrofts77.github.io/LSSlides/LSL3.html" target="_blank" style="color: yellow">Lecture 3</a></li>
-					<li><a href="https://jjcrofts77.github.io/LSSlides/LSL4.html" target="_blank" style="color: yellow">Lecture 4</a></li>
-					<li><a href="https://jjcrofts77.github.io/LSSlides/LSL5.html" target="_blank" style="color: yellow">Lecture 5</a></li>
-					<li><a href="https://jjcrofts77.github.io/LSSlides/LSL6.html" target="_blank" style="color: yellow">Lecture 6</a></li>
-					<li><a href="https://jjcrofts77.github.io/LSSlides/LSL7.html" target="_blank" style="color: yellow">Lecture 7</a></li>
-					<li><a href="https://jjcrofts77.github.io/LSSlides/LSL8.html" target="_blank" style="color: yellow">Lecture 8</a></li>
-					<li><a href="https://jjcrofts77.github.io/LSSlides/LSL9.html" target="_blank" style="color: yellow">Lecture 9</a></li>
-					<li><a href="https://jjcrofts77.github.io/LSSlides/LSL10.html" target="_blank" style="color: yellow">Lecture 10</a></li>
-				</ul>
-				<p>$\qquad\qquad$</p>
-				<ul>
-					<li><a href="https://jjcrofts77.github.io/LSSlides/LSL11.html" target="_blank" style="color: yellow">Lecture 11</a></li>
-					<li><a href="https://jjcrofts77.github.io/LSSlides/LSL12.html" target="_blank" style="color: yellow">Lecture 12</a></li>
-					<li><a href="https://jjcrofts77.github.io/LSSlides/LSL13.html" target="_blank" style="color: yellow">Lecture 13</a></li>
-					<li><a href="https://jjcrofts77.github.io/LSSlides/LSL14.html" target="_blank" style="color: yellow">Lecture 14</a></li>
-					<li><a href="https://jjcrofts77.github.io/LSSlides/LSL15.html" target="_blank" style="color: yellow">Lecture 15</a></li>
-					<li><a href="https://jjcrofts77.github.io/LSSlides/LSL16.html" target="_blank" style="color: yellow">Lecture 16</a></li>
-					<li><a href="https://jjcrofts77.github.io/LSSlides/LSL17.html" target="_blank" style="color: yellow">Lecture 17</a></li>
-					<li><a href="https://jjcrofts77.github.io/LSSlides/LSL18.html" target="_blank" style="color: yellow">Lecture 18</a></li>
-					<li><a href="https://jjcrofts77.github.io/LSSlides/LSL19.html" target="_blank" style="color: yellow">Lecture 19</a></li>
-					<li><a href="https://jjcrofts77.github.io/LSSlides/LSL20.html" target="_blank" style="color: yellow">Lecture 20</a></li
-				</ul>
-				</div>
-				</p>							
-				NTU weeks 24, 25 and 38, 39 are to be used as revision weeks
-				</font>
-			</section>
-		</div>
-	</div>
-	
-							
-	<script src="dist/reveal.js"></script>
-	<script src="plugin/notes/notes.js"></script>
-	<script src="plugin/markdown/markdown.js"></script>
-	<script src="plugin/highlight/highlight.js"></script>
-	<script>
-		// More info about initialization & config:
-		// - https://revealjs.com/initialization/
-		// - https://revealjs.com/config/
-		Reveal.initialize({
-			hash: true,
-				// Learn about plugins: https://revealjs.com/plugins/
-			plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
-		});
-	</script>
-          <script src="plugin/math/math.js"></script>
-          <script>
-            Reveal.initialize({ plugins:[ RevealMath.KaTeX ] });
-          </script>
+<script src="dist/reveal.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({ width: 1280, height: 720, hash: true, center: true, controls: false, progress: false,
+                      plugins: [ RevealMath.MathJax3 ] });
+</script>
 </body>
 </html>

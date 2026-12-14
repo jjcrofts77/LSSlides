@@ -1,355 +1,349 @@
 <!DOCTYPE html>
-<html>
+<!--
+  Restyled Lecture 17 (controllability and observability of discrete systems), December 2026, pilot format.
+  New teaching material is marked NEW; every NEW slide is optional and can be skipped (handbook content unchanged).
+  Original backed up; also in Dropbox version history.
+  Also fixes: v3 CSS with v4 JS, Reveal.initialize twice, KaTeX ("latest", CDN), \color{white} boxes, <font> tags
+  (including the stray </font> in Ex 17.2), typos "langauge", "Lets".
+
+  Corrections (please check; error E16 in agent-notes.md):
+  - Output equation y_{k+1} = C x_k corrected to y_k = C x_k.
+  - "can be solved for any initial condition x_0" now "for any x_0 and x_f"; u-tilde written as a column
+    (it was a row with \vdots, transposed); n is now said to be both the number of steps and the dimension.
+  Gap (agent-notes): the title and review promise discrete observability, but the deck only did controllability.
+  A NEW optional slide now covers it (same observability matrix as Lecture 16).
+  No mathematical errors in Ex 17.1 or Ex 17.2: G, ranks, row reductions and both control sequences re-checked
+  with sympy (forward iteration, with symbolic alpha, beta, gamma for Ex 17.2).
+  NEW: what G does (reachable-set figure); Ex 17.2 figure (many controls, one target); discrete observability;
+  quick check (no PS8 or PS9 matrices); common mistakes.
+  Figure script: ../scripts/makefigs_lsl17.py
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Linear Systems, Lecture 17: Controllability and observability of discrete systems</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ls-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<section>
-		<h1>Linear Systems</h1>
-		<h2>Lecture 17</h2>
-		<p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-		<p style="color: #00FF00">Nottingham Trent University</p>
-    </section>
-	  <!-- ################################################### -->
-      <!-- ################################################### -->
-	<section align="left">
-		<h1>Linear Systems L17</h1>
-		<br>
-		<ul>
-			<span style="color: #00FF00"> 
-			<li>Controllability and observability of discrete systems</li>
-			</span>
-			<br>
-			<li>Examples</li>			
-		</ul>
-	</section>				
-			
-											
-	<section>
-		<section  align="left">					
-			<h2>Controllability and observability for discrete systems</h2>					
-			<font size="5">		
-			<p>Next, we briefly discuss controllability/observability for discrete systems of the form</p>					
-			\[
-			\begin{align*}
-			\mathbf{x}_{k+1}&=A\mathbf{x}_k+B\mathbf{u}_k\\
-			\mathbf{y}_{k+1}&=C\mathbf{x}_k
-			\end{align*}
-			\]
-			
-			<span class="fragment fade-in">
-			<p>Recall that we can solve for $\mathbf{x}_k$ as</p>
-			\[
-			 \mathbf{x}_k = A^k\mathbf{x}_0+\sum_{r=0}^{k-1}A^rB\mathbf{u}_{k-r-1}
-			\]
-			<p>Or, in the langauge of controllability</p>
-			\[
-			\mathbf{x}_f = A^n\mathbf{x}_0+\sum_{r=0}^{n-1}A^rB\mathbf{u}_{n-r-1}
-			\]
-			<p>For given $\mathbf{x}_0, \mathbf{x}_f$ and time $t_f=n$</p>
-			</span>
-			</font>
-		</section>
-		<section  align="left">		
-		<p>Now we can rearrange this to obtain</p>
-		\[
-		 \mathbf{x}_f-A^n\mathbf{x}_0 = \begin{bmatrix}B&AB&\ldots&A^{n-1}B\end{bmatrix}\begin{bmatrix}\mathbf{u}_{n-1}\\\mathbf{u}_{n-2}\\\vdots\\\mathbf{u}_0\end{bmatrix} = G\tilde{\mathbf{u}}
-		\]
-		<p>Where</p>
-		\[
-		\tilde{\mathbf{u}} = \begin{bmatrix}\mathbf{u}_{n-1}&\mathbf{u}_{n-2}&\vdots&\mathbf{u}_0\end{bmatrix}^T
-		\]
-		
-		<span class="fragment fade-in">
-		<p>The above system can be solved for any initial condition $\mathbf{x}_0$ provided the rank of $G$ is maximal <em>i.e.</em> </p>
-		\[\mathrm{rank}(G)=n
-		\]
-		<p class="fragment fade-in" style="color:#00FF00"><b>As for continuous systems a necessary and sufficient condition for controllability is that the controllability matrix be of full rank</b></p>
-		</section>
-	</section>
-			
-	<section>
-		<section  align="left">										
-		<h3>Example 17.1</h3>
-		<p>Let</p>
-		<font size="5">
-		\[
-		A=\begin{bmatrix}0&1&1\\-1&-2&-1\\3&5&2\end{bmatrix}\qquad B=\begin{bmatrix}0\\1\\0\end{bmatrix}
-		\]
-		</font>
-		<p>Show that the system </p>
-		<font size="5">
-		\[
-		\mathbf{x}_{k+1}=A\mathbf{x}_k+B\mathbf{u}_k
-		\]
-		</font>
-		<p>is controllable and show that it can be taken from $\mathbf{x}_0=\mathbf{0}$ to $\displaystyle\mathbf{x}_f=\begin{bmatrix}5&-1&1\end{bmatrix}^T$ in three steps</p>
-		
-		<h3>Solution</h3>
-		<span class="fragment fade-in">			
-		<p>Start by computing $G$:</p>
-		<font size="5">
-		\[
-		 AB =\begin{bmatrix}1\\-2\\5\end{bmatrix} \quad A^2B = \begin{bmatrix}0&1&1\\-1&-2&-1\\3&5&2\end{bmatrix}\begin{bmatrix}1\\-2\\5\end{bmatrix} = \begin{bmatrix}3\\-2\\3\end{bmatrix}
-		 \implies \color{red}{\boxed{\color{white}{G= \begin{bmatrix}0&1&3\\1&-2&-2\\0&5&3\end{bmatrix}}}}
-		\]
-		</font>
-		</section>
-		<section  align="left">														
-			\[
-			 \color{red}{\boxed{\color{white}{G= \begin{bmatrix}0&1&3\\1&-2&-2\\0&5&3\end{bmatrix}}}}
-			\]
-			<p>Computing the determinant</p>					
-			\[
-			 |G|=-1\begin{vmatrix}1&3\\5&3\end{vmatrix} = 12 \implies \text{the system is controllable}
-			\]
-			
-			
-			<span class="fragment fade-in">
-			<p>To show the system can be controlled in three steps we must solve</p> 
-			\[
-			\mathbf{x}_f-A^n\mathbf{x}_0 = G\tilde{\mathbf{u}} \implies
-			\begin{bmatrix}5\\-1\\1\end{bmatrix} = \begin{bmatrix}0&1&3\\1&-2&-2\\0&5&3\end{bmatrix}\begin{bmatrix}u_{2}\\u_{1}\\u_0\end{bmatrix}
-			\]
-			<p>to find controls $\{u_0, u_1, u_2\}$ </p>
-			</span>
-			
-			<span class="fragment fade-in">
-			<p>To solve this system we consider the augmented matrix</p>
-			\[
-			\begin{bmatrix}0&1&3&|&5\\1&-2&-2&|&-1\\0&5&3&|&1\end{bmatrix}
-			\]
-			</span>
-						
-		</section>
-		<section  align="left">	
-		<font size="5">		
-		<p>Using row operations</p>
-		\[
-			\begin{bmatrix}0&1&3&|&5\\1&-2&-2&|&-1\\0&5&3&|&1\end{bmatrix}\longrightarrow\begin{bmatrix}1&-2&-2&|&-1\\0&1&3&|&5\\0&0&1&|&2\end{bmatrix}
-		\]
-		<p>Thus</p>
-		\[
-		u_0=2\qquad u_1=5-3u_0=-1 \qquad u_2=-1+2u_1+2u_0=1
-		\]
-		<p>So $\quad\color{red}{\boxed{\color{white}{\displaystyle \{u_0, u_1, u_2\} = \{2, -1, 1\}}}}$</p>
-		
-		<span class="fragment fade-in">
-		<p>To see this works</p>
-		\[
-		\begin{align*}
-		k=0&\quad \mathbf{x}_1=\begin{bmatrix}0&1&1\\-1&-2&-1\\3&5&2\end{bmatrix}\mathbf{0}+2\begin{bmatrix}0\\1\\0\end{bmatrix}=\begin{bmatrix}0\\2\\0\end{bmatrix}\\
-		k=1&\quad \mathbf{x}_2=\begin{bmatrix}0&1&1\\-1&-2&-1\\3&5&2\end{bmatrix}\begin{bmatrix}0\\2\\0\end{bmatrix}-\begin{bmatrix}0\\1\\0\end{bmatrix}=\begin{bmatrix}2\\-5\\10\end{bmatrix}\\
-		k=2&\quad \mathbf{x}_3=\begin{bmatrix}0&1&1\\-1&-2&-1\\3&5&2\end{bmatrix}\begin{bmatrix}2\\-5\\10\end{bmatrix}+\begin{bmatrix}0\\1\\0\end{bmatrix}=\begin{bmatrix}5\\-1\\1\end{bmatrix}=\mathbf{x}_f \quad \text{as required}
-		\end{align*}
-		\]
-		</span>
-		</font>
-		</section>
-	</section>
-			
-	 <!-- ################################################### -->
-      <!-- ################################################### -->
-	<section align="left">
-		<h1>Linear Systems L17</h1>
-		<br>
-		<ul>			
-			<li>Controllability and observability of discrete systems</li>			
-			<br>
-			<span style="color: #00FF00"> 
-			<li>Examples</li>	
-			</span>			
-		</ul>
-	</section>				
-			
-	<section>
-		<section  align="left">									
-		
-		<h3>Example 17.2</h3> 
-		<p>Determine the general form of $\mathbf{u}_0$, $\mathbf{u}_1$ and $\mathbf{u}_2$ if a system of 
-		difference equations of the form $\displaystyle \mathbf{x}_{k+1}=A\mathbf{x}_k+B\mathbf{u}_k$ where</p>
-		\[
-		 A=\begin{bmatrix}1&1&1\\-1&0&-1\\0&0&1\end{bmatrix}\qquad B=\begin{bmatrix}0&0\\1&1\\1&0\end{bmatrix}
-		\]
-		<p>is to be controlled from $\mathbf{x}_0=\mathbf{0}$ to $\displaystyle\mathbf{x}_3=\begin{bmatrix}1&1&1\end{bmatrix}^T$</p>
-		
-		<h3>Solution</h3>
-		<span class="fragment fade-in">
-		<p>Start by computing $G$:</p>
-		<font size="5">
-		\[
-		 AB =\begin{bmatrix}1&1&1\\-1&0&-1\\0&0&1\end{bmatrix}\begin{bmatrix}0&0\\1&1\\1&0\end{bmatrix}= \begin{bmatrix}2&1\\-1&0\\1&0\end{bmatrix} \qquad 
-		 A^2B = \begin{bmatrix}1&1&1\\-1&0&-1\\0&0&1\end{bmatrix}\begin{bmatrix}2&1\\-1&0\\1&0\end{bmatrix} = \begin{bmatrix}2&1\\-3&-1\\1&0\end{bmatrix}		 		 
-		\]
-		</font>
-		</span>
-		</section>
-		
-		<section  align="left">									
-		<p>Thus</p>
-		\[
-		 
-		 \color{red}{\boxed{\color{white}{G= \begin{bmatrix}0&0&2&1&2&1\\1&1&-1&0&-3&-1\\1&0&1&0&1&0\end{bmatrix}}}}
-		\]
-		<p>Using row operations</p>
-		\[
-		 \begin{bmatrix}0&0&2&1&2&1\\1&1&-1&0&-3&-1\\1&0&1&0&1&0\end{bmatrix}\longrightarrow
-		 \begin{bmatrix}1&0&1&0&1&0\\0&1&-2&0&-4&-1\\0&0&2&1&2&1\end{bmatrix}
-		\]
-		<p>We see that the matrix $G$ has full rank <em>i.e.</em></p>		
-		\[
-		\mathrm{rank}(G)=3
-		\]
-		
-		<span class="fragment fade-in">
-		<p>Thus we need to solve </p>
-		\[
-		\color{red}{\boxed{\color{white}{\mathbf{x}_f-A^3\mathbf{x}_0 = G\tilde{\mathbf{u}}:\qquad \tilde{\mathbf{u}}=\begin{bmatrix}\mathbf{u}_2&\mathbf{u}_1&\mathbf{u}_0\end{bmatrix}^T\quad \mathbf{u}_i\in\mathbb{R}^2}}}
-		\]
-		<p>to determine the controls $\displaystyle \{\mathbf{u}_0, \mathbf{u}_1, \mathbf{u}_2\}$</p>
-		</span>
-		</section>
-		
-		<section  align="left">									
-		<p>Thus we need to solve</p>
-		\[
-		\mathbf{x}_f=G\tilde{\mathbf{u}}\quad \implies \quad \begin{bmatrix}1\\1\\1\end{bmatrix} = \begin{bmatrix}0&0&2&1&2&1\\1&1&-1&0&-3&-1\\1&0&1&0&1&0\end{bmatrix}\begin{bmatrix}u_2^{(1)}\\u_2^{(2)}\\u_1^{(1)}\\u_1^{(2)}\\u_0^{(1)}\\u_0^{(2)}\end{bmatrix}
-		\]
-		
-		<span class="fragment fade-in">
-		<p>Looking at the augmented matrix</p>
-		\[
-		\begin{bmatrix}0&0&2&1&2&1&|&1\\1&1&-1&0&-3&-1&|&1\\1&0&1&0&1&0&|&1\end{bmatrix}\longrightarrow\begin{bmatrix}1&0&1&0&1&0&|&1\\0&1&-2&0&-4&-1&|&0\\0&0&2&1&2&1&|&1\end{bmatrix}
-		\]
-		<p>We have 3 equations and 6 unknowns so we set </p>
-		\[
-		\color{red}{\boxed{\color{white}{
-		 u_0^{(2)}=2\alpha\quad u_0^{(1)}=\beta \quad u_1^{(2)}=2\gamma
-		 }}}
-		\]
-		<p>and solve for the remaining variables</p>
-		</span>
-		</section>
-		
-		<section  align="left">			
-		\[
-		\color{red}{\boxed{\color{white}{
-		 u_0^{(2)}=2\alpha\quad u_0^{(1)}=\beta \quad u_1^{(2)}=2\gamma
-		 }}}
-		\]
-		<p>So that</p>
-		<font size="5">
-		\[
-		\begin{align*}
-		 u_1^{(1)} &= \frac{1}{2}-\alpha-\beta-\gamma\\
-		 u_2^{(2)} &= 2\alpha+4\beta+2u_1^{(1)}\\
-		 &= 2\alpha+4\beta+2\left(\frac{1}{2}-\alpha-\beta-\gamma\right)= 1+2\beta-2\gamma\\
-		 u_2^{(1)}& = 1-\beta-u_1^{(1)}\\
-		 &=1-\beta-\left(\frac{1}{2}-\alpha-\beta-\gamma\right) = \frac{1}{2}+\alpha+\gamma
-		 \end{align*}
-		\]
-		</font>
-		</font>
-		<span class="fragment fade-in">
-		<p>Thus</p>
-		<font size="5">
-		\[
-		\color{red}{\boxed{\color{white}{
-		\tilde{\mathbf{u}} = \begin{bmatrix}\frac{1}{2}+\alpha+\gamma\\1+2\beta-2\gamma\\\frac{1}{2}-\alpha-\beta-\gamma\\2\gamma\\\beta\\2\alpha\end{bmatrix}
-		}}}
-		\]
-		</font>
-		</span>
-		</section>
-		
-		<section  align="left">			
-		<p>Our controls are given by</p>
-		\[
-		\mathbf{u}_0=\begin{bmatrix}\beta\\2\alpha\end{bmatrix}\qquad \mathbf{u}_1=\begin{bmatrix}\frac{1}{2}-\alpha-\beta-\gamma\\2\gamma\end{bmatrix}
-		\qquad\mathbf{u}_2=\begin{bmatrix}\frac{1}{2}+\alpha+\gamma\\1+2\beta-2\gamma\end{bmatrix}
-		\]
-		
-		<span class="fragment fade-in">
-		<p>Lets test this</p>
-		\[
-		\begin{align*}
-		k=0&\quad \mathbf{x}_1=\begin{bmatrix}1&1&1\\-1&0&-1\\0&0&1\end{bmatrix}\mathbf{0}+\begin{bmatrix}0&0\\1&1\\1&0\end{bmatrix}\begin{bmatrix}\beta\\2\alpha\end{bmatrix}=\begin{bmatrix}0\\2\alpha+\beta\\\beta\end{bmatrix}\\
-		k=1&\quad \mathbf{x}_2=\begin{bmatrix}1&1&1\\-1&0&-1\\0&0&1\end{bmatrix}\begin{bmatrix}0\\2\alpha+
-		\beta\\\beta\end{bmatrix}+\begin{bmatrix}0&0\\1&1\\1&0\end{bmatrix}\begin{bmatrix}\frac{1}{2}-\alpha-\beta-\gamma\\2\gamma\end{bmatrix}=\begin{bmatrix}2\alpha+2\beta\\\frac{1}{2}-\alpha-2\beta+\gamma\\\frac{1}{2}-\alpha-\gamma\end{bmatrix}\\
-		k=2&\quad \mathbf{x}_3=\begin{bmatrix}1&1&1\\-1&0&-1\\0&0&1\end{bmatrix}\begin{bmatrix}2\alpha+2\beta\\\frac{1}{2}-\alpha-2\beta+\gamma\\\frac{1}{2}-\alpha-\gamma\end{bmatrix}+
-		\begin{bmatrix}0&0\\1&1\\1&0\end{bmatrix}\begin{bmatrix}\frac{1}{2}+\alpha+\gamma\\1+2\beta-2\gamma\end{bmatrix}=\begin{bmatrix}1\\1\\1\end{bmatrix}=\mathbf{x}_f 
-		\end{align*}
-		\]
-		<p>as required</p>
-		</span>
-		
-		<p class="fragment fade-in" style="color:#00FF00"><b>You should check the above working as an exercise</b></p>
-		</section>
-	</section>
+<section class="title-slide">
+  <h1>Linear Systems</h1>
+  <p class="module-code">MATH30451</p>
+  <p class="lecture">Lecture 17: Controllability and observability of discrete systems</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">The NEW slides (what G does, the Ex 17.2 picture, discrete observability, quick check, common mistakes) are optional.</aside>
+</section>
 
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 17</h2>
+  <ul class="agenda">
+    <li class="current">Controllability and observability of discrete systems</li>
+    <li>Examples</li>
+  </ul>
+</section>
 
-	<section>
-		<h2 style="color:#00FF00">Lecture 17 Review</h2>
-		<br>				
-		<ul>						
-			<li>In this lecture we covered</li>
-					<ul>
-						<li>the observability matrix</li>													
-						<li>controllability and observability in discrete systems</li>
-					</ul><br>
-					<li>After this lecture you should</li>
-					<ul>
-						<li>be able to solve simple problems in controllability and observability</li>												
-						<li>be able to use the observability matrix to determine observability properties of a system</li>												
-						<li>know how to extend the ideas introduced to the discrete setting</li>												
-					</ul><br>					
-		</ul>			
-	</section>
-						
-		</div>
-	</div>
+<!-- ===================================================== Theory (vertical stack) -->
+<section>
+  <section>
+    <h3>Controllability and observability for discrete systems</h3>
+    <p>Next, we briefly discuss controllability/observability for discrete systems of the form</p>
+    \[ \mathbf{x}_{k+1}=A\mathbf{x}_k+B\mathbf{u}_k,\qquad \mathbf{y}_k=C\mathbf{x}_k \]
+    <div class="fragment">
+      <p>Recall (Lecture 14) that we can solve for $\mathbf{x}_k$ as</p>
+      \[ \mathbf{x}_k = A^k\mathbf{x}_0+\sum_{r=0}^{k-1}A^rB\mathbf{u}_{k-r-1} \]
+      <p>Or, in the language of controllability, for given $\mathbf{x}_0$, $\mathbf{x}_f$ and $n$ steps ($n$ = the dimension of $\mathbf{x}$):</p>
+      \[ \mathbf{x}_f = A^n\mathbf{x}_0+\sum_{r=0}^{n-1}A^rB\mathbf{u}_{n-r-1} \]
+    </div>
+    <aside class="notes">Corrected: the output equation was printed as y_{k+1} = C x_k (E16).</aside>
+  </section>
 
-	<script src="dist/reveal.js"></script>
-	<script src="plugin/notes/notes.js"></script>
-	<script src="plugin/markdown/markdown.js"></script>
-	<script src="plugin/highlight/highlight.js"></script>
-	<script>
-		// More info about initialization & config:
-		// - https://revealjs.com/initialization/
-		// - https://revealjs.com/config/
-		Reveal.initialize({
-			hash: true,
-				// Learn about plugins: https://revealjs.com/plugins/
-			plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
-		});
-	</script>
-          <script src="plugin/math/math.js"></script>
-          <script>
-            Reveal.initialize({ plugins:[ RevealMath.KaTeX ] });
-          </script>
+  <section>
+    <h3>The controllability matrix</h3>
+    <p>Rearranging,</p>
+    \[ \mathbf{x}_f-A^n\mathbf{x}_0 = \begin{bmatrix}B&AB&\cdots&A^{n-1}B\end{bmatrix}\begin{bmatrix}\mathbf{u}_{n-1}\\\mathbf{u}_{n-2}\\\vdots\\\mathbf{u}_0\end{bmatrix} = G\tilde{\mathbf{u}} \]
+    <p class="small">Note the order: the <em>last</em> control $\mathbf{u}_{n-1}$ comes first in $\tilde{\mathbf{u}}$.</p>
+    <div class="fragment">
+      <p>This system can be solved for every $\mathbf{x}_0$ and $\mathbf{x}_f$ provided the rank of $G$ is maximal, <em>i.e.</em></p>
+      \[ \answer{\mathrm{rank}(G)=n} \]
+    </div>
+    <div class="box key fragment">
+      <span class="box-title">Key point</span>
+      <p>As for continuous systems, a necessary and sufficient condition for controllability is that the controllability matrix be of full rank.</p>
+    </div>
+  </section>
+
+  <!-- NEW: picture of what G does -->
+  <section>
+    <h3>What $G$ does: a picture</h3>
+    <p class="small">$A=\begin{bmatrix}1&1\\0&1\end{bmatrix}$, start at $\mathbf{0}$, controls $|u_k|\le1$. After two steps $\mathbf{x}_2=ABu_0+Bu_1$.</p>
+    <figure><img src="figures/svg/LSL17-reach.svg" alt="Two panels. Left, B=(0,1): after one step the state lies on a vertical segment; after two steps it fills a parallelogram spanned by B and AB. Right, B=(1,0): AB equals B, so the state stays on the horizontal axis." style="height:390px;width:auto;max-width:100%;max-height:none"></figure>
+    <p class="fragment">The states you can reach are the combinations of the columns of $G=[B\ \ AB]$. If they span $\mathbb{R}^n$, you can get anywhere; if not, you are stuck on a line (or plane).</p>
+    <aside class="notes">NEW, optional figure. Right panel: AB = B, so rank G = 1.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Example 17.1 (vertical stack) -->
+<section>
+  <section class="dense">
+    <h3>Example 17.1</h3>
+    <div class="box example">
+      <span class="box-title">Example 17.1</span>
+      <p>Let $\ A=\begin{bmatrix}0&1&1\\-1&-2&-1\\3&5&2\end{bmatrix},\quad B=\begin{bmatrix}0\\1\\0\end{bmatrix}.$
+      Show that the system $\ \mathbf{x}_{k+1}=A\mathbf{x}_k+B\mathbf{u}_k\ $ is controllable and show that it can be taken from $\mathbf{x}_0=\mathbf{0}$ to $\mathbf{x}_f=\begin{bmatrix}5&-1&1\end{bmatrix}^T$ in three steps.</p>
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      <p>Start by computing $G$:</p>
+      \[ AB =\begin{bmatrix}1\\-2\\5\end{bmatrix},\quad A^2B = \begin{bmatrix}0&1&1\\-1&-2&-1\\3&5&2\end{bmatrix}\begin{bmatrix}1\\-2\\5\end{bmatrix} = \begin{bmatrix}3\\-2\\3\end{bmatrix}
+      \implies \answer{G= \begin{bmatrix}0&1&3\\1&-2&-2\\0&5&3\end{bmatrix}} \]
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 17.1: controllable?</h3>
+    <p>Computing the determinant (expand down the first column)</p>
+    \[ |G|=-1\begin{vmatrix}1&3\\5&3\end{vmatrix} = 12 \ne 0 \implies \text{the system is controllable} \]
+    <div class="fragment">
+      <p>To show the system can be controlled in three steps we must solve $\ \mathbf{x}_f-A^n\mathbf{x}_0 = G\tilde{\mathbf{u}}$:</p>
+      \[ \begin{bmatrix}5\\-1\\1\end{bmatrix} = \begin{bmatrix}0&1&3\\1&-2&-2\\0&5&3\end{bmatrix}\begin{bmatrix}u_{2}\\u_{1}\\u_0\end{bmatrix} \]
+      <p>to find the controls $\{u_0, u_1, u_2\}$.</p>
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>Example 17.1: the controls</h3>
+    <p>Using row operations on the augmented matrix</p>
+    \[ \left[\begin{array}{ccc|c}0&1&3&5\\1&-2&-2&-1\\0&5&3&1\end{array}\right]\longrightarrow\left[\begin{array}{ccc|c}1&-2&-2&-1\\0&1&3&5\\0&0&1&2\end{array}\right] \]
+    <p>Thus</p>
+    \[ u_0=2,\qquad u_1=5-3u_0=-1, \qquad u_2=-1+2u_1+2u_0=1 \quad\implies\quad \answer{\{u_0, u_1, u_2\} = \{2, -1, 1\}} \]
+    <aside class="notes">Row operations: swap R1 and R2, then R3 - 5R2 and divide by -12.</aside>
+  </section>
+
+  <section class="dense">
+    <h3>Example 17.1: check</h3>
+    <div>
+      <p>To see this works:</p>
+      \[ \begin{aligned}
+      k=0:&\quad \mathbf{x}_1=A\mathbf{0}+2B=\begin{bmatrix}0\\2\\0\end{bmatrix}\\
+      k=1:&\quad \mathbf{x}_2=A\begin{bmatrix}0\\2\\0\end{bmatrix}-B=\begin{bmatrix}2\\-4\\10\end{bmatrix}-\begin{bmatrix}0\\1\\0\end{bmatrix}=\begin{bmatrix}2\\-5\\10\end{bmatrix}\\
+      k=2:&\quad \mathbf{x}_3=A\begin{bmatrix}2\\-5\\10\end{bmatrix}+B=\begin{bmatrix}5\\-2\\1\end{bmatrix}+\begin{bmatrix}0\\1\\0\end{bmatrix}=\begin{bmatrix}5\\-1\\1\end{bmatrix}=\mathbf{x}_f \quad \text{as required}
+      \end{aligned} \]
+    </div>
+    <p class="fragment">Three steps, one input, three equations: the controls are unique because $|G|\ne0$.</p>
+    <aside class="notes">Checked with sympy by iterating forward. The verification is written with A and B (rather than the full matrices) so it fits; the intermediate products are shown.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 17</h2>
+  <ul class="agenda">
+    <li class="done">Controllability and observability of discrete systems</li>
+    <li class="current">Examples</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Example 17.2 (vertical stack) -->
+<section>
+  <section class="dense">
+    <h3>Example 17.2</h3>
+    <div class="box example">
+      <span class="box-title">Example 17.2</span>
+      <p>Determine the general form of $\mathbf{u}_0$, $\mathbf{u}_1$ and $\mathbf{u}_2$ if a system of difference equations of the form $\mathbf{x}_{k+1}=A\mathbf{x}_k+B\mathbf{u}_k$, where</p>
+      \[ A=\begin{bmatrix}1&1&1\\-1&0&-1\\0&0&1\end{bmatrix},\qquad B=\begin{bmatrix}0&0\\1&1\\1&0\end{bmatrix}, \]
+      <p>is to be controlled from $\mathbf{x}_0=\mathbf{0}$ to $\mathbf{x}_3=\begin{bmatrix}1&1&1\end{bmatrix}^T$.</p>
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      <p>Start by computing $G$:</p>
+      \[ AB = \begin{bmatrix}2&1\\-1&0\\1&0\end{bmatrix},\qquad A^2B = A(AB) = \begin{bmatrix}2&1\\-3&-1\\1&0\end{bmatrix} \]
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>Example 17.2: rank of $G$</h3>
+    <p>Thus, using row operations,</p>
+    \[ \answer{G= \begin{bmatrix}0&0&2&1&2&1\\1&1&-1&0&-3&-1\\1&0&1&0&1&0\end{bmatrix}} \longrightarrow \begin{bmatrix}1&0&1&0&1&0\\0&1&-2&0&-4&-1\\0&0&2&1&2&1\end{bmatrix}
+    \quad\implies\quad \mathrm{rank}(G)=3 \]
+    <div class="fragment">
+      <p>Thus we need to solve</p>
+      \[ \answer{\mathbf{x}_f-A^3\mathbf{x}_0 = G\tilde{\mathbf{u}},\qquad \tilde{\mathbf{u}}=\begin{bmatrix}\mathbf{u}_2\\\mathbf{u}_1\\\mathbf{u}_0\end{bmatrix},\quad \mathbf{u}_i\in\mathbb{R}^2} \]
+      <p>to determine the controls $\{\mathbf{u}_0, \mathbf{u}_1, \mathbf{u}_2\}$.</p>
+    </div>
+  </section>
+
+  <section class="denser">
+    <h3>Example 17.2: three equations, six unknowns</h3>
+    <p>Since $\mathbf{x}_0=\mathbf{0}$ we need to solve</p>
+    \[ \mathbf{x}_f=G\tilde{\mathbf{u}} \implies \begin{bmatrix}1\\1\\1\end{bmatrix} = \begin{bmatrix}0&0&2&1&2&1\\1&1&-1&0&-3&-1\\1&0&1&0&1&0\end{bmatrix}\begin{bmatrix}u_2^{(1)}\\u_2^{(2)}\\u_1^{(1)}\\u_1^{(2)}\\u_0^{(1)}\\u_0^{(2)}\end{bmatrix} \]
+    <div class="fragment">
+      <p>Looking at the augmented matrix</p>
+      \[ \left[\begin{array}{cccccc|c}0&0&2&1&2&1&1\\1&1&-1&0&-3&-1&1\\1&0&1&0&1&0&1\end{array}\right]\longrightarrow\left[\begin{array}{cccccc|c}1&0&1&0&1&0&1\\0&1&-2&0&-4&-1&0\\0&0&2&1&2&1&1\end{array}\right] \]
+      <p>We have 3 equations and 6 unknowns, so we set $\ \answer{u_0^{(2)}=2\alpha,\quad u_0^{(1)}=\beta, \quad u_1^{(2)}=2\gamma}\ $ and solve for the remaining variables.</p>
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>Example 17.2: the general control</h3>
+    <div class="cols" style="grid-template-columns:1.1fr 0.9fr;align-items:start">
+      <div>
+        \[ \begin{aligned}
+        u_1^{(1)} &= \tfrac{1}{2}-\alpha-\beta-\gamma\\
+        u_2^{(2)} &= 2\alpha+4\beta+2u_1^{(1)}\\
+        &= 2\alpha+4\beta+2\left(\tfrac{1}{2}-\alpha-\beta-\gamma\right)= 1+2\beta-2\gamma\\
+        u_2^{(1)} &= 1-\beta-u_1^{(1)}\\
+        &=1-\beta-\left(\tfrac{1}{2}-\alpha-\beta-\gamma\right) = \tfrac{1}{2}+\alpha+\gamma
+        \end{aligned} \]
+      </div>
+      <div class="fragment">
+        <p>Thus</p>
+        \[ \answer{\tilde{\mathbf{u}} = \begin{bmatrix}\frac{1}{2}+\alpha+\gamma\\1+2\beta-2\gamma\\\frac{1}{2}-\alpha-\beta-\gamma\\2\gamma\\\beta\\2\alpha\end{bmatrix}} \]
+      </div>
+    </div>
+    <div class="fragment">
+      <p>Our controls are given by</p>
+      \[ \mathbf{u}_0=\begin{bmatrix}\beta\\2\alpha\end{bmatrix},\qquad \mathbf{u}_1=\begin{bmatrix}\frac{1}{2}-\alpha-\beta-\gamma\\2\gamma\end{bmatrix},
+      \qquad\mathbf{u}_2=\begin{bmatrix}\frac{1}{2}+\alpha+\gamma\\1+2\beta-2\gamma\end{bmatrix} \]
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>Example 17.2: let's test this</h3>
+    \[ \begin{aligned}
+    k=0:&\quad \mathbf{x}_1=A\mathbf{0}+B\begin{bmatrix}\beta\\2\alpha\end{bmatrix}=\begin{bmatrix}0\\2\alpha+\beta\\\beta\end{bmatrix}\\
+    k=1:&\quad \mathbf{x}_2=A\begin{bmatrix}0\\2\alpha+\beta\\\beta\end{bmatrix}+B\begin{bmatrix}\frac{1}{2}-\alpha-\beta-\gamma\\2\gamma\end{bmatrix}=\begin{bmatrix}2\alpha+2\beta\\\frac{1}{2}-\alpha-2\beta+\gamma\\\frac{1}{2}-\alpha-\gamma\end{bmatrix}\\
+    k=2:&\quad \mathbf{x}_3=A\begin{bmatrix}2\alpha+2\beta\\\frac{1}{2}-\alpha-2\beta+\gamma\\\frac{1}{2}-\alpha-\gamma\end{bmatrix}+B\begin{bmatrix}\frac{1}{2}+\alpha+\gamma\\1+2\beta-2\gamma\end{bmatrix}=\begin{bmatrix}1\\1\\1\end{bmatrix}=\mathbf{x}_f \quad\text{as required}
+    \end{aligned} \]
+    <div class="box key fragment">
+      <span class="box-title">Exercise</span>
+      <p>You should check the above working as an exercise.</p>
+    </div>
+    <aside class="notes">Checked with sympy for symbolic alpha, beta, gamma. The products are written with A and B so the slide fits.</aside>
+  </section>
+
+  <!-- NEW: Ex 17.2 picture -->
+  <section>
+    <h3>Example 17.2: many controls, one target</h3>
+    <p class="small">Twelve random choices of $(\alpha,\beta,\gamma)$: each component of $\mathbf{x}_k$ wanders differently, but all arrive at $(1,1,1)^T$ at $k=3$ (&#9733;).</p>
+    <figure><img src="figures/svg/LSL17-ex2.svg" alt="Three panels showing the three state components against k from 0 to 3 for twelve choices of the free parameters; every path ends at 1 at k = 3." style="height:300px;width:auto;max-width:100%"></figure>
+    <p class="fragment">Two inputs give six unknowns for three equations: a three-parameter family of controls. In practice we would pick the one that is "cheapest" (compare the minimum-energy control in Lecture 15).</p>
+    <aside class="notes">NEW, optional figure. x^{(1)}_1 = 0 for every choice, because the first row of B is zero.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: discrete observability -->
+<section class="dense">
+  <h3>Observability for discrete systems</h3>
+  <p>Take $\mathbf{u}_k=\mathbf{0}$ (known inputs can be subtracted off). Then $\mathbf{y}_k=C\mathbf{x}_k=CA^k\mathbf{x}_0$, so the first $n$ outputs give</p>
+  \[ \begin{bmatrix}\mathbf{y}_0\\\mathbf{y}_1\\\vdots\\\mathbf{y}_{n-1}\end{bmatrix}=\begin{bmatrix}C\\CA\\\vdots\\CA^{n-1}\end{bmatrix}\mathbf{x}_0 \]
+  <p>We can recover $\mathbf{x}_0$ exactly when this observability matrix has rank $n$: the <strong>same test</strong> as for continuous systems (Lecture 16).</p>
+  <div class="cols even fragment" style="align-items:start">
+    <div class="box example">
+      <span class="box-title">$A=\begin{bmatrix}1&1\\0&1\end{bmatrix},\ C=\begin{bmatrix}1&0\end{bmatrix}$</span>
+      <p>$\begin{bmatrix}C\\CA\end{bmatrix}=\begin{bmatrix}1&0\\1&1\end{bmatrix}$, rank 2: observable. Indeed $x_0^{(1)}=y_0$, $x_0^{(2)}=y_1-y_0$.</p>
+    </div>
+    <div class="box example">
+      <span class="box-title">Same $A$, $C=\begin{bmatrix}0&1\end{bmatrix}$</span>
+      <p>$\begin{bmatrix}C\\CA\end{bmatrix}=\begin{bmatrix}0&1\\0&1\end{bmatrix}$, rank 1: not observable. $x^{(1)}$ never affects $y$.</p>
+    </div>
+  </div>
+  <aside class="notes">NEW, optional. Fills a gap: the title and the review promise discrete observability, but the original deck only treated controllability (agent-notes). Checked with sympy.</aside>
+</section>
+
+<!-- ===================================================== NEW: quick check -->
+<section class="dense">
+  <div class="box check">
+    <span class="box-title">Quick check (4 minutes)</span>
+    <p>Let $\ A=\begin{bmatrix}2&0\\0&3\end{bmatrix}$, $\ B=\begin{bmatrix}1\\1\end{bmatrix}$, $\ C=\begin{bmatrix}1&0\end{bmatrix}$ for $\ \mathbf{x}_{k+1}=A\mathbf{x}_k+Bu_k,\ \ y_k=C\mathbf{x}_k$.</p>
+    <p>(a) Is the system controllable?</p>
+    <p>(b) Find $u_0,u_1$ taking $\mathbf{x}_0=\mathbf{0}$ to $\mathbf{x}_2=\begin{bmatrix}1&0\end{bmatrix}^T$.</p>
+    <p>(c) Is the system observable?</p>
+  </div>
+  <div class="fragment">
+    <p><strong>Answers.</strong> (a) $G=\begin{bmatrix}1&2\\1&3\end{bmatrix}$, $|G|=1\ne0$: yes.
+    (b) $G\begin{bmatrix}u_1\\u_0\end{bmatrix}=\begin{bmatrix}1\\0\end{bmatrix}$ gives $u_0=-1$, $u_1=3$ (check: $\mathbf{x}_1=(-1,-1)^T$, $\mathbf{x}_2=(1,0)^T$).
+    (c) $\begin{bmatrix}C\\CA\end{bmatrix}=\begin{bmatrix}1&0\\2&0\end{bmatrix}$ has rank 1: no, $x^{(2)}$ is never seen.</p>
+  </div>
+  <aside class="notes">Checked with sympy. None of these matrices is on Problem Sheet 8 or 9.</aside>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes</h3>
+  <div class="cols even" style="align-items:start">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Getting the order of $\tilde{\mathbf{u}}$ wrong: $B$ multiplies the <em>last</em> control $\mathbf{u}_{n-1}$.</li>
+        <li>Forgetting $A^n\mathbf{x}_0$ when $\mathbf{x}_0\ne\mathbf{0}$.</li>
+        <li>Taking a determinant of a non-square $G$ (several inputs): use the rank instead.</li>
+        <li>Expecting a unique control when there are more unknowns than equations: the answer is a family.</li>
+      </ul>
+    </div>
+    <div class="box check">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>Iterate forward from $\mathbf{x}_0$ with your controls: you must land on $\mathbf{x}_f$.</li>
+        <li>Count: $G$ is $n\times nm$ for $m$ inputs, so expect $nm-n$ free parameters when the rank is $n$.</li>
+        <li>Rank of $G$ (or of the observability matrix) is at most $n$.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 17 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>the observability matrix</li>
+        <li>controllability and observability in discrete systems</li>
+      </ul>
+    </li>
+    <li>After this lecture you should
+      <ul>
+        <li>be able to solve simple problems in controllability and observability</li>
+        <li>be able to use the observability matrix to determine observability properties of a system</li>
+        <li>know how to extend the ideas introduced to the discrete setting</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 8, Controllability Q5 (discrete); Observability Q1–Q3</p>
+  <aside class="notes">Review unchanged (word for word).</aside>
+</section>
+
+</div>
+</div>
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]   // named colour: MathJax reads '#' as a parameter and splits options on commas
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
 </html>
-
-

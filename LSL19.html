@@ -1,389 +1,412 @@
 <!DOCTYPE html>
-<html>
+<!--
+  Restyled Lecture 19 (BIBO stability and stabilising via feedback), December 2026, pilot format.
+  New teaching material is marked NEW; every NEW slide is optional and can be skipped (handbook content unchanged).
+  Original backed up; also in Dropbox version history.
+  Also fixes: v3 CSS with v4 JS, Reveal.initialize twice, KaTeX ("latest", CDN), \color{white} boxes, <font> tags,
+  typos ("defintion"; "under stand" in the review).
+
+  Corrections (E19 in agent-notes):
+   1. Ex 19.1: the system display was empty; it is now dx/dt = Ax + Bu, y = Cx, controllable and observable
+      (as in Ex 19.2, which is what makes "not asymptotically stable => not BIBO stable" true).
+   2. Ex 19.1(i): the reasoning read "e^{Jt} is bounded ... => Not BIBO stable". Now: e^{Jt} stays bounded but does
+      not tend to 0 (eigenvalues +-3i), so the free system is stable but not asymptotically stable, hence not BIBO
+      stable; a bounded input at the natural frequency makes the output grow (resonance; NEW figure).
+   3. Ex 19.3: missing "=" in dx/dt = Ax + Bu.
+   4. Observation 1 now says "asymptotically stable" in full (was "a. stable").
+  All examples re-checked with sympy: Ex 19.2 Hurwitz minors alpha, alpha^2, alpha^2(alpha-1), alpha^2(alpha-1);
+  at alpha = 1 the polynomial is (t^2+1)(t^2+t+1); Ex 19.3 chi = (1-t)(1+t)^2 and (A,B) controllable (rank 3);
+  Ex 19.4 det = (1+alpha-t)(t^2+2t+5).
+  Review: items kept word for word except the typo "under stand" -> "understand".
+  Routh and Hurwitz history: on the Lecture 18 history slide (lab plan), so only a pointer here.
+  NEW: resonance figure (Ex 19.1(i)); largest-real-part-against-alpha figure (Ex 19.2); feedback-loop block
+  diagram; feedback in the real world; open-loop vs closed-loop simulation (Ex 19.4); quick check (no PS8
+  matrices); common mistakes.
+  Figure script: ../scripts/makefigs_lsl19.py
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Linear Systems, Lecture 19: BIBO stability and feedback</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ls-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<section>
-		<h1>Linear Systems</h1>
-		<h2>Lecture 19</h2>
-		<p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-		<p style="color: #00FF00">Nottingham Trent University</p>
-    </section>
-	  <!-- ################################################### -->
-      <!-- ################################################### -->
-	<section align="left">
-		<h1>Linear Systems L19</h1>
-		<br>
-		<ul>
-			<span style="color: #00FF00"> 
-			<li>BIBO stability</li>
-			</span>
-			<br>
-			<li>Stabilising via feedback</li>			
-		</ul>
-	</section>				
-			
-											
-	<section>
-		<section  align="left">					
-			<h3>BIBO stability</h3>					
-					
-			<p>Let us now return to controlled systems of the form</p>					
-			
-			\[
-			\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}+B\mathbf{u}:\quad \mathbf{x}(0)=\mathbf{x}_0
-			\]
-			<p>We say that such a system is <em>stable for bounded inputs</em> if for a given initial condition $\mathbf{x}_0$
-			and nonnegative constant $L$ for which</p>
-			\[
-			 ||\mathbf{u}(t)|| \leq L \quad \forall t\geq 0
-			\]
-						
-			<p>there exists an $M>0$ such that</p>
-			\[
-			 ||\mathbf{x}(t)|| < M \quad \forall t\geq 0
-			\]
-			
-			<p class="fragment fade-in" style="color:#00FF00"><b>Thus if the input to the system is bounded then the system is stable</b></p>
-		</section>
-		<section  align="left">		
-		<p>Recalling that the solution to such a system is given by</p>
-		\[
-		\begin{align*}
-		 \mathbf{x}(t)&=e^{At}\mathbf{x}_0+\int_0^te^{A\tau}\mathbf{f}(t-\tau)\mathrm{d}\tau\\
-		 &=e^{At}\mathbf{x}_0+\int_0^te^{A\tau}B\mathbf{u}(t-\tau)\mathrm{d}\tau
-		\end{align*}
-		\]
-		
-		<p>We can make the following observations:</p>
-		
-		<span class="fragment fade-in">
-		<ol>
-			<li>If the corresponding free system 
-			\[
-			\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}
-			\]
-			is a. stable then the control system is stable for bounded inputs
-			</li><br>
-			<li class="fragment fade-in">If the corresponding free system is unstable then so is the control system</li>			
-		</ol>
-		</span>
-		</section>
-		
-		<section  align="left">		
-		<p>Now suppose that in addition we consider the output</p>
-		\[
-		\mathbf{y}=C\mathbf{x}
-		\]
-		<p>then we say the system is <em>bounded input bounded output (BIBO) stable</em> if $\mathbf{x}(t)$ in the defintion 
-		of bounded input stability can be replaced by $\mathbf{y}(t)$</p>
-		
-		<span class="fragment fade-in">
-		<p>Again since</p>
-		\[
-		 \mathbf{y}(t) =C\mathbf{x}(t) = Ce^{At}\mathbf{x}_0+\int_0^tCe^{A\tau}B\mathbf{u}(t-\tau)\mathrm{d}\tau
-		\]
-		<p>we see that the control system is BIBO stable if the corresponding free system</p>
-		\[
-			\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}
-		\]
-		<p>is a. stable</p>
-		</span>		
-		</section>
-	</section>
-			
-	<section>
-		<section  align="left">
-		<h3>Example 19.1</h3>
-		<p>Discuss the BIBO stability of the system </p>		
-		\[
-		
-		\]
-		<p>when the matrix $A$ is similar to the following Jordan normal forms</p>
-		\[
-		\begin{bmatrix}-1&0&0&0\\0&-3i&0&0\\0&0&3i&0\\0&0&0&-10\end{bmatrix} \qquad \begin{bmatrix}-1&1&0&0\\0&-1&0&0\\0&0&2i-3&0\\0&0&0&-2i-3\end{bmatrix}
-		\qquad \begin{bmatrix}0&1&0\\0&0&0\\0&0&-2\end{bmatrix}
-		\]
-		
-		<h3>Solution</h3>
-		
-		<span class="fragment fade-in">
-		<p>Firstly</p>
-		\[
-		e^{Jt} = \begin{bmatrix}e^{-t}&0&0&0\\0&\cos{3t}&-\sin{3t}&0\\0&\sin{3t}&\cos{3t}&0\\0&0&0&e^{-10t}\end{bmatrix}\quad\implies\quad \text{Not BIBO stable}
-		\]
-		<p>This follows since $\displaystyle e^{Jt}$ is bounded as $t\to\infty$ due to the trigonometric terms</p>
-		</span>			
-		</section>
-		<section  align="left">											
-		<p>Next</p>
-		\[
-		e^{Jt} = \begin{bmatrix}e^{-t}&te^{-t}&0&0\\0&e^{-t}&0&0\\0&0&e^{-3t}\cos{2t}&-e^{-3t}\sin{2t}\\0&0&e^{-3t}\sin{2t}&e^{-3t}\cos{2t}\end{bmatrix}\to 0\quad \text{as}\quad t\to \infty\quad \implies \quad \text{BIBO stable}
-		\]	
-		<p>	Since the free system is a. stable the control system is BIBO stable</p>	
-		
-		<span class="fragment fade-in">
-		<p>Finally</p>
-		\[
-		e^{Jt} = \begin{bmatrix}1&t&0\\0&1&0\\0&0&e^{-2t}\end{bmatrix}\to\infty \quad \text{as}\quad t\to\infty
-		\]
-		<p>so the free system is not a. stable and the control system is not BIBO stable</p>
-		</span>
-		</section>
-		
-	</section>
-	
-	<section>
-		<section  align="left">
-		<h3>Example 19.2</h3>
-		<p>Discuss the BIBO stability of a controllable and observable system of the form</p>		
-		\[
-		\begin{align*}
-		\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t}&=A\mathbf{x}+B\mathbf{u}\\
-		\mathbf{y}&=C\mathbf{x}
-		\end{align*}
-		\]
-		<p>when $A$ has characteristic polynomial </p>
-		\[
-		\chi_A(t) = t^4+\alpha t^3+(\alpha+1)t^2+\alpha t +1
-		\]
-		
-		<h3>Solution</h3>
-		
-		<span class="fragment fade-in">
-		<p>The Hurwitz matrix is given by</p>
-	
-		\[
-		H = \begin{bmatrix}\alpha&\alpha&0&0\\1&1+\alpha&1&0\\0&\alpha&\alpha&0\\0&1&1+\alpha&1\end{bmatrix}
-		\]
-		
-		</span>			
-		</section>
-		<section  align="left">		
-		<p>Thus</p>		
-		\[
-		H_1 =\color{red}{\boxed{\color{white}{\alpha>0}}} 
-		\qquad \color{white}{H_2=\begin{vmatrix}\alpha&\alpha\\1&1+\alpha\end{vmatrix} = \alpha^2+\alpha-\alpha=} \color{red}{\boxed{\color{white}{\alpha^2>0}}}
-		\]
-		<p>And</p>
-		\[
-		\begin{align*}
-		H_3=\begin{vmatrix}\alpha&\alpha&0\\1&\alpha+1&1\\0&\alpha&\alpha\end{vmatrix}&=\alpha\begin{vmatrix}\alpha+1&1\\\alpha&\alpha\end{vmatrix}-\alpha\begin{vmatrix}1&1\\0&\alpha\end{vmatrix}\\
-		&=\alpha(\alpha^2)-\alpha^2 = \alpha^2(\alpha-1)>0
-		\end{align*}
-		\]
-		<p>And</p>
-		\[
-		H_4 = 1\cdot H_3 = \color{red}{\boxed{\color{white}{\alpha^2(\alpha-1)>0}}}
-		\]
-		
-		<span class="fragment fade-in">
-		<p>Thus $H_3$ and $H_4$ are positive if $\alpha-1>0$ or $\alpha>1$ so that for</p>
-		\[
-		\alpha\in(1, \infty)
-		\]
-		<p>we have BIBO stability of the control system<p>
-		</span>								
-		
-		</section>
-	</section>
-	
-	 <!-- ################################################### -->
-      <!-- ################################################### -->
-	<section align="left">
-		<h1>Linear Systems L19</h1>
-		<br>
-		<ul>			
-			<li>BIBO stability</li>			
-			<br>
-			<span style="color: #00FF00"> 
-			<li>Stabilising via feedback</li>			
-			</span>
-		</ul>
-	</section>		
-			
-	<section>
-		<section  align="left">									
-		
-		<h2>Stabilising via feedback</h2> 
-		<p>When a  system is not BIBO stable we can sometimes stabilise it by applying feedback of the form</p>
-		\[
-		 \mathbf{u} = K\mathbf{x}+\mathbf{v}
-		\]
-		<p>Then we obtain</p>
-		<font size="5">
-		\[
-		\begin{align*}
-		\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t}&=A\mathbf{x}+B\mathbf{u}\\
-		&=A\mathbf{x}+B\left(K\mathbf{x}+\mathbf{v}\right)\\
-		&=\left(A+BK\right)\mathbf{x}+B\mathbf{v}
-		\end{align*}
-		\]
-		</font>
-		
-		<span class="fragment fade-in">
-		<p>Here we have constructed a <em>closed loop system</em> since the control $\mathbf{u}$ depends
-		upon the state $\mathbf{x}$, as opposed to an <em>open loop system</em></p>
-		</span>
-		
-		<span class="fragment fade-in">
-		<p>The stability of the closed loop system is determined by the free system</p>
-		\[
-		\color{red}{\boxed{\color{white}{
-		\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = \left(A+BK\right)\mathbf{x}
-		}}}
-		\]
-		</span>
-				
-		</section>
-	</section>
+<section class="title-slide">
+  <h1>Linear Systems</h1>
+  <p class="module-code">MATH30451</p>
+  <p class="lecture">Lecture 19: BIBO stability and stabilising via feedback</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">The NEW slides (resonance and alpha figures, feedback loop, feedback in the real world, Ex 19.4 simulation, quick check, common mistakes) are optional.</aside>
+</section>
 
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 19</h2>
+  <ul class="agenda">
+    <li class="current">BIBO stability</li>
+    <li>Stabilising via feedback</li>
+  </ul>
+</section>
 
+<!-- ===================================================== BIBO stability (vertical stack) -->
+<section>
+  <section>
+    <h3>Stability for bounded inputs</h3>
+    <p>Let us now return to controlled systems of the form</p>
+    \[ \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}+B\mathbf{u},\qquad \mathbf{x}(0)=\mathbf{x}_0. \]
+    <div class="box definition">
+      <span class="box-title">Definition</span>
+      <p>The system is <em>stable for bounded inputs</em> if, for a given initial condition $\mathbf{x}_0$ and non-negative constant $L$ with</p>
+      \[ \|\mathbf{u}(t)\| \leq L \quad \forall t\geq 0, \]
+      <p>there exists an $M>0$ such that $\ \|\mathbf{x}(t)\| &lt; M \quad \forall t\geq 0.$</p>
+    </div>
+    <p class="fragment accent"><strong>Thus if the input to the system is bounded then the state stays bounded.</strong></p>
+    <aside class="notes">Last line reworded slightly: the original said "then the system is stable", which restates the definition.</aside>
+  </section>
 
-	<section  align="left">									
-		
-		<h3>Example 19.3</h3> 
-		<font size="5">
-		<p>Determine whether the system </p>
-		\[
-		 \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} A\mathbf{x}+Bu
-		\]
-		<p>with</p>
-		\[
-		A=\begin{bmatrix}1&0&4\\-1&-1&-2\\1&2&-1\end{bmatrix} \qquad B=\begin{bmatrix}1\\0\\0\end{bmatrix}
-		\]
-		<p>is BIBO stable</p>
-						
-		<h3>Solution</h3>
-		<span class="fragment fade-in">
-		<p>It is sufficient to determine the eigenvalues of $A$</p>
-		\[
-		\begin{align*}
-		\chi_A(t) = \begin{vmatrix}1-t&0&4\\-1&-1-t&-2\\1&2&-1-t\end{vmatrix} &= (1-t)\begin{vmatrix}-1-t&-2\\2&-1-t\end{vmatrix}+4\begin{vmatrix}-1&-1-t\\1&2\end{vmatrix}\\
-		&=(1-t)((1+t)^2+4)+4(-2+(1+t)) = \color{red}{\boxed{\color{white}{(1-t)(1+t)^2}}}
-		\end{align*}\implies \color{red}{\boxed{\color{white}{\text{unstable}}}}
-		\]
-		
-		</span>
-		</font>
-	</section>
-	
-	<section>	
-		<section  align="left">									
-		<h3>Example 19.4</h3>
-		<p>Determine a range of $\alpha$ values for which the system in Example 19.3 can be stabilised using feedback of the form</p>
-		\[
-		 u=K\mathbf{x}+v
-		\]
-		<p>where</p>
-		\[
-		K = \begin{bmatrix}\alpha&0&-4\end{bmatrix}
-		\]
-		
-		<h3>Solution</h3>
-		<span class="fragment fade-in">
-		\[
-		\begin{align*}
-		 A+BK &= \begin{bmatrix}1&0&4\\-1&-1&-2\\1&2&-1\end{bmatrix} +\begin{bmatrix}1\\0\\0\end{bmatrix}\begin{bmatrix}\alpha&0&-4\end{bmatrix}\\
-		 &=\begin{bmatrix}1&0&4\\-1&-1&-2\\1&2&-1\end{bmatrix} +\begin{bmatrix}\alpha&0&-4\\0&0&0\\0&0&0\end{bmatrix} = 
-		 \color{red}{\boxed{\color{white}{
-		 \begin{bmatrix}1+\alpha&0&0\\-1&-1&-2\\1&2&-1\end{bmatrix}
-		 }}}
-		 \end{align*}
-		\]
-		</span>				
-		</section>
-		
-		<section  align="left">									
-		<p>Thus the free system is</p>
-		\[
-		\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = \begin{bmatrix}1+\alpha&0&0\\-1&-1&-2\\1&2&-1\end{bmatrix}\mathbf{x}
-		\]
-		
-		<span class="fragment fade-in">
-		<p>The characteristic polynomial is given by</p>
-		\[
-		 \begin{align*}
-		 |A+BK-tI_3| &=\begin{vmatrix}1+\alpha-t&0&0\\-1&-1-t&-2\\1&2&-1-t\end{vmatrix}\\
-		 &=(1+\alpha-t)\begin{vmatrix}-1-t&-2\\2&-1-t\end{vmatrix} = (1+\alpha-t)(t^2+2t+5)\\\\
-		 &\implies \lambda_1=1+\alpha \quad\text{and}\quad \lambda_{2,3}=-1\pm2i
-		 \end{align*}
-		\]
-		</span>
-		
-		<span class="fragment fade-in">
-		<p>Thus, if $\displaystyle \lambda_1=1+\alpha<0\quad$ <em>i.e.</em> 
-		\[
-		\color{red}{\boxed{\color{white}{
-		\alpha<-1
-		}}}
-		\]		
-		<p>the system is stabilised and so is BIBO stable for this range</p>
-		</span>
-		</section>
-	</section>
+  <section>
+    <h3>When is a system stable for bounded inputs?</h3>
+    <p>Recall (Lecture 12) that the solution is</p>
+    \[ \begin{aligned}
+      \mathbf{x}(t)&=e^{At}\mathbf{x}_0+\int_0^te^{A\tau}\mathbf{f}(t-\tau)\,\mathrm{d}\tau\\
+      &=e^{At}\mathbf{x}_0+\int_0^te^{A\tau}B\mathbf{u}(t-\tau)\,\mathrm{d}\tau.
+    \end{aligned} \]
+    <p>We can make the following observations:</p>
+    <ol>
+      <li class="fragment">If the corresponding free system $\ \dfrac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}\ $ is <strong>asymptotically stable</strong>, then the control system is stable for bounded inputs.</li>
+      <li class="fragment">If the corresponding free system is unstable, then so is the control system.</li>
+    </ol>
+    <aside class="notes">Why 1: if every eigenvalue has negative real part, ||e^{A tau}|| &lt;= c e^{-mu tau}, so the integral is at most c L ||B|| / mu.</aside>
+  </section>
 
-	<section>
-		<h2 style="color:#00FF00">Lecture 19 Review</h2>
-		<br>				
-		<ul>						
-			<li>In this lecture we covered</li>
-					<ul>
-						<li>BIBO stability</li>													
-						<li>stabilising via feedback</li>
-					</ul><br>
-					<li>After this lecture you should </li>
-					<ul>
-						<li>be able to determine whether a system is bounded-input, bounded-output (BIBO) stable</li>												
-						<li>under stand the difference between open and closed loop systems</li>												
-						<li>be able to stabilise a system by applying appropriate feedback</li>												
-					</ul><br>					
-		</ul>			
-	</section>
-						
-		</div>
-	</div>
+  <section>
+    <h3>Bounded input, bounded output (BIBO)</h3>
+    <p>Now suppose that in addition we consider the output</p>
+    \[ \mathbf{y}=C\mathbf{x}. \]
+    <div class="box definition">
+      <span class="box-title">Definition</span>
+      <p>The system is <em>bounded input bounded output (BIBO) stable</em> if $\mathbf{x}(t)$ in the definition of bounded-input stability can be replaced by $\mathbf{y}(t)$.</p>
+    </div>
+    <div class="fragment">
+      <p>Again, since</p>
+      \[ \mathbf{y}(t) =C\mathbf{x}(t) = Ce^{At}\mathbf{x}_0+\int_0^tCe^{A\tau}B\mathbf{u}(t-\tau)\,\mathrm{d}\tau, \]
+      <p>the control system is BIBO stable if the corresponding free system $\ \dfrac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}\ $ is <strong>asymptotically stable</strong>.</p>
+    </div>
+    <aside class="notes">For a controllable and observable system the converse holds as well: BIBO stable if and only if asymptotically stable. That is the setting of Ex 19.1 and 19.2.</aside>
+  </section>
+</section>
 
-	<script src="dist/reveal.js"></script>
-	<script src="plugin/notes/notes.js"></script>
-	<script src="plugin/markdown/markdown.js"></script>
-	<script src="plugin/highlight/highlight.js"></script>
-	<script>
-		// More info about initialization & config:
-		// - https://revealjs.com/initialization/
-		// - https://revealjs.com/config/
-		Reveal.initialize({
-			hash: true,
-				// Learn about plugins: https://revealjs.com/plugins/
-			plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
-		});
-	</script>
-          <script src="plugin/math/math.js"></script>
-          <script>
-            Reveal.initialize({ plugins:[ RevealMath.KaTeX ] });
-          </script>
+<!-- ===================================================== Example 19.1 (vertical stack) -->
+<section>
+  <section class="dense">
+    <div class="box example">
+      <span class="box-title">Example 19.1</span>
+      <p>Discuss the BIBO stability of the controllable and observable system</p>
+      \[ \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t}=A\mathbf{x}+B\mathbf{u},\qquad \mathbf{y}=C\mathbf{x} \]
+      <p>when the matrix $A$ is similar to the following Jordan normal forms</p>
+      \[ \text{(i)}\ \begin{bmatrix}-1&0&0&0\\0&-3i&0&0\\0&0&3i&0\\0&0&0&-10\end{bmatrix} \quad
+         \text{(ii)}\ \begin{bmatrix}-1&1&0&0\\0&-1&0&0\\0&0&2i-3&0\\0&0&0&-2i-3\end{bmatrix} \quad
+         \text{(iii)}\ \begin{bmatrix}0&1&0\\0&0&0\\0&0&-2\end{bmatrix} \]
+    </div>
+    <aside class="notes">Corrected (E19): the system display was empty in the original.</aside>
+  </section>
+
+  <section>
+    <div>
+      <p class="solution-label">Solution</p>
+      <p>(i) Taking the real form,</p>
+      \[ e^{Jt} = \begin{bmatrix}e^{-t}&0&0&0\\0&\cos{3t}&-\sin{3t}&0\\0&\sin{3t}&\cos{3t}&0\\0&0&0&e^{-10t}\end{bmatrix} \]
+      <p>is bounded but does <strong>not</strong> tend to $0$ as $t\to\infty$ (the trigonometric terms). The free system is stable but not asymptotically stable, so $\ \answer{\text{not BIBO stable}}$</p>
+    </div>
+    <aside class="notes">Corrected (E19): the original said "e^{Jt} is bounded ... so not BIBO stable", which reads as a contradiction. The point is bounded but not decaying.</aside>
+  </section>
+
+  <section>
+    <h3>Example 19.1(i): why "bounded" is not enough</h3>
+    <figure>
+      <img src="figures/svg/LSL19-resonance.svg" style="height:300px;width:auto;max-width:100%"
+           alt="Two plots of a state against time for a system with eigenvalues plus and minus 3i. Left: input cos t gives a small bounded oscillation. Right: input cos 3t gives an oscillation whose amplitude grows linearly, inside the dashed envelope plus and minus t over 2.">
+    </figure>
+    <p>The modes $e^{\pm3it}$ never die away. A bounded input at the <strong>same frequency</strong> keeps pumping energy in: <em>resonance</em>.</p>
+    <p class="fragment">Here $\dot x_1=-3x_2+u$, $\dot x_2=3x_1$, so $\ddot x_1+9x_1=\dot u$. With $u=\cos3t$ the right-hand side is $\dot u=-3\sin3t$, and from rest $x_1=\tfrac{t}{2}\cos3t+\tfrac16\sin3t$: bounded input, unbounded output.</p>
+    <aside class="notes">NEW, optional figure. The 2x2 block [[0,-3],[3,0]] (eigenvalues +-3i) with B = (1,0), x(0) = 0. The input is u = cos 3t; the -3 sin 3t is u', which appears when the system is written as one second-order ODE for x_1 (differentiate the first equation, substitute the second). The t/2 cos 3t term is the resonant growth (the dashed envelope); the 1/6 sin 3t term comes from the initial conditions (x_1'(0) = u(0) = 1) and stays bounded. Checked numerically (solve_ivp) on 2026-12-14. Same idea as soldiers breaking step on a bridge.</aside>
+  </section>
+
+  <section>
+    <p>(ii)</p>
+    \[ e^{Jt} = \begin{bmatrix}e^{-t}&te^{-t}&0&0\\0&e^{-t}&0&0\\0&0&e^{-3t}\cos{2t}&-e^{-3t}\sin{2t}\\0&0&e^{-3t}\sin{2t}&e^{-3t}\cos{2t}\end{bmatrix}\to 0\quad \text{as}\quad t\to \infty. \]
+    <p>Since the free system is asymptotically stable, the control system is $\ \answer{\text{BIBO stable}}$</p>
+    <div class="fragment">
+      <p>(iii) Finally</p>
+      \[ e^{Jt} = \begin{bmatrix}1&t&0\\0&1&0\\0&0&e^{-2t}\end{bmatrix}\to\infty \quad \text{as}\quad t\to\infty, \]
+      <p>so the free system is not asymptotically stable and the control system is $\ \answer{\text{not BIBO stable}}$</p>
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== Example 19.2 (vertical stack) -->
+<section>
+  <section class="dense">
+    <div class="box example">
+      <span class="box-title">Example 19.2</span>
+      <p>Discuss the BIBO stability of a controllable and observable system of the form</p>
+      \[ \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t}=A\mathbf{x}+B\mathbf{u},\qquad \mathbf{y}=C\mathbf{x} \]
+      <p>when $A$ has characteristic polynomial</p>
+      \[ \chi_A(t) = t^4+\alpha t^3+(\alpha+1)t^2+\alpha t +1. \]
+    </div>
+    <div class="fragment">
+      <p class="solution-label">Solution</p>
+      <p>The Hurwitz matrix (Lecture 18) is</p>
+      \[ H = \begin{bmatrix}\alpha&\alpha&0&0\\1&1+\alpha&1&0\\0&\alpha&\alpha&0\\0&1&1+\alpha&1\end{bmatrix}. \]
+    </div>
+    <aside class="notes">H is the Hurwitz matrix here, not a similarity matrix (notation clash logged in agent-notes). Routh and Hurwitz history: see the Lecture 18 history slide.</aside>
+  </section>
+
+  <section class="denser">
+    <p>Thus</p>
+    \[ H_1 =\answer{\alpha>0} \qquad H_2=\begin{vmatrix}\alpha&\alpha\\1&1+\alpha\end{vmatrix} = \alpha^2+\alpha-\alpha=\answer{\alpha^2>0} \]
+    <p>and</p>
+    \[ \begin{aligned}
+      H_3=\begin{vmatrix}\alpha&\alpha&0\\1&\alpha+1&1\\0&\alpha&\alpha\end{vmatrix}&=\alpha\begin{vmatrix}\alpha+1&1\\\alpha&\alpha\end{vmatrix}-\alpha\begin{vmatrix}1&1\\0&\alpha\end{vmatrix}\\
+      &=\alpha(\alpha^2)-\alpha^2 = \alpha^2(\alpha-1)>0
+    \end{aligned} \]
+    <p>and</p>
+    \[ H_4 = 1\cdot H_3 = \answer{\alpha^2(\alpha-1)>0} \]
+    <div class="fragment">
+      <p>Thus $H_3$ and $H_4$ are positive if $\alpha-1>0$, i.e. $\alpha>1$, so for</p>
+      \[ \answer{\alpha\in(1, \infty)} \]
+      <p>we have BIBO stability of the control system.</p>
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 19.2: checking the answer numerically</h3>
+    <figure>
+      <img src="figures/svg/LSL19-alpha.svg" style="max-height:none;height:400px;width:auto;max-width:100%"
+           alt="The largest real part of the roots of the quartic plotted against alpha from -1.5 to 4. It decreases, crosses zero exactly at alpha = 1, and stays negative for alpha greater than 1, which is shaded and labelled stable.">
+    </figure>
+    <p>The largest real part of the roots crosses $0$ exactly at $\alpha=1$. There $\chi_A(t)=(t^2+1)(t^2+t+1)$, with roots $\pm i$ on the imaginary axis.</p>
+    <aside class="notes">NEW, optional figure; roots computed numerically with numpy. The factorisation at alpha = 1 checked with sympy.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 19</h2>
+  <ul class="agenda">
+    <li class="done">BIBO stability</li>
+    <li class="current">Stabilising via feedback</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Feedback (vertical stack) -->
+<section>
+  <section class="dense">
+    <h3>Stabilising via feedback</h3>
+    <p>When a system is not BIBO stable we can sometimes stabilise it by applying feedback of the form</p>
+    \[ \mathbf{u} = K\mathbf{x}+\mathbf{v}. \]
+    <p>Then we obtain</p>
+    \[ \begin{aligned}
+      \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t}&=A\mathbf{x}+B\mathbf{u}
+      =A\mathbf{x}+B\left(K\mathbf{x}+\mathbf{v}\right)
+      =\left(A+BK\right)\mathbf{x}+B\mathbf{v}.
+    \end{aligned} \]
+    <p class="fragment">Here we have constructed a <em>closed loop system</em>, since the control $\mathbf{u}$ depends upon the state $\mathbf{x}$, as opposed to an <em>open loop system</em>.</p>
+    <div class="fragment box key">
+      <span class="box-title">Key point</span>
+      <p>The stability of the closed loop system is determined by the free system</p>
+      \[ \answer{\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = \left(A+BK\right)\mathbf{x}} \]
+    </div>
+  </section>
+
+  <section>
+    <h3>The feedback loop</h3>
+    <figure>
+      <img src="figures/svg/LSL19-loop.svg" style="height:280px;width:auto;max-width:100%"
+           alt="Block diagram. An external input v enters a summing junction, whose output u drives the box dx/dt = Ax + Bu. The state x leaves on the right and is also fed back through a box K, giving Kx, which is added to v at the junction.">
+    </figure>
+    <ul>
+      <li><strong>Open loop:</strong> $\mathbf{u}$ is decided in advance; it cannot react to what $\mathbf{x}$ does.</li>
+      <li class="fragment"><strong>Closed loop:</strong> $\mathbf{u}=K\mathbf{x}+\mathbf{v}$ measures the state and corrects it, which changes the system matrix from $A$ to $A+BK$, and so moves the eigenvalues.</li>
+    </ul>
+    <aside class="notes">NEW, optional figure.</aside>
+  </section>
+
+  <section>
+    <h3>Feedback in the real world</h3>
+    <ul>
+      <li><strong>Balancing:</strong> a self-balancing scooter or a rocket on lift-off is an inverted pendulum, unstable on its own. Sensors measure the tilt, and the motors push back hundreds of times a second.</li>
+      <li class="fragment"><strong>Cruise control and thermostats:</strong> the control is set by how far the speed or temperature is from the target.</li>
+      <li class="fragment"><strong>Your body:</strong> blood glucose is held steady by insulin feedback; an artificial pancreas closes this loop with a sensor and a pump.</li>
+    </ul>
+    <p class="fragment">In each case the open-loop system would drift or fall over; choosing $K$ well makes $A+BK$ asymptotically stable.</p>
+    <aside class="notes">NEW, optional motivation; not examinable.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Example 19.3 -->
+<section class="denser">
+  <div class="box example">
+    <span class="box-title">Example 19.3</span>
+    <p>Determine whether the system</p>
+    \[ \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}+Bu,\qquad A=\begin{bmatrix}1&0&4\\-1&-1&-2\\1&2&-1\end{bmatrix}, \qquad B=\begin{bmatrix}1\\0\\0\end{bmatrix} \]
+    <p>is BIBO stable.</p>
+  </div>
+  <div class="fragment">
+    <p class="solution-label">Solution</p>
+    <p>It is sufficient to determine the eigenvalues of $A$:</p>
+    \[ \begin{aligned}
+      \chi_A(t) = \begin{vmatrix}1-t&0&4\\-1&-1-t&-2\\1&2&-1-t\end{vmatrix} &= (1-t)\begin{vmatrix}-1-t&-2\\2&-1-t\end{vmatrix}+4\begin{vmatrix}-1&-1-t\\1&2\end{vmatrix}\\
+      &=(1-t)\left((1+t)^2+4\right)+4\left(-2+(1+t)\right) = \answer{(1-t)(1+t)^2}
+    \end{aligned} \]
+    <p>The eigenvalue $t=1>0$ makes the free system $\ \answer{\text{unstable}}$, so the system is not BIBO stable.</p>
+  </div>
+  <aside class="notes">Corrected (E19): the "=" was missing in dx/dt = Ax + Bu. (A, B) is controllable (rank [B AB A^2B] = 3), which is why feedback can help in Ex 19.4.</aside>
+</section>
+
+<!-- ===================================================== Example 19.4 (vertical stack) -->
+<section>
+  <section class="dense">
+    <div class="box example">
+      <span class="box-title">Example 19.4</span>
+      <p>Determine a range of $\alpha$ values for which the system in Example 19.3 can be stabilised using feedback of the form $\ u=K\mathbf{x}+v$, where</p>
+      \[ K = \begin{bmatrix}\alpha&0&-4\end{bmatrix}. \]
+    </div>
+    <div class="fragment">
+      <p class="solution-label">Solution</p>
+      \[ \begin{aligned}
+        A+BK &= \begin{bmatrix}1&0&4\\-1&-1&-2\\1&2&-1\end{bmatrix} +\begin{bmatrix}1\\0\\0\end{bmatrix}\begin{bmatrix}\alpha&0&-4\end{bmatrix}\\
+        &=\begin{bmatrix}1&0&4\\-1&-1&-2\\1&2&-1\end{bmatrix} +\begin{bmatrix}\alpha&0&-4\\0&0&0\\0&0&0\end{bmatrix} =
+        \answer{\begin{bmatrix}1+\alpha&0&0\\-1&-1&-2\\1&2&-1\end{bmatrix}}
+      \end{aligned} \]
+    </div>
+  </section>
+
+  <section class="dense">
+    <p>Thus the free system is</p>
+    \[ \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = \begin{bmatrix}1+\alpha&0&0\\-1&-1&-2\\1&2&-1\end{bmatrix}\mathbf{x}. \]
+    <div class="fragment">
+      <p>The characteristic polynomial is</p>
+      \[ \begin{aligned}
+        |A+BK-tI_3| &=\begin{vmatrix}1+\alpha-t&0&0\\-1&-1-t&-2\\1&2&-1-t\end{vmatrix}
+        =(1+\alpha-t)\begin{vmatrix}-1-t&-2\\2&-1-t\end{vmatrix}\\
+        &= (1+\alpha-t)(t^2+2t+5)\\
+        &\implies \lambda_1=1+\alpha \quad\text{and}\quad \lambda_{2,3}=-1\pm2i.
+      \end{aligned} \]
+    </div>
+    <div class="fragment">
+      <p>Thus, if $\lambda_1=1+\alpha&lt;0$, i.e.</p>
+      \[ \answer{\alpha&lt;-1}, \]
+      <p>the system is stabilised and so is BIBO stable for this range.</p>
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 19.4: before and after feedback</h3>
+    <figure>
+      <img src="figures/svg/LSL19-feedback.svg" style="height:290px;width:auto;max-width:100%"
+           alt="Two plots of the three state components against time from x(0) = (1,1,1) with no external input. Left, open loop: x1 grows to about 2000 and x2 falls to about -1200 by t = 6. Right, closed loop with alpha = -3: all three components oscillate briefly and decay to 0 by about t = 4.">
+    </figure>
+    <p>Same starting point $\mathbf{x}(0)=(1,1,1)^T$, $v=0$. Open loop: the eigenvalue $1$ wins. Closed loop with $\alpha=-3$: eigenvalues $-2,\ -1\pm2i$, so everything decays (with a wobble from $\pm2i$).</p>
+    <p class="small muted">Note: the $-4$ in $K$ cancels the $4$ in the top row of $A$, which decouples $x_1$.</p>
+    <aside class="notes">NEW, optional figure (scipy solve_ivp).</aside>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: quick check -->
+<section class="dense">
+  <div class="box check">
+    <span class="box-title">Quick check (4 minutes)</span>
+    <p>(a) Is $\ \dot x=-x+u,\ y=x\ $ BIBO stable? Is $\ \dot x=u,\ y=x$?</p>
+    <p>(b) Let $A=\begin{bmatrix}0&1\\2&-1\end{bmatrix}$, $B=\begin{bmatrix}0\\1\end{bmatrix}$. Show that $\dot{\mathbf{x}}=A\mathbf{x}$ is unstable.</p>
+    <p>(c) With $u=K\mathbf{x}+v$ and $K=\begin{bmatrix}k&0\end{bmatrix}$, for which $k$ is the closed loop system asymptotically stable?</p>
+  </div>
+  <div class="fragment">
+    <p><strong>Answers.</strong> (a) Yes (eigenvalue $-1$); no: $u=1$ gives $y=t+x_0$ (eigenvalue $0$ is not enough).
+    (b) $\chi_A(t)=t^2+t-2=(t+2)(t-1)$: eigenvalue $1>0$.
+    (c) $A+BK=\begin{bmatrix}0&1\\2+k&-1\end{bmatrix}$, $\chi(t)=t^2+t-(2+k)$; both roots have negative real part iff $-(2+k)>0$, i.e. $k&lt;-2$.</p>
+  </div>
+  <aside class="notes">Checked with sympy. None of these is on Problem Sheet 8.</aside>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes</h3>
+  <div class="cols even" style="align-items:start">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>"Bounded" is not "asymptotically stable": eigenvalues on the imaginary axis ($\pm i\omega$ or $0$) mean <strong>not</strong> BIBO stable.</li>
+        <li>Writing $A+KB$ or $AK+B$: the closed loop matrix is $A+BK$ ($B$ is $n\times m$, $K$ is $m\times n$).</li>
+        <li>Checking only $H_1&gt;0$ and $H_n&gt;0$: <em>every</em> Hurwitz minor must be positive.</li>
+        <li>Forgetting that $\mathbf{v}$ does not affect stability: only $A+BK$ does.</li>
+      </ul>
+    </div>
+    <div class="box check">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>$BK$ is $n\times n$, the same size as $A$.</li>
+        <li>Trace check: $\mathrm{tr}(A+BK)$ is the sum of the eigenvalues.</li>
+        <li>Test one value in your range (e.g. $\alpha=-3$ in Ex 19.4) and one outside it.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 19 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>BIBO stability</li>
+        <li>stabilising via feedback</li>
+      </ul>
+    </li>
+    <li>After this lecture you should
+      <ul>
+        <li>be able to determine whether a system is bounded-input, bounded-output (BIBO) stable</li>
+        <li>understand the difference between open and closed loop systems</li>
+        <li>be able to stabilise a system by applying appropriate feedback</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 8, Stability Q1–Q4 (Q3 for feedback; there is no BIBO question yet)</p>
+  <aside class="notes">Review unchanged (word for word) apart from the typo "under stand".</aside>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]   // named colour: MathJax reads '#' as a parameter and splits options on commas
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
 </html>

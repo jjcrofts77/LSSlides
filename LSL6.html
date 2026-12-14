@@ -1,358 +1,302 @@
 <!DOCTYPE html>
-<html>
+<!--
+  Restyled Lecture 6 (Jordan normal form examples: 2x2 and 3x3), December 2026, pilot format.
+  New teaching material is marked NEW; every NEW slide is optional and can be skipped (handbook content unchanged).
+  Original backed up; also in Dropbox version history.
+  Also fixes: v3 CSS with v4 JS, Reveal.initialize twice, KaTeX ("latest", CDN), \color{white} boxes,
+  absolutely positioned image, class=fragment without quotes, stray </p> tags.
+
+  Corrections (please check; errors E5, E6 in agent-notes.md):
+    1. E5: Ex 6.2 said u^(1) = u^(2) = alpha, u^(3) = 0 for the lambda=2 eigenvector; it is u^(1) = u^(3) = alpha,
+       u^(2) = 0, matching the displayed (correct) eigenvector (1,0,1)^T.
+    2. E6: Ex 6.3 "(A - lambda t)" now (A - lambda I_3) = A (lambda = 0); "beta in R" added to the generalised eigenspace.
+    3. Ex 6.2 and Ex 6.3 now state J (checked: P^{-1}AP = J_1(2)+J_2(3) and J_3(0)); Ex 6.2 also "which case" lead-ins.
+    4. Ex 6.2: the chi_A sign step is made explicit (|A - tI_3| = -t^3 + ..., so chi = 0 iff t^3 - 8t^2 + 21t - 18 = 0).
+    5. Figure Ex6p1.png was a Desmos screenshot (toolbar visible) that did not show v or u; redrawn as
+       figures/svg/LSL6-ex1.svg. Old PNG kept in figures/.
+  NEW: chain line for Ex 6.3; quick check (no PS3 matrices); common mistakes.
+  All examples re-checked with sympy.
+  Figure script: ../scripts/makefigs_lsl6.py
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Linear Systems, Lecture 6: Jordan normal form examples</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ls-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<section>
-		<h1>Linear Systems</h1>
-		<h2>Lecture 6</h2>
-		<p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-		<p style="color: #00FF00">Nottingham Trent University</p>
-    </section>
-	  <!-- ################################################### -->
-      <!-- ################################################### -->
-	<section align="left">
-		<h1>Linear Systems L6</h1>
-		<br>
-		<ul>
-			<span style="color: #00FF00"> 
-			<li>Jordan normal form examples</li></span>	
-			<br>
-			<ul>
-				<li style="color: #00FF00">2 by 2 case</li><br>							
-				<li>3 by 3 case</li>
-			</ul>			
-		</ul>
-	</section>			
-			
-			
-	<section>
-		<section  align="left">												
-				<h3>Example 6.1</h3>		 
-				<p>Compute the JNF of the matrix</p>
-				\[
-				 A = \begin{bmatrix}10&-1\\16&2\end{bmatrix}
-				\]
-								
-				
-				<h3>Solution</h3>
-				
-				<span class=fragment fade-in>
-				<p>Compute the characteristic polynomial</p>
-				\[
-				\begin{align*}
-				 \chi_A(t)&=\begin{vmatrix}10-t&-1\\16&2-t\end{vmatrix}\\
-				 &=(10-t)(2-t)+16\\ &= t^2-12t+36 = \color{red}{\boxed{\color{white}{ (t-6)^2}}}
-				\end{align*}
-				\]
-				<p>Thus $\lambda=6$ with AM=2</p>
-				</span>
-				
-		</section>
-				
-		<section  align="left">		
-			<p>We need to compute the eigenspace so we solve</p>
-			\[
-			 (A-6I_2)\mathbf{u}=\mathbf{0} \implies \begin{bmatrix}4&-1\\16&-4\end{bmatrix}\mathbf{u}=\mathbf{0}
-			\]		
-			<p>This is equivalent to $4u^{(1)}-u^{(2)}=0$</p>	
-			
-			<span  class="fragment fade-in">
-			<p>Setting $u^{(2)}=4\alpha$ we get that $u^{(1)}=\alpha$ and so the eigenspace is</p>
-			\[
-			\Biggl \{ \alpha\begin{bmatrix}1\\4\end{bmatrix} : \alpha\in\mathbb{R} \Biggr \}
-			\]
-			<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;top:200px;left:850px"				
-			height="400" src="figures/Ex6p1.png">
-			<p>The GM=1</p>
-			</span>
-			<span  class="fragment fade-in">
-			<p>We need to find a generalised eigenvector $\mathbf{v}$</p>
-			
-			<p>In the 2 by 2 case we know that $\displaystyle \mathrm{Ker}\left[(A-6I_2)^2\right]=\mathbb{R}^2$</p>
-			
-			</span>
-		</section>
-		
-		<section  align="left">		
-			<p>We are free to choose $\mathbf{v}$ to be any vector not in the $\lambda$-eigenspace</p>
-			
-			<p>Let us set</p>
-			\[
-			 \mathbf{v} = \begin{bmatrix}1\\0\end{bmatrix}
-			\]
-			<p>To get a related eigenvector we set $\mathbf{u}$ equal to</p>
-			\[
-			\mathbf{u} = (A-6I_2)\mathbf{v} = \begin{bmatrix}4&-1\\16&-4\end{bmatrix}\begin{bmatrix}1\\0\end{bmatrix} = \begin{bmatrix}4\\16\end{bmatrix}
-			\]
-			<span class="fragment fade-in">
-			<p>So that $\displaystyle \color{red}{\boxed{\color{white}{ P=\begin{bmatrix}\mathbf{u}&\mathbf{v}\end{bmatrix} = \begin{bmatrix}4&1\\16&0\end{bmatrix}}}}$</p>
-			</p>
-			</span>
-			
-			<span class="fragment fade-in">
-			<p>It is an exercise to check that $\displaystyle P^{-1}AP=\begin{bmatrix}6&1\\0&6\end{bmatrix} = J_2(6)=J$</p>
-			</p>
-			</span>
-		</section>	
-	</section>	
-			
-	<!-- ################################################### -->
-    <!-- ################################################### -->				
-	<section align="left">
-		<h1>Linear Systems L6</h1>
-		<br>
-		<ul>
-			<span style="color: #00FF00"> 
-			<li>Jordan normal form examples</li></span>	
-			<br>
-			<ul>
-				<li>2 by 2 case</li><br>							
-				<li style="color: #00FF00">3 by 3 case</li>
-			</ul>			
-		</ul>
-	</section>			
-	
-		<section>
-			<section  align="left">												
-				<h3>Example 6.2</h3>		 
-				<p>Compute the JNF of the matrix</p>
-				\[
-				 A = \begin{bmatrix}5&-1&-3\\1&2&-1\\1&0&1\end{bmatrix}
-				\]
-								
-				
-				<h3>Solution</h3>
-				
-				<span class=fragment fade-in>
-				<p>Compute the characteristic polynomial</p>
-				\[
-				\begin{align*}
-				 \chi_A(t)&=\begin{vmatrix}5-t&-1&-3\\1&2-t&-1\\1&0&1-t\end{vmatrix}\\
-				 &=\begin{vmatrix}-1&-3\\2-t&-1\end{vmatrix}+(1-t)\begin{vmatrix}5-t&-1\\1&2-t\end{vmatrix}\\
-				 &=-t^3+8t^2-21t+18\implies \color{red}{\boxed{\color{white}{t^3-8t^2+21t-18 = (t-3)^2(t-2) = 0}}}
-				\end{align*}
-				\]
-				<p class="fragment fade-in">Thus $\lambda_1=2$ with an AM=1 and $\lambda_2=3$ with an AM=2</p>
-				</span>
-							
-			
-				
-		</section>
-				
-		<section  align="left">												
-			<p>The $\lambda_1$-eigenspace is found by solving</p>
-			\[
-			 (A-2I_3)\mathbf{u}_1=\mathbf{0}\implies \begin{bmatrix}3&-1&-3\\1&0&-1\\1&0&-1\end{bmatrix}\mathbf{u}_1=\mathbf{0}
-			\]
-			<span class="fragment fade-in">
-			<p>We see immediately that $u_1^{(1)}=u_1^{(2)}=\alpha$ and that $u_1^{(3)}=0$ giving </p>			
-			\[
-			\Biggl \{ \alpha\begin{bmatrix}1\\0\\1\end{bmatrix} : \alpha\in\mathbb{R} \Biggr \}
-			\]
-			</span>
-			
-			<span class="fragment fade-in">
-			<p>The $\lambda_2$-eigenspace is found by solving</p>
-			\[
-			 (A-3I_3)\mathbf{u}_2=\mathbf{0}\implies \begin{bmatrix}2&-1&-3\\1&-1&-1\\1&0&-2\end{bmatrix}\mathbf{u}_2=\mathbf{0}
-			 \implies \begin{bmatrix}1&0&-2\\0&1&-1\\0&0&0\end{bmatrix}\mathbf{u}_2=\mathbf{0}
-			\]	
-			<p>So $u_2^{(3)}=u_2^{(2)}=\alpha$ and $u_2^{(1)}=2\alpha$</p>
-			</span>			
-		</section>
-		
-		<section  align="left">												
-		<p>The $\lambda_2$-eigenspace is</p>
-		\[
-		\Biggl \{ \alpha\begin{bmatrix}2\\1\\1\end{bmatrix} : \alpha\in\mathbb{R} \Biggr \}
-		\]
-		<p>And so $\lambda_2=3$ has a GM=1<2=AM</p>
-		
-		<span class="fragment fade-in">
-		<p>We need to find a generalised eigenvector $\mathbf{v}$ such that</p>
-		\[		 
-		 (A-3I_3)\mathbf{u}=\mathbf{0} \quad\text{and}\quad (A-3I_3)\mathbf{v}=\mathbf{u}	 		
-		\]
-		</span>
-		<span class="fragment fade-in">
-		<p>To do this we find $\displaystyle \mathrm{Ker}\left[(A-3I_3)^2\right]$, that is, the solution space of $\displaystyle (A-3I_3)^2\mathbf{v}=\mathbf{0}$</p>
-		</span>
-		<span class="fragment fade-in">
-		<p>Now</p>
-		\[
-		\quad(A-3I_3)^2 = \begin{bmatrix}0&-1&1\\0&0&0\\0&-1&1\end{bmatrix}\implies \begin{bmatrix}0&-1&1\\0&0&0\\0&0&0\end{bmatrix}\begin{bmatrix}v^{(1)}\\v^{(2)}\\v^{(3)}\end{bmatrix} = \mathbf{0}
-		\]
-		<p>So that $v^{(3)}=v^{(2)}=\alpha$ and $v^{(1)}=\beta$ giving $\color{red}{\boxed{\color{white}{\mathbf{v}=\begin{bmatrix}\beta &\alpha & \alpha\end{bmatrix}^T}}}$</p>
-		</span>
-		</section>
-		
-		<section  align="left">		
-		<p>The generalised eigenspace is</p>
-		\[
-		\Biggl \{ \alpha\begin{bmatrix}0\\1\\1\end{bmatrix}+\beta \begin{bmatrix}1\\0\\0\end{bmatrix} : \alpha, \beta\in\mathbb{R} \Biggr \}
-		\]
-		<p>Clearly, the $\lambda_2$-eigenspace lies within the generalised space given above</p>
-		
-		<span class="fragment fade-in">
-		<p>Next we need to pick a generalised eigenvector that is <em>not</em> an eigenvector</p>
-		
-		<p>Let</p>
-		\[
-		 \mathbf{v}=\begin{bmatrix}1\\0\\0\end{bmatrix} \implies \mathbf{u}=\begin{bmatrix}2&-1&-3\\1&-1&-1\\1&0&-2\end{bmatrix}\begin{bmatrix}1\\0\\0\end{bmatrix} = \begin{bmatrix}2\\1\\1\end{bmatrix}
-		\]
-		<p>So that</p>
-		\[
-		\color{red}{\boxed{\color{white}{
-		 P = \begin{bmatrix}\mathbf{u}_1&\mathbf{u}&\mathbf{v}\end{bmatrix} = \begin{bmatrix}1&2&1\\0&1&0\\1&1&0\end{bmatrix}
-		 }}}
-		\]
-		</span>
-		</section>
-	</section>
-	
-		<section>
-		<section  align="left">												
-				<h3>Example 6.3</h3>		 
-				<p>Compute the JNF of the matrix</p>
-				\[
-				 A = \begin{bmatrix}0&1&2\\0&0&3\\0&0&0\end{bmatrix}
-				\]
-								
-				
-				<h3>Solution</h3>
-				
-				<span class=fragment fade-in>
-				<p>Compute the characteristic polynomial</p>
-				\[
-				\begin{align*}
-				 \chi_A(t)&=\begin{vmatrix}t&-1&-2\\0&t&-3\\0&0&t\end{vmatrix}\\
-				 &= \color{red}{\boxed{\color{white}{ t^3}}}				 
-				\end{align*}
-				\]		
-				<p>Thus $\lambda=0$ with an AM=3</p>
-				</span>
-				
-		</section>
-				
-		<section  align="left">		
-			<p>Let us compute the corresponding eigenspace</p>
-			\[
-			 (A-\lambda t)\mathbf{u}=0 \implies \begin{bmatrix}0&1&2\\0&0&3\\0&0&0\end{bmatrix}\begin{bmatrix}u^{(1)}\\u^{(2)}\\u^{(3)}\end{bmatrix}=0
-			\]
-			<p>Thus  $u^{(3)}=u^{(2)}=0$ and $u^{(1)}=\alpha$ so that the $\lambda$-eigenspace is</p>
-			\[
-			\color{red}{\boxed{\color{white}{
-			 \Biggl \{ \alpha\begin{bmatrix}1\\0\\0\end{bmatrix} : \alpha\in\mathbb{R} \Biggr \}
-			 }}}
-			\]
-			<p>The GM=1</p>
-			
-			<span class="fragment fade-in">
-			<p>Let us look at the generalised eigenspace given by</p>
-			\[
-			 A^2\mathbf{v}=\mathbf{0}\implies \begin{bmatrix}0&0&3\\0&0&0\\0&0&0\end{bmatrix}\begin{bmatrix}v^{(1)}\\v^{(2)}\\v^{(3)}\end{bmatrix}=0
-			 \quad \text{or}\quad \color{#00FF00}{\boxed{\color{white}{\Biggl \{ 
-			 \alpha\begin{bmatrix}1\\0\\0\end{bmatrix}+\beta\begin{bmatrix}0\\1\\0\end{bmatrix} : \alpha\in\mathbb{R} \Biggr \}}}}
-			\]
-			</span>
-		</section>
-		
-		<section  align="left">	
-		<p>We still require another generalised eigenvector so we consider</p>
-		\[
-		 A^3\mathbf{w}=\mathbf{0}
-		\]
-		<p>By CH we know that $A^3=0$ so the above equation is satisfied for all $\mathbf{w}\in\mathbb{R}^3$</p>
-		
-		<span class="fragment fade-in">
-		<p>That is</p>
-		\[
-		\color{red}{\boxed{\color{white}{
-		 \mathrm{Ker}\left[A^3\right] = \mathbb{R}^3
-		 }}}
-		\]
-		</span>
-		
-		<span class="fragment fade-in">
-		<p> We choose $\mathbf{w}$ so that it does not lie in $\displaystyle\mathrm{Ker}\left[A^2\right]$, say</p>
-		\[
-		 \mathbf{w}=\begin{bmatrix}0\\0\\1\end{bmatrix}\implies \mathbf{v} = \begin{bmatrix}0&1&2\\0&0&3\\0&0&0\end{bmatrix}\begin{bmatrix}0\\0\\1\end{bmatrix} = \begin{bmatrix}2\\3\\0\end{bmatrix}
-		 \implies \mathbf{u} = \begin{bmatrix}0&1&2\\0&0&3\\0&0&0\end{bmatrix}\begin{bmatrix}2\\3\\0\end{bmatrix} = \begin{bmatrix}3\\0\\0\end{bmatrix}
-		\]
-		</span>
-		
-		<span class="fragment fade-in">
-		<p>Thus</p>		
-		\[
-		\color{#00FF00}{\boxed{\color{white}{
-		 P = \begin{bmatrix}\mathbf{u}&\mathbf{v}&\mathbf{w}\end{bmatrix} = \begin{bmatrix}3&2&0\\0&3&0\\0&0&1\end{bmatrix}
-		 }}}
-		\]
-		</section>
-				
-	</section>
-	
-	
-			
-	<section>
-		<h2 style="color:#00FF00">Lecture 6 Review</h2>
-		<br>		
-		<ul>						
-					<li>In this lecture we covered</li>
-					<ul>
-						<li>examples of computing the JNF for 2 by 2 and 3 by 3 matrices</li>
-					</ul><br>
-					<li>After this lecture you should</li>
-					<ul>
-						<li>be able to compute the JNF of matrices up to dimension 3</li>						
-					</ul><br>					
-		</ul>			
-			
-	</section>
-		</div>
-	</div>
+<section class="title-slide">
+  <h1>Linear Systems</h1>
+  <p class="module-code">MATH30451</p>
+  <p class="lecture">Lecture 6: Jordan normal form examples</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">The NEW slides (quick check, common mistakes) are optional. Lectures 4 and 5 give the recipes used here.</aside>
+</section>
 
-	<script src="dist/reveal.js"></script>
-	<script src="plugin/notes/notes.js"></script>
-	<script src="plugin/markdown/markdown.js"></script>
-	<script src="plugin/highlight/highlight.js"></script>
-	<script>
-		// More info about initialization & config:
-		// - https://revealjs.com/initialization/
-		// - https://revealjs.com/config/
-		Reveal.initialize({
-			hash: true,
-				// Learn about plugins: https://revealjs.com/plugins/
-			plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
-		});
-	</script>
-          <script src="plugin/math/math.js"></script>
-          <script>
-            Reveal.initialize({ plugins:[ RevealMath.KaTeX ] });
-          </script>
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 6: Jordan normal form examples</h2>
+  <ul class="agenda">
+    <li class="current">The 2 by 2 case</li>
+    <li>The 3 by 3 case</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Ex 6.1 (vertical stack) -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 6.1</span>
+      <p>Compute the JNF of $\ A = \begin{bmatrix}10&-1\\16&2\end{bmatrix}$.</p>
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      <p>The characteristic polynomial:</p>
+      \[ \chi_A(t)=\begin{vmatrix}10-t&-1\\16&2-t\end{vmatrix} =(10-t)(2-t)+16 = t^2-12t+36 = \answer{(t-6)^2} \]
+    </div>
+    <p class="fragment">So $\lambda=6$ with AM $=2$: the $2\times2$ Case 2 of Lecture 4.</p>
+  </section>
+
+  <section>
+    <h3>Example 6.1 (ctd)</h3>
+    <div class="cols" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start">
+      <div>
+        <p>The eigenspace: solve</p>
+        \[ (A-6I_2)\mathbf{u}=\mathbf{0} \implies \begin{bmatrix}4&-1\\16&-4\end{bmatrix}\mathbf{u}=\mathbf{0}, \]
+        <p>i.e. $4u^{(1)}-u^{(2)}=0$.</p>
+        <div class="fragment">
+          <p>Setting $u^{(1)}=\alpha$ gives $u^{(2)}=4\alpha$, so the eigenspace is</p>
+          \[ \left\{ \alpha\begin{bmatrix}1\\4\end{bmatrix} : \alpha\in\mathbb{R} \right\} \]
+          <p>and <strong>GM $=1$</strong>.</p>
+        </div>
+        <p class="fragment">We need a generalised eigenvector $\mathbf{v}$. In the $2\times 2$ case, $\mathrm{Ker}\left[(A-6I_2)^2\right]=\mathbb{R}^2$.</p>
+      </div>
+      <figure class="fragment">
+        <img src="figures/svg/LSL6-ex1.svg" style="height:470px;width:auto;max-width:100%"
+             alt="Axes with the dashed line u2 = 4 u1 labelled lambda-eigenspace, containing the basis vector (1,4) and the longer vector u = (4,16). The vector v = (1,0) points along the horizontal axis, off the line.">
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 6.1 (ctd)</h3>
+    <p>We are free to choose $\mathbf{v}$ to be any vector <strong>not</strong> in the $\lambda$-eigenspace. Let $\ \mathbf{v} = \begin{bmatrix}1&0\end{bmatrix}^T$.</p>
+    <div class="fragment">
+      <p>The related eigenvector is</p>
+      \[ \mathbf{u} = (A-6I_2)\mathbf{v} = \begin{bmatrix}4&-1\\16&-4\end{bmatrix}\begin{bmatrix}1\\0\end{bmatrix} = \begin{bmatrix}4\\16\end{bmatrix} \]
+      <p class="small muted">a multiple of $(1,4)^T$, as it must be.</p>
+    </div>
+    <div class="fragment">
+      \[ \answer{P=\begin{bmatrix}\mathbf{u}&\mathbf{v}\end{bmatrix} = \begin{bmatrix}4&1\\16&0\end{bmatrix}} \]
+    </div>
+    <p class="fragment">It is an exercise to check that $\ P^{-1}AP=\begin{bmatrix}6&1\\0&6\end{bmatrix} = J_2(6)=J$.</p>
+  </section>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 6: Jordan normal form examples</h2>
+  <ul class="agenda">
+    <li class="done">The 2 by 2 case</li>
+    <li class="current">The 3 by 3 case</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Ex 6.2 (vertical stack) -->
+<section>
+  <section class="dense">
+    <div class="box example">
+      <span class="box-title">Example 6.2</span>
+      <p>Compute the JNF of $\ A = \begin{bmatrix}5&-1&-3\\1&2&-1\\1&0&1\end{bmatrix}$.</p>
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      <p>Expand along the third row:</p>
+      \[ \begin{aligned}
+        \left|A-tI_3\right|&=\begin{vmatrix}5-t&-1&-3\\1&2-t&-1\\1&0&1-t\end{vmatrix}
+        =\begin{vmatrix}-1&-3\\2-t&-1\end{vmatrix}+(1-t)\begin{vmatrix}5-t&-1\\1&2-t\end{vmatrix}\\
+        &=-t^3+8t^2-21t+18 = -\left(t^3-8t^2+21t-18\right) = \answer{-(t-2)(t-3)^2}
+      \end{aligned} \]
+    </div>
+    <p class="fragment">So $\lambda_1=2$ with AM $=1$ and $\lambda_2=3$ with AM $=2$: Case 2 of Lecture 5.</p>
+    <aside class="notes">Corrected the presentation: the original wrote "... = t^3 - 8t^2 + 21t - 18 = (t-3)^2(t-2) = 0", mixing the polynomial and the equation. The overall minus sign does not change the roots.</aside>
+  </section>
+
+  <section class="dense">
+    <h3>Example 6.2 (ctd): the eigenspaces</h3>
+    <p>The $\lambda_1$-eigenspace: solve</p>
+    \[ (A-2I_3)\mathbf{u}_1=\mathbf{0}\implies \begin{bmatrix}3&-1&-3\\1&0&-1\\1&0&-1\end{bmatrix}\mathbf{u}_1=\mathbf{0} \]
+    <div class="fragment">
+      <p>Row 2 gives $u_1^{(1)}=u_1^{(3)}=\alpha$; then row 1 gives $u_1^{(2)}=0$. So the eigenspace is $\ \left\{ \alpha\begin{bmatrix}1&0&1\end{bmatrix}^T : \alpha\in\mathbb{R} \right\}$.</p>
+    </div>
+    <div class="fragment">
+      <p>The $\lambda_2$-eigenspace: solve</p>
+      \[ (A-3I_3)\mathbf{u}_2=\mathbf{0}\implies \begin{bmatrix}2&-1&-3\\1&-1&-1\\1&0&-2\end{bmatrix}\mathbf{u}_2=\mathbf{0}
+         \implies \begin{bmatrix}1&0&-2\\0&1&-1\\0&0&0\end{bmatrix}\mathbf{u}_2=\mathbf{0} \]
+      <p>So $u_2^{(3)}=u_2^{(2)}=\alpha$ and $u_2^{(1)}=2\alpha$: the eigenspace is $\ \left\{ \alpha\begin{bmatrix}2&1&1\end{bmatrix}^T : \alpha\in\mathbb{R} \right\}$.</p>
+    </div>
+    <p class="fragment accent">So $\lambda_2=3$ has GM $=1<2=$ AM: sub-case (b), $\ J=J_1(2)\oplus J_2(3)$.</p>
+    <aside class="notes">Corrected (E5): the original said u^(1) = u^(2) = alpha and u^(3) = 0, which does not match the (correct) eigenvector (1,0,1)^T shown.</aside>
+  </section>
+
+  <section class="dense">
+    <h3>Example 6.2 (ctd): the generalised eigenvector</h3>
+    <p>We need $\mathbf{u}$, $\mathbf{v}$ with $\ (A-3I_3)\mathbf{u}=\mathbf{0}\ $ and $\ (A-3I_3)\mathbf{v}=\mathbf{u}$.</p>
+    <div class="fragment">
+      <p>Find $\mathrm{Ker}\left[(A-3I_3)^2\right]$, the solution space of $(A-3I_3)^2\mathbf{v}=\mathbf{0}$:</p>
+      \[ (A-3I_3)^2 = \begin{bmatrix}0&-1&1\\0&0&0\\0&-1&1\end{bmatrix}\longrightarrow \begin{bmatrix}0&-1&1\\0&0&0\\0&0&0\end{bmatrix} \]
+      <p>So $v^{(3)}=v^{(2)}=\alpha$ and $v^{(1)}=\beta$: the generalised eigenspace is</p>
+      \[ \left\{ \alpha\begin{bmatrix}0\\1\\1\end{bmatrix}+\beta \begin{bmatrix}1\\0\\0\end{bmatrix} : \alpha, \beta\in\mathbb{R} \right\} \]
+    </div>
+    <p class="fragment">It contains the $\lambda_2$-eigenspace: $(2,1,1)^T = 1\cdot(0,1,1)^T + 2\cdot(1,0,0)^T$.</p>
+  </section>
+
+  <section>
+    <h3>Example 6.2 (ctd): building $P$</h3>
+    <p>Pick a generalised eigenvector that is <strong>not</strong> an eigenvector, e.g. $\ \mathbf{v}=\begin{bmatrix}1&0&0\end{bmatrix}^T$. Then</p>
+    \[ \mathbf{u}=(A-3I_3)\mathbf{v}=\begin{bmatrix}2&-1&-3\\1&-1&-1\\1&0&-2\end{bmatrix}\begin{bmatrix}1\\0\\0\end{bmatrix} = \begin{bmatrix}2\\1\\1\end{bmatrix} \]
+    <div class="fragment">
+      <p>So</p>
+      \[ \answer{P = \begin{bmatrix}\mathbf{u}_1&\mathbf{u}&\mathbf{v}\end{bmatrix} = \begin{bmatrix}1&2&1\\0&1&0\\1&1&0\end{bmatrix}}
+         \quad\implies\quad P^{-1}AP = \begin{bmatrix}2&0&0\\0&3&1\\0&0&3\end{bmatrix} = J_1(2)\oplus J_2(3) \]
+    </div>
+    <aside class="notes">Added the final J (checked: det P = -1, P^{-1}AP as shown).</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Ex 6.3 (vertical stack) -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 6.3</span>
+      <p>Compute the JNF of $\ A = \begin{bmatrix}0&1&2\\0&0&3\\0&0&0\end{bmatrix}$.</p>
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      \[ \chi_A(t)=\left|tI_3-A\right|=\begin{vmatrix}t&-1&-2\\0&t&-3\\0&0&t\end{vmatrix} = \answer{t^3} \]
+      <p>(the determinant of a triangular matrix is the product of its diagonal).</p>
+    </div>
+    <p class="fragment">So $\lambda=0$ with AM $=3$: Case 3 of Lecture 5.</p>
+  </section>
+
+  <section class="dense">
+    <h3>Example 6.3 (ctd)</h3>
+    <p>The eigenspace: since $\lambda=0$, $\ A-\lambda I_3 = A$, so solve</p>
+    \[ A\mathbf{u}=\mathbf{0} \implies \begin{bmatrix}0&1&2\\0&0&3\\0&0&0\end{bmatrix}\begin{bmatrix}u^{(1)}\\u^{(2)}\\u^{(3)}\end{bmatrix}=\mathbf{0} \]
+    <p>Thus $u^{(3)}=u^{(2)}=0$ and $u^{(1)}=\alpha$: the eigenspace is $\ \answer{\left\{ \alpha\begin{bmatrix}1&0&0\end{bmatrix}^T : \alpha\in\mathbb{R} \right\}}$, so <strong>GM $=1$</strong>: sub-case (c).</p>
+    <div class="fragment">
+      <p>The generalised eigenspace $\mathrm{Ker}\left[A^2\right]$:</p>
+      \[ A^2\mathbf{v}=\mathbf{0}\implies \begin{bmatrix}0&0&3\\0&0&0\\0&0&0\end{bmatrix}\begin{bmatrix}v^{(1)}\\v^{(2)}\\v^{(3)}\end{bmatrix}=\mathbf{0}
+        \implies \mathrm{Ker}\left[A^2\right]=\left\{ \alpha\begin{bmatrix}1\\0\\0\end{bmatrix}+\beta\begin{bmatrix}0\\1\\0\end{bmatrix} : \alpha,\beta\in\mathbb{R} \right\} \]
+    </div>
+    <aside class="notes">Corrected (E6): "(A - lambda t)" is now A - lambda I_3 (= A here), and "beta in R" is added to the generalised eigenspace.</aside>
+  </section>
+
+  <section class="dense">
+    <h3>Example 6.3 (ctd)</h3>
+    <p>We need one more generalised eigenvector, from $A^3\mathbf{w}=\mathbf{0}$. By Cayley–Hamilton $A^3=0$, so $\ \mathrm{Ker}\left[A^3\right] = \mathbb{R}^3$.</p>
+    <div class="fragment">
+      <p>Choose $\mathbf{w}$ <strong>not</strong> in $\mathrm{Ker}\left[A^2\right]$, say $\mathbf{w}=(0,0,1)^T$, and follow the chain:</p>
+      \[ \mathbf{w}=\begin{bmatrix}0\\0\\1\end{bmatrix} \;\xrightarrow{\;A\;}\; \mathbf{v}=\begin{bmatrix}2\\3\\0\end{bmatrix} \;\xrightarrow{\;A\;}\; \mathbf{u}=\begin{bmatrix}3\\0\\0\end{bmatrix} \;\xrightarrow{\;A\;}\; \mathbf{0} \]
+    </div>
+    <div class="fragment">
+      \[ \answer{P = \begin{bmatrix}\mathbf{u}&\mathbf{v}&\mathbf{w}\end{bmatrix} = \begin{bmatrix}3&2&0\\0&3&0\\0&0&1\end{bmatrix}}
+         \quad\implies\quad P^{-1}AP = \begin{bmatrix}0&1&0\\0&0&1\\0&0&0\end{bmatrix} = J_3(0) \]
+    </div>
+    <aside class="notes">The chain is the picture from Lecture 5 (Case 3 at a glance): one chain of length 3, so one Jordan block J_3(0), and m_A(t) = t^3. Added the final J (checked).</aside>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: quick check -->
+<section class="dense">
+  <div class="box check">
+    <span class="box-title">Quick check (4 minutes)</span>
+    <p>Let $\ A=\begin{bmatrix}2&0&0\\1&2&0\\0&0&3\end{bmatrix}$.</p>
+    <p>(a) Find $\chi_A(t)$ and the GM of each eigenvalue. What is $J$?</p>
+    <p>(b) With $\mathbf{v}=(1,0,0)^T$, $\ \mathbf{u}=(A-2I_3)\mathbf{v}$ and $\mathbf{u}_1=(0,0,1)^T$, which $P$ gives $P^{-1}AP=J_2(2)\oplus J_1(3)$?</p>
+    <p>&nbsp;&nbsp;<strong>A.</strong> $[\mathbf{u}\ \mathbf{v}\ \mathbf{u}_1]$ &emsp; <strong>B.</strong> $[\mathbf{v}\ \mathbf{u}\ \mathbf{u}_1]$ &emsp; <strong>C.</strong> $[\mathbf{u}_1\ \mathbf{u}\ \mathbf{v}]$</p>
+  </div>
+  <div class="fragment">
+    <p><strong>Answers.</strong> (a) Lower triangular, so $\chi_A(t)=-(t-2)^2(t-3)$. $A-2I_3=\begin{bmatrix}0&0&0\\1&0&0\\0&0&1\end{bmatrix}$ has rank $2$, so $\lambda=2$ has GM $=1$; $\lambda=3$ has GM $=1$. $J=J_2(2)\oplus J_1(3)$.
+    (b) $\mathbf{u}=(0,1,0)^T$. <strong>A</strong>: the eigenvector comes immediately before its generalised eigenvector, and the $J_2(2)$ block comes first. (C gives $J_1(3)\oplus J_2(2)$.)</p>
+  </div>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes</h3>
+  <div class="cols even" style="align-items:start">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Reading off eigenvector components wrongly from the reduced system: always substitute back to check $A\mathbf{u}=\lambda\mathbf{u}$.</li>
+        <li>When $\lambda=0$, forgetting that $A-\lambda I=A$: the eigenspace is just $\mathrm{Ker}\,A$.</li>
+        <li>Choosing a "generalised eigenvector" that is actually an eigenvector (then $\mathbf{u}=\mathbf{0}$).</li>
+        <li>Stopping at $P$ without stating $J$.</li>
+      </ul>
+    </div>
+    <div class="box check">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>$\mathbf{u}=(A-\lambda I)\mathbf{v}$ must lie in the eigenspace (Ex 6.1: $(4,16)^T=4(1,4)^T$).</li>
+        <li>$\mathrm{Ker}[(A-\lambda I)] \subset \mathrm{Ker}[(A-\lambda I)^2]$.</li>
+        <li>$\det P\neq0$; $AP=PJ$.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 6 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>examples of computing the JNF for 2 by 2 and 3 by 3 matrices</li>
+      </ul>
+    </li>
+    <li>After this lecture you should
+      <ul>
+        <li>be able to compute the JNF of matrices up to dimension 3</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 3, Q3 and Q4</p>
+  <aside class="notes">Review unchanged (word for word).</aside>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]   // named colour: MathJax reads '#' as a parameter and splits options on commas
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
 </html>

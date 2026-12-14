@@ -1,452 +1,348 @@
 <!DOCTYPE html>
-<html>
+<!--
+  Restyled Lecture 5 (Jordan normal form: the 3x3 case), December 2026, pilot format.
+  New teaching material is marked NEW; every NEW slide is optional and can be skipped (handbook content unchanged).
+  Original backed up; also in Dropbox version history.
+  Also fixes: v3 CSS with v4 JS, Reveal.initialize twice, KaTeX ("latest", CDN), \color{white} boxes.
+
+  Corrections / clarifications (please check):
+    1. Typo "coud".
+    2. Ex 5.1 uses |tI_3 - A| whereas Lectures 2-4 use |A - tI_n|; a note now says these differ by (-1)^3 and have the
+       same roots (notation inconsistency logged in agent-notes; not changed).
+    3. Case 3(c): the original says "To start compute Ker[(A - lambda I)^2]" but never says why; added the working
+       recipe: choose w outside Ker[(A - lambda I)^2], then v = (A - lambda I)w, u = (A - lambda I)v.
+    4. Ordering note: "Any other ordering is incorrect" made precise ("u must come immediately before v").
+  Flag (not changed): Ex 5.1 is the first matrix of PS3 Q3(ii), so students already have its worked solution.
+  NEW: chain diagrams summarising Case 3; summary table of all 3x3 cases; quick check (no PS3 matrices); common mistakes.
+  Ex 5.1 re-checked with sympy (chi = (t+2)^3, (A+2I)^2 = 0, P^{-1}AP = J).
+  Figure script: ../scripts/makefigs_lsl5.py
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Linear Systems, Lecture 5: The Jordan normal form of a 3 by 3 matrix</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ls-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<section>
-		<h1>Linear Systems</h1>
-		<h2>Lecture 5</h2>
-		<p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-		<p style="color: #00FF00">Nottingham Trent University</p>
-    </section>
-	  <!-- ################################################### -->
-      <!-- ################################################### -->
-	<section align="left">
-		<h1>Linear Systems L5</h1>
-		<br>
-		<ul>
-			<span style="color: #00FF00"> 
-			<li>Jordan normal forms (Ctd)</li>			
-			<br>
-			<ul>
-			<li>The 3 by 3 case</li>
-			</ul>
-			</span>
-			<br>			
-			<li>Example</li>			
-		</ul>
-	</section>		
-			
-	<section>
-		<section  align="left">					
-			<h2>Jordan normal forms (Ctd)</h2>					
-					
-			<p>Just as for the 2 by 2 case there are several cases to work through</p>
-			<h3>Case 1</h3>
-			
-			\[
-			 \chi_A(t) = (t-\lambda_1)(t-\lambda_2)(t-\lambda_3)
-			\]
-			<p>In this case we have 3 distinct eigenvalues and so $A$ is diagonalisable</p>
-			
-			<p>Thus</p>
-			\[
-			J = \begin{bmatrix}\lambda_1 & 0 & 0\\ 0 & \lambda_2 & 0\\ 0 & 0 &\lambda_3\end{bmatrix}
-			\]
-			<br>
-			<b style="color:#00FF00" class="fragment fade-in">The AM=1=GM for each eigenvalue</b>
-						
-					
-		</section>
-				
-	</section>
-			
-	<section>
-		<section  align="left">															
-			<h3>Case 2</h3>
-			\[
-			 \chi_A(t) = (t-\lambda_1)(t-\lambda_2)^2
-			\]
-			<br>
-			<span  class="fragment fade-in">
-			<ol>
-			<li>Start by finding an eigenvector $\mathbf{u}_1$ such that $A\mathbf{u}_1=\lambda_1 \mathbf{u}_1$</li>
-			<li class="fragment fade-in">Next we need to find eigenvectors corresponding to $\lambda_2$</li>
-			<li class="fragment fade-in">There are 2 cases</li>
-			</ol>
-			</span>
-			<br><br>
-			<span  class="fragment fade-in">
-			<h3>sub-case a</h3>
-			\[
-			 \mathrm{dim}\left(\mathrm{Ker}\left[A-\lambda_2 I_3\right]\right) = 2
-			\]
-			<p>In this case the AM=2=GM and so the matrix is diagonalisable, that is</p>
-			\[
-			 J = \begin{bmatrix}\lambda_1&0&0\\0&\lambda_2&0\\0&0&\lambda_2\end{bmatrix}=
-			 \begin{bmatrix}J_1(\lambda_1)&0&0\\0&J_1(\lambda_2)&0\\0&0&J_1(\lambda_2)\end{bmatrix}
-			\]
-			<p>We can find 2 linearly independent eigenvectors corresponding to $\lambda_2$</p>
-			</span>
-				
-		</section>
-		
-		<section  align="left">	
-		<h3>sub-case b</h3>
-			\[
-			 \mathrm{dim}\left(\mathrm{Ker}\left[A-\lambda_2 I_3\right]\right) = 1
-			\]
-			<p>In this case the GM=1<2=AM and so the matrix is <em>not</em> diagonalisable</p>
-			<p>Its Jordan form is</p>
-			\[
-			 J = \begin{bmatrix}\lambda_1&0&0\\0&\lambda_2&1\\0&0&\lambda_2\end{bmatrix} = \begin{bmatrix}J_1(\lambda_1)&0\\0&J_2(\lambda_2)\end{bmatrix}
-			\]
-			<span class="fragment fade-in">
-			<p>We need to solve</p>
-			\[
-			\begin{align*}
-			(A-\lambda_2 I_3)\mathbf{u} &= 0\\
-			(A-\lambda_2 I_3)\mathbf{v} &= \mathbf{u}
-			\end{align*}
-			\]
-			<p>to find a generalised  eigenvector $\mathbf{v}$ and related eigenvector $\mathbf{u}$</p>
-			</span>
-			<p class="fragment fade-in">We then set $\displaystyle P=\begin{bmatrix}\mathbf{u}_1&\mathbf{u}&\mathbf{v}\end{bmatrix}\implies P^{-1}AP= J$</p>
-			
-			<p style="color:#00FF00" class="fragment fade-in"><b>The order of the vectors in the matrix $P$ is important here</b></p>
-			</section>
-			<section align="left">
-			 <h3>Note</h3>
-			 <p>As noted on the previous slide the order of the vectors</p>
-			 \[
-			  P = \begin{bmatrix}\mathbf{u}_1&\mathbf{u}&\mathbf{v}\end{bmatrix}
-			 \]
-			 <p>is important</p>			 
-			 <span class="fragment fade-in">
-			 <p>For the above ordering we get </p>
-			 \[
-			 P^{-1}AP = J = \begin{bmatrix}\lambda_1&0&0\\0&\lambda_2&1\\0&0&\lambda_2\end{bmatrix} = \begin{bmatrix}J_1(\lambda_1)&0\\0&J_2(\lambda_2)\end{bmatrix}
-			 \]
-			 </span>
-			 <span class="fragment fade-in">
-			 <p>However, we coud have ordered the vectors as $\displaystyle P = \begin{bmatrix}\mathbf{u}&\mathbf{v}&\mathbf{u}_1\end{bmatrix}$ in which case</p>
-			 \[
-			 P^{-1}AP = J = \begin{bmatrix}\lambda_2&1&0\\0&\lambda_2&0\\0&0&\lambda_1\end{bmatrix} = \begin{bmatrix}J_2(\lambda_2)&0\\0&J_1(\lambda_1)\end{bmatrix}
-			 \]
-			 </span>
-			 <p class="fragment fade-in" style="color:#00FF00"><b>Any other ordering is incorrect</b></p>
-			 </section>
-		</section>
-			
-		<section>
-			<section  align="left">					
-				<h3>Case 3</h3>
-			\[
-			 \chi_A(t) = (t-\lambda)^3
-			\]
-			<br>
-			<span  class="fragment fade-in">
-			<ol>
-			<li>Start by finding as many eigenvectors as possible</li>			
-			<li class="fragment fade-in">There are 3 cases</li>
-			</ol>
-			</span>
-			<br><br>
-			<span  class="fragment fade-in">
-			<h3>sub-case a</h3>
-			\[
-			 \mathrm{dim}\left(\mathrm{Ker}\left[A-\lambda I_3\right]\right) = 3
-			\]
-			<p>In this case the AM=3=GM and so</p>
-			\[
-			 (A-\lambda I_3)\mathbf{u}=0\quad \forall\mathbf{u}\in\mathbb{R}^{3}
-			\]
-			<p>Therefore</p>
-			\[
-			(A-\lambda I_3)=0\implies A = \begin{bmatrix}\lambda&0&0\\0&\lambda&0\\0&0&\lambda\end{bmatrix}
-			=\begin{bmatrix}J_1(\lambda)&0&0\\0&J_1(\lambda)&0\\0&0&J_1(\lambda)\end{bmatrix}=J
-			\]
-			</span>
-			</section>							
-			
-			<section align="left">
-			<h3>sub-case b</h3>
-			\[
-			 \mathrm{dim}\left(\mathrm{Ker}\left[A-\lambda I_3\right]\right) = 2
-			\]
-			<span class="fragment fade-in">
-			<p>In this instance we know that $J$ will take the form </p>
-			\[
-			J = \begin{bmatrix}\lambda&0&0\\0&\lambda&1\\0&0&\lambda\end{bmatrix}
-			\]
-			<p>and since the largest Jordan block is of dimension 2 we have that </p>
-			\[
-			\displaystyle m_A(t)=(t-\lambda)^2
-			\]
-			</span>
-			<span class="fragment fade-in">
-			<p>Thus</p>
-			\[
-			\mathrm{Ker}\left[(A-\lambda I_3)^2\right] = \mathbb{R}^3
-			\]
-			<p>We can find two eigenvectors and so also need to find a generalised eigenvector</p>
-			</span>
-			</section>
-			
-			
-			<section  align="left">									
-			<p>To find the generalised eigenvector $\mathbf{v}$ we simultaneously solve </p>
-			\[
-			\begin{align*}
-			 (A-\lambda I_3)\mathbf{u}&=\mathbf{0}\\
-			 (A-\lambda I_3)\mathbf{v}&=\mathbf{u}
-			\end{align*}
-			\]
-			<p>Recall $\mathbf{u}$ is a related eigenvector</p>
-			
-			<span class="fragment fade-in">
-			<p>To finish we need to find a second eigenvector, which can be any vector 
-			$\mathbf{w}\in\mathrm{Ker}\left[A-\lambda I_3\right]$ that is linearly independent of $\mathbf{u}$ 
-			(<em>i.e.</em> not a multiple of $\mathbf{u}$)</p>
-			</span>
-			
-			<span class="fragment fade-in">
-			<p>We then construct $P$ as</p>
-			\[
-			\begin{align*}
-			 P &= \begin{bmatrix}\mathbf{w}&\mathbf{u}&\mathbf{v}\end{bmatrix}\\\\
-			 &\implies 
-			 \color{red}{\boxed{\color{white}{
-			 P^{-1}AP =  \begin{bmatrix}\lambda &0&0\\0&\lambda & 1\\0&0&\lambda\end{bmatrix}
-			=\begin{bmatrix}J_1(\lambda)&0\\0&J_2(\lambda)\end{bmatrix}=J}}}
-			 \end{align*}
-			\]
-			</span>
-			<p class="fragment fade-in" style="color:#00FF00"><b>Remember that the order of the vectors matters here</b></p>
-			</section>
-			
-			<section align="left">
-			<h3>sub-case c</h3>
-			\[
-			 \mathrm{dim}\left(\mathrm{Ker}\left[A-\lambda I_3\right]\right) = 1
-			\]
-			<span class="fragment fade-in">
-			<p>To start compute</p>
-			\[
-			\mathrm{Ker}\left[(A-\lambda I_3)^2\right]
-			\]
-			<p>And recall by the CH theorem that</p>
-			\[
-			 \mathrm{Ker}\left[(A-\lambda I_3)^3\right] = \mathbb{R}^3
-			\]
-			</span>
-			
-			<span class="fragment fade-in">
-			<p>We need to solve</p>
-			\[
-			\begin{align*}
-			 (A-\lambda I_3)\mathbf{u}&=\mathbf{0}\\
-			 (A-\lambda I_3)\mathbf{v}&=\mathbf{u}\\
-			 (A-\lambda I_3)\mathbf{w}&=\mathbf{v}
-			\end{align*}
-			\]
-			</span>
-			
-			<p class="fragment fade-in">So that $\displaystyle P=\begin{bmatrix}\mathbf{u}&\mathbf{v}&\mathbf{w}\end{bmatrix}\implies
-			\color{red}{\boxed{\color{white}{
-			P^{-1}AP=\begin{bmatrix}\lambda &1&0\\0&\lambda &1\\0&0&\lambda \end{bmatrix}=J_3(\lambda)=J}}}$</p>
-			</section>
-										
-		</section>
-			
-		<!-- ################################################### -->
-		<!-- ################################################### -->
-		<section align="left">
-		<h1>Linear Systems L5</h1>
-		<br>
-		<ul>
-				
-			<li>Jordan normal forms (Ctd)</li>
-			
-			<br>
-			<ul>
-			<li>The 3 by 3 case</li>
-			</ul>
-			<br>
-			<span style="color: #00FF00"> 			
-			<li>Example</li>			
-			</span>
-		</ul>
-		</section>			
-			
-		<section>
-			<section  align="left">					
-				<h2>Example 5.1</h2>					
-				Compute the JNF of the matrix
-				\[
-				 A = \begin{bmatrix}-3&-1&1\\-1&-3&1\\-2&-2&0\end{bmatrix} 
-				\]
-				
-				<h3>Solution</h3>
-				<span class="fragment fade-in">
-				\[
-				\begin{align*}
-				 \chi_A(t) &= \left|tI_3-A\right|\\
-				 &=\begin{vmatrix}t+3&1&-1\\1&t+3&-1\\2&2&t\end{vmatrix}\\
-				 &=(t+3)\begin{vmatrix}t+3&-1\\2&t\end{vmatrix}-\begin{vmatrix}1&-1\\2&t\end{vmatrix}-\begin{vmatrix}1&t+3\\2&2\end{vmatrix}\\
-				 &= \color{red}{\boxed{\color{white}{t^3+6t^2+12t+8 = (t+2)^3}}}
-				\end{align*}
-				\]
-				</span>
-				<p class="fragment fade-in">We see that $\lambda=-2$ with AM=3</p>
-			</section>
-				
-			<section  align="left">										
-				<p>This is case 3</p>
-				
-				<p>We start by computing the eigenspace</p>
-				\[
-				\mathrm{Ker}\left[(A+2I_3)\right]
-				\]
-				<p>That is we solve</p>
-				\[
-				 (A+2I_3)\mathbf{u}=0
-				\]
-				<span class="fragment fade-in">
-				<p>Since</p>
-				\[
-				 (A+2I_3) = \begin{bmatrix}-1&-1&1\\-1&-1&1\\-2&-2&2\end{bmatrix}\longrightarrow \begin{bmatrix}1&1&-1\\0&0&0\\0&0&0\end{bmatrix}
-				\]
-				<p>We have one equation with three unknowns</p>
-				\[
-				 \begin{bmatrix}1&1&-1\\0&0&0\\0&0&0\end{bmatrix}\begin{bmatrix}u^{(1)}\\u^{(2)}\\u^{(3)}\end{bmatrix}\implies u^{(1)}+u^{(2)}-u^{(3)}=0
-				\]				
-				</span>
-			</section>
-			
-			<section  align="left">				
-			<p>Setting $u^{(3)}=\alpha$ and $u^{(2)}=\beta$ gives $u^{(1)}=\alpha-\beta$ so that</p>
-			\[
-			 \mathbf{u} = \begin{bmatrix}\alpha-\beta\\\beta\\\alpha\end{bmatrix}
-			\]
-			<span class="fragment fade-in">
-			<p>And so the eigenspace is given by</p>
-			\[
-			\Biggl \{ \alpha\begin{bmatrix}1\\0\\1\end{bmatrix}+\beta\begin{bmatrix}-1\\1\\0\end{bmatrix} : \alpha,\beta\in\mathbb{R} \Biggr \}
-			\]
-			<p>The eigenvalue $\lambda=-2$ has GM=2<3=AM</p>
-			</span> 
-			<span class="fragment fade-in">
-			<p>Since we only have two eigenvectors we need to find a generalised eigenvector, that is, solve</p>
-			\[
-			 (A+2I_3)^2\mathbf{v} = 0 \quad\text{but}\quad (A+2I_3)^2 = 0 \implies (A+2I_3)^2\mathbf{v}=0\quad \forall \mathbf{v}\in\mathbb{R}^3
-			\]
-			</span>
-			</section>
-			
-			<section  align="left">	
-			<p>Recalling that a generalised eigenvector $\mathbf{v}$ must come with a related eigenvector $\mathbf{u}$, <em>i.e.</em></p>
-			\[
-			 \begin{align*}
-			 (A+2I_3)\mathbf{u}&=\mathbf{0}\\
-			 (A+2I_3)\mathbf{v}&=\mathbf{u}
-			 \end{align*}
-			\]
-			<p>And that $\mathbf{v}$ must not be an eigenvector, we choose $\mathbf{v}\in\mathbb{R}^3$ such that it does not lie in our eigenspace</p>
-			
-			<span class="fragment fade-in">
-			<p>For example</p>
-			\[
-			 \mathbf{v} = \begin{bmatrix}1\\0\\0\end{bmatrix}\qquad \text{(clearly } \begin{bmatrix}1\\0\\0\end{bmatrix} ~\text{ cannot be written as }~ 
-			 \alpha\begin{bmatrix}1\\0\\1\end{bmatrix}+\beta\begin{bmatrix}-1\\1\\0\end{bmatrix})
-			\]
-			</span>
-			<span class="fragment fade-in">
-			<p>The related eigenvector is given by</p>
-			\[
-			\mathbf{u} = \begin{bmatrix}-1&-1&1\\-1&-1&1\\-2&-2&2\end{bmatrix}\begin{bmatrix}1\\0\\0\end{bmatrix} = \begin{bmatrix}-1\\-1\\-2\end{bmatrix}
-			\]
-			</span>
-			</section>
-			
-			<section  align="left">	
-			<p>Finally, we need another eigenvector which is linearly independent of $\mathbf{u}$ (not a multiple)</p>
-			
-			<p>The easiest way to do this is to just choose one of the basis vectors from our eigenspace, say</p>
-			\[
-			\mathbf{w}=\begin{bmatrix}1&0&1\end{bmatrix}^T
-			\]
-			<span class="fragment fade-in">
-			<p>So that $P$ becomes</p>
-			\[
-			 P = \begin{bmatrix}\mathbf{w}&\mathbf{u}&\mathbf{v}\end{bmatrix} =  \begin{bmatrix}1&-1&1\\0&-1&0\\1&-2&0\end{bmatrix}
-			\]
-			</span>
-			<span class="fragment fade-in">
-			<p>It is left as an exercise to show that</p>
-			\[
-			\color{red}{\boxed{\color{white}{
-			P^{-1}AP = \begin{bmatrix}-2&0&0\\0&-2&1\\0&0&-2\end{bmatrix} = \begin{bmatrix}J_1(-2)&0\\0&J_2(-2)\end{bmatrix} = J
-			}}}
-			\]
-			</span>
-			</section>
-			
-		</section>
-		
-		<section>
-			<h2 style="color:#00FF00">Lecture 5 Review</h2>
-			<br>
-				
-			<ul>						
-				<li>In this lecture we covered</li>
-				<ul>
-					<li>JNFs: the 3 by 3 case</li>
-										
-				</ul><br>
-				<li>After this lecture you should be </li>
-				<ul>
-					<li>able to compute the Jordan normal form of a 3 by 3 matrix</li>					
-				</ul><br>					
-			</ul>			
-				
-		</section>
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-		</div>
-	</div>
+<section class="title-slide">
+  <h1>Linear Systems</h1>
+  <p class="module-code">MATH30451</p>
+  <p class="lecture">Lecture 5: The Jordan normal form of a 3 by 3 matrix</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">The NEW slides (chain picture, summary table, quick check, common mistakes) are optional.</aside>
+</section>
 
-	<script src="dist/reveal.js"></script>
-	<script src="plugin/notes/notes.js"></script>
-	<script src="plugin/markdown/markdown.js"></script>
-	<script src="plugin/highlight/highlight.js"></script>
-	<script src="plugin/zoom/zoom.js"></script>
-	<script>
-		// More info about initialization & config:
-		// - https://revealjs.com/initialization/
-		// - https://revealjs.com/config/
-		Reveal.initialize({
-			hash: true,
-				// Learn about plugins: https://revealjs.com/plugins/
-			plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
-		});
-	</script>
-          <script src="plugin/math/math.js"></script>
-          <script>
-            Reveal.initialize({ plugins:[ RevealMath.KaTeX ] });
-          </script>
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 5</h2>
+  <ul class="agenda">
+    <li class="current">Jordan normal forms (ctd): the 3 by 3 case</li>
+    <li>Example</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Case 1 -->
+<section>
+  <h3>Jordan normal forms (ctd): the 3 by 3 case</h3>
+  <p>Just as for the $2\times2$ case, there are several cases to work through.</p>
+  <div class="box key">
+    <span class="box-title">Case 1: $\ \chi_A(t) = (t-\lambda_1)(t-\lambda_2)(t-\lambda_3)$, all distinct</span>
+    <p>Three distinct eigenvalues, so $A$ is diagonalisable:</p>
+    \[ J = \begin{bmatrix}\lambda_1 & 0 & 0\\ 0 & \lambda_2 & 0\\ 0 & 0 &\lambda_3\end{bmatrix} \]
+  </div>
+  <p class="fragment accent">AM $=1=$ GM for each eigenvalue.</p>
+</section>
+
+<!-- ===================================================== Case 2 (vertical stack) -->
+<section>
+  <section>
+    <h3>Case 2: $\ \chi_A(t) = (t-\lambda_1)(t-\lambda_2)^2$</h3>
+    <ol>
+      <li class="fragment">Find an eigenvector $\mathbf{u}_1$ with $A\mathbf{u}_1=\lambda_1 \mathbf{u}_1$.</li>
+      <li class="fragment">Find the eigenvectors for $\lambda_2$. There are two sub-cases.</li>
+    </ol>
+    <div class="fragment box key">
+      <span class="box-title">Sub-case (a): $\ \dim\left(\mathrm{Ker}\left[A-\lambda_2 I_3\right]\right) = 2$</span>
+      <p>AM $=2=$ GM, so $A$ is diagonalisable: we can find two linearly independent eigenvectors for $\lambda_2$, and</p>
+      \[ J = \begin{bmatrix}\lambda_1&0&0\\0&\lambda_2&0\\0&0&\lambda_2\end{bmatrix}=
+         \begin{bmatrix}J_1(\lambda_1)&0&0\\0&J_1(\lambda_2)&0\\0&0&J_1(\lambda_2)\end{bmatrix} \]
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>Case 2, sub-case (b): $\ \dim\left(\mathrm{Ker}\left[A-\lambda_2 I_3\right]\right) = 1$</h3>
+    <p>GM $=1<2=$ AM, so $A$ is <strong>not</strong> diagonalisable. Its Jordan form is</p>
+    \[ J = \begin{bmatrix}\lambda_1&0&0\\0&\lambda_2&1\\0&0&\lambda_2\end{bmatrix} = \begin{bmatrix}J_1(\lambda_1)&0\\0&J_2(\lambda_2)\end{bmatrix} \]
+    <div class="fragment">
+      <p>To find a generalised eigenvector $\mathbf{v}$ and its related eigenvector $\mathbf{u}$, solve</p>
+      \[ \begin{aligned} (A-\lambda_2 I_3)\mathbf{u} &= \mathbf{0}\\ (A-\lambda_2 I_3)\mathbf{v} &= \mathbf{u} \end{aligned} \]
+    </div>
+    <p class="fragment">Then $\ \answer{P=\begin{bmatrix}\mathbf{u}_1&\mathbf{u}&\mathbf{v}\end{bmatrix}\implies P^{-1}AP= J}$</p>
+    <p class="fragment accent">The order of the vectors in $P$ matters.</p>
+  </section>
+
+  <section>
+    <h3>The order of the columns of $P$</h3>
+    <p>With $\ P = \begin{bmatrix}\mathbf{u}_1&\mathbf{u}&\mathbf{v}\end{bmatrix}$:</p>
+    \[ P^{-1}AP = \begin{bmatrix}\lambda_1&0&0\\0&\lambda_2&1\\0&0&\lambda_2\end{bmatrix} = \begin{bmatrix}J_1(\lambda_1)&0\\0&J_2(\lambda_2)\end{bmatrix} \]
+    <div class="fragment">
+      <p>We could instead order them as $\ P = \begin{bmatrix}\mathbf{u}&\mathbf{v}&\mathbf{u}_1\end{bmatrix}$, giving</p>
+      \[ P^{-1}AP = \begin{bmatrix}\lambda_2&1&0\\0&\lambda_2&0\\0&0&\lambda_1\end{bmatrix} = \begin{bmatrix}J_2(\lambda_2)&0\\0&J_1(\lambda_1)\end{bmatrix} \]
+    </div>
+    <p class="fragment accent">Any other ordering is incorrect: $\mathbf{u}$ must come <em>immediately before</em> its generalised eigenvector $\mathbf{v}$.</p>
+    <aside class="notes">Why: column j of AP = PJ reads A p_j = lambda p_j + p_{j-1} when J has a 1 in position (j-1, j). So the vector just before v must be u = (A - lambda I)v.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Case 3 (vertical stack) -->
+<section>
+  <section>
+    <h3>Case 3: $\ \chi_A(t) = (t-\lambda)^3$</h3>
+    <p>Start by finding as many eigenvectors as possible. There are three sub-cases.</p>
+    <div class="fragment box key">
+      <span class="box-title">Sub-case (a): $\ \dim\left(\mathrm{Ker}\left[A-\lambda I_3\right]\right) = 3$</span>
+      <p>AM $=3=$ GM, so $(A-\lambda I_3)\mathbf{u}=\mathbf{0}$ for <em>every</em> $\mathbf{u}\in\mathbb{R}^{3}$. Therefore $A-\lambda I_3=0$ and</p>
+      \[ A = \begin{bmatrix}\lambda&0&0\\0&\lambda&0\\0&0&\lambda\end{bmatrix}
+         =\begin{bmatrix}J_1(\lambda)&0&0\\0&J_1(\lambda)&0\\0&0&J_1(\lambda)\end{bmatrix}=J \]
+    </div>
+    <p class="fragment small muted">So in this sub-case $A$ is already diagonal: $A=\lambda I_3$.</p>
+  </section>
+
+  <section>
+    <h3>Case 3, sub-case (b): $\ \dim\left(\mathrm{Ker}\left[A-\lambda I_3\right]\right) = 2$</h3>
+    <div class="fragment">
+      <p>Two eigenvectors, so two Jordan blocks:</p>
+      \[ J = \begin{bmatrix}\lambda&0&0\\0&\lambda&1\\0&0&\lambda\end{bmatrix} \]
+      <p>The largest Jordan block has size $2$, so $\ m_A(t)=(t-\lambda)^2$.</p>
+    </div>
+    <div class="fragment">
+      <p>Thus $\ \mathrm{Ker}\left[(A-\lambda I_3)^2\right] = \mathbb{R}^3$.</p>
+      <p>We can find two eigenvectors, so we also need one generalised eigenvector.</p>
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>Case 3(b): building $P$</h3>
+    <p>To find the generalised eigenvector $\mathbf{v}$, solve simultaneously</p>
+    \[ \begin{aligned} (A-\lambda I_3)\mathbf{u}&=\mathbf{0}\\ (A-\lambda I_3)\mathbf{v}&=\mathbf{u} \end{aligned} \]
+    <p>where $\mathbf{u}$ is the related eigenvector. In practice: pick $\mathbf{v}$ <strong>not</strong> in the eigenspace and set $\mathbf{u}=(A-\lambda I_3)\mathbf{v}$.</p>
+    <p class="fragment">Then find a second eigenvector: any $\mathbf{w}\in\mathrm{Ker}\left[A-\lambda I_3\right]$ linearly independent of $\mathbf{u}$ (i.e. not a multiple of $\mathbf{u}$).</p>
+    <div class="fragment">
+      <p>Construct $P$ as</p>
+      \[ P = \begin{bmatrix}\mathbf{w}&\mathbf{u}&\mathbf{v}\end{bmatrix}
+         \implies \answer{P^{-1}AP = \begin{bmatrix}\lambda &0&0\\0&\lambda & 1\\0&0&\lambda\end{bmatrix} =\begin{bmatrix}J_1(\lambda)&0\\0&J_2(\lambda)\end{bmatrix}=J} \]
+    </div>
+    <p class="fragment accent">Remember that the order of the vectors matters.</p>
+  </section>
+
+  <section class="dense">
+    <h3>Case 3, sub-case (c): $\ \dim\left(\mathrm{Ker}\left[A-\lambda I_3\right]\right) = 1$</h3>
+    <div class="fragment">
+      <p>Start by computing $\ \mathrm{Ker}\left[(A-\lambda I_3)^2\right]$. Recall that by Cayley–Hamilton, $\ \mathrm{Ker}\left[(A-\lambda I_3)^3\right] = \mathbb{R}^3$.</p>
+    </div>
+    <div class="fragment">
+      <p>We need to solve</p>
+      \[ \begin{aligned} (A-\lambda I_3)\mathbf{u}&=\mathbf{0}\\ (A-\lambda I_3)\mathbf{v}&=\mathbf{u}\\ (A-\lambda I_3)\mathbf{w}&=\mathbf{v} \end{aligned} \]
+      <p>In practice: pick $\mathbf{w}$ <strong>not</strong> in $\mathrm{Ker}\left[(A-\lambda I_3)^2\right]$ (this is why we computed it), then set $\mathbf{v}=(A-\lambda I_3)\mathbf{w}$ and $\mathbf{u}=(A-\lambda I_3)\mathbf{v}$.</p>
+    </div>
+    <p class="fragment">So $\ P=\begin{bmatrix}\mathbf{u}&\mathbf{v}&\mathbf{w}\end{bmatrix}\implies
+      \answer{P^{-1}AP=\begin{bmatrix}\lambda &1&0\\0&\lambda &1\\0&0&\lambda \end{bmatrix}=J_3(\lambda)=J}$</p>
+    <aside class="notes">Added: the working recipe (choose w outside Ker[(A - lambda I)^2]). If w were inside it, then u = (A - lambda I)^2 w = 0 and the chain would be too short.</aside>
+  </section>
+
+  <!-- NEW: chains -->
+  <section>
+    <h3>Case 3 at a glance: chains</h3>
+    <figure>
+      <img src="figures/svg/LSL5-chains.svg" style="height:280px;width:auto;max-width:100%"
+           alt="Three panels. (a) GM 3: three separate arrows u1, u2, u3 each to 0, giving three 1 by 1 blocks. (b) GM 2: w to 0, and v to u to 0, giving J1 plus J2. (c) GM 1: w to v to u to 0, giving J3.">
+    </figure>
+    <ul>
+      <li>Each arrow is multiplication by $N=A-\lambda I_3$. Green: eigenvectors (sent to $\mathbf{0}$). Orange: generalised eigenvectors.</li>
+      <li class="fragment"><strong>One chain = one Jordan block</strong>; the number of chains is the GM; the longest chain is the power of $(t-\lambda)$ in $m_A(t)$.</li>
+      <li class="fragment">The columns of $P$ list each chain from its eigenvector end: $[\mathbf{u}\ \mathbf{v}\ \mathbf{w}]$, never $[\mathbf{w}\ \mathbf{v}\ \mathbf{u}]$.</li>
+    </ul>
+    <aside class="notes">NEW, optional summary. The same picture as the chain diagram in Lecture 3 (Example 3.5).</aside>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: summary table -->
+<section class="dense">
+  <h3>Summary: every 3 by 3 case</h3>
+  <table class="compare">
+    <thead><tr><th>$\chi_A(t)$</th><th>GM of the repeated eigenvalue</th><th>$J$</th><th>$m_A(t)$</th></tr></thead>
+    <tbody>
+      <tr><td>$(t-\lambda_1)(t-\lambda_2)(t-\lambda_3)$</td><td>(no repeat)</td><td>$J_1(\lambda_1)\oplus J_1(\lambda_2)\oplus J_1(\lambda_3)$</td><td>$(t-\lambda_1)(t-\lambda_2)(t-\lambda_3)$</td></tr>
+      <tr><td rowspan="2">$(t-\lambda_1)(t-\lambda_2)^2$</td><td>$2$</td><td>$J_1(\lambda_1)\oplus J_1(\lambda_2)\oplus J_1(\lambda_2)$</td><td>$(t-\lambda_1)(t-\lambda_2)$</td></tr>
+      <tr><td>$1$</td><td>$J_1(\lambda_1)\oplus J_2(\lambda_2)$</td><td>$(t-\lambda_1)(t-\lambda_2)^2$</td></tr>
+      <tr><td rowspan="3">$(t-\lambda)^3$</td><td>$3$</td><td>$J_1(\lambda)\oplus J_1(\lambda)\oplus J_1(\lambda)$</td><td>$(t-\lambda)$</td></tr>
+      <tr><td>$2$</td><td>$J_1(\lambda)\oplus J_2(\lambda)$</td><td>$(t-\lambda)^2$</td></tr>
+      <tr><td>$1$</td><td>$J_3(\lambda)$</td><td>$(t-\lambda)^3$</td></tr>
+    </tbody>
+  </table>
+  <p class="fragment accent">For a $3\times3$ matrix, $\chi_A$ and the GM decide $J$ completely.</p>
+  <aside class="notes">NEW, optional. $\oplus$ means "block diagonal with these blocks". For 4x4 matrices chi and GM are no longer enough (e.g. J2+J2 and J3+J1 both have GM 2); compare PS3 Q5*, where chi and m_A are not enough either.</aside>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 5</h2>
+  <ul class="agenda">
+    <li class="done">Jordan normal forms (ctd): the 3 by 3 case</li>
+    <li class="current">Example</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Ex 5.1 (vertical stack) -->
+<section>
+  <section class="dense">
+    <div class="box example">
+      <span class="box-title">Example 5.1</span>
+      <p>Compute the JNF of $\ A = \begin{bmatrix}-3&-1&1\\-1&-3&1\\-2&-2&0\end{bmatrix}$.</p>
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      \[ \begin{aligned}
+        \chi_A(t) &= \left|tI_3-A\right| =\begin{vmatrix}t+3&1&-1\\1&t+3&-1\\2&2&t\end{vmatrix}\\
+        &=(t+3)\begin{vmatrix}t+3&-1\\2&t\end{vmatrix}-\begin{vmatrix}1&-1\\2&t\end{vmatrix}-\begin{vmatrix}1&t+3\\2&2\end{vmatrix}
+        = \answer{t^3+6t^2+12t+8 = (t+2)^3}
+      \end{aligned} \]
+      <p class="small muted">Here $|tI_3-A| = -|A-tI_3|$ (as $n=3$ is odd), so the roots are the same as before.</p>
+    </div>
+    <p class="fragment">So $\lambda=-2$ with AM $=3$: this is <strong>Case 3</strong>.</p>
+  </section>
+
+  <section>
+    <h3>Example 5.1 (ctd)</h3>
+    <p>Compute the eigenspace $\mathrm{Ker}\left[A+2I_3\right]$, i.e. solve $(A+2I_3)\mathbf{u}=\mathbf{0}$:</p>
+    \[ A+2I_3 = \begin{bmatrix}-1&-1&1\\-1&-1&1\\-2&-2&2\end{bmatrix}\longrightarrow \begin{bmatrix}1&1&-1\\0&0&0\\0&0&0\end{bmatrix} \]
+    <div class="fragment">
+      <p>One equation in three unknowns: $\ u^{(1)}+u^{(2)}-u^{(3)}=0$.</p>
+      <p>Setting $u^{(3)}=\alpha$ and $u^{(2)}=\beta$ gives $u^{(1)}=\alpha-\beta$, so the eigenspace is</p>
+      \[ \left\{ \alpha\begin{bmatrix}1\\0\\1\end{bmatrix}+\beta\begin{bmatrix}-1\\1\\0\end{bmatrix} : \alpha,\beta\in\mathbb{R} \right\} \]
+    </div>
+    <p class="fragment">So $\lambda=-2$ has <strong>GM $=2<3=$ AM</strong>: sub-case (b).</p>
+  </section>
+
+  <section>
+    <h3>Example 5.1 (ctd)</h3>
+    <p>We need one generalised eigenvector. Since $(A+2I_3)^2 = 0$, every $\mathbf{v}\in\mathbb{R}^3$ satisfies $(A+2I_3)^2\mathbf{v}=\mathbf{0}$. We just need $\mathbf{v}$ <strong>outside</strong> the eigenspace (a plane), with related eigenvector $\mathbf{u}=(A+2I_3)\mathbf{v}$.</p>
+    <div class="fragment">
+      <p>For example, $\ \mathbf{v} = \begin{bmatrix}1&0&0\end{bmatrix}^T$: it is not of the form $\alpha(1,0,1)^T+\beta(-1,1,0)^T$, because it fails $u^{(1)}+u^{(2)}-u^{(3)}=0$.</p>
+    </div>
+    <div class="fragment">
+      <p>The related eigenvector is</p>
+      \[ \mathbf{u} = \begin{bmatrix}-1&-1&1\\-1&-1&1\\-2&-2&2\end{bmatrix}\begin{bmatrix}1\\0\\0\end{bmatrix} = \begin{bmatrix}-1\\-1\\-2\end{bmatrix} \]
+    </div>
+    <aside class="notes">Quick test for "outside the eigenspace": plug v into the eigenspace equation u1 + u2 - u3 = 0; 1 + 0 - 0 = 1, not 0.</aside>
+  </section>
+
+  <section>
+    <h3>Example 5.1 (ctd)</h3>
+    <p>Finally we need another eigenvector, linearly independent of $\mathbf{u}$. The easiest is a basis vector of the eigenspace, say $\ \mathbf{w}=\begin{bmatrix}1&0&1\end{bmatrix}^T$.</p>
+    <div class="fragment">
+      <p>So</p>
+      \[ P = \begin{bmatrix}\mathbf{w}&\mathbf{u}&\mathbf{v}\end{bmatrix} = \begin{bmatrix}1&-1&1\\0&-1&0\\1&-2&0\end{bmatrix} \]
+    </div>
+    <div class="fragment">
+      <p>It is left as an exercise to show that</p>
+      \[ \answer{P^{-1}AP = \begin{bmatrix}-2&0&0\\0&-2&1\\0&0&-2\end{bmatrix} = \begin{bmatrix}J_1(-2)&0\\0&J_2(-2)\end{bmatrix} = J} \]
+    </div>
+    <aside class="notes">Checked: det P = 1. Quicker check: AP = PJ. Also m_A(t) = (t+2)^2, since (A + 2I)^2 = 0 but A + 2I is not 0.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: quick check -->
+<section class="dense">
+  <div class="box check">
+    <span class="box-title">Quick check (3 minutes)</span>
+    <p>(a) $A$ is $3\times3$ with $\chi_A(t)=(t-1)(t-4)^2$ and $\dim\mathrm{Ker}[A-4I_3]=1$. What is $J$?</p>
+    <p>(b) $B$ is $3\times3$ with only eigenvalue $5$, and $B-5I_3$ has rank $1$. What are $J$ and $m_B(t)$?</p>
+    <p>(c) In (b), you pick $\mathbf{v}$ and get $(B-5I_3)\mathbf{v}=\mathbf{0}$. What went wrong?</p>
+  </div>
+  <div class="fragment">
+    <p><strong>Answers.</strong> (a) Case 2(b): $J=J_1(1)\oplus J_2(4)=\begin{bmatrix}1&0&0\\0&4&1\\0&0&4\end{bmatrix}$.
+      (b) GM $=3-\text{rank}=2$, so Case 3(b): $J=J_1(5)\oplus J_2(5)$ and $m_B(t)=(t-5)^2$.
+      (c) $\mathbf{v}$ was chosen <em>inside</em> the eigenspace; choose one outside it.</p>
+  </div>
+  <aside class="notes">(b) uses rank-nullity: dim Ker = 3 - rank.</aside>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes</h3>
+  <div class="cols even" style="align-items:start">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Wrong column order in $P$: each eigenvector must come immediately before its generalised eigenvector.</li>
+        <li>Case 3(b): choosing $\mathbf{w}$ as a multiple of $\mathbf{u}$, so $P$ is not invertible.</li>
+        <li>Case 3(c): choosing $\mathbf{w}$ inside $\mathrm{Ker}[(A-\lambda I)^2]$, so the chain collapses ($\mathbf{u}=\mathbf{0}$).</li>
+        <li>Mixing $|tI-A|$ and $|A-tI|$ and then "losing" a minus sign: the roots are the same.</li>
+      </ul>
+    </div>
+    <div class="box check">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>Number of Jordan blocks for $\lambda$ $=$ GM of $\lambda$.</li>
+        <li>Block sizes for $\lambda$ add up to its AM.</li>
+        <li>$\det P\neq0$, and $AP=PJ$ column by column.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 5 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>JNFs: the 3 by 3 case</li>
+      </ul>
+    </li>
+    <li>After this lecture you should be
+      <ul>
+        <li>able to compute the Jordan normal form of a 3 by 3 matrix</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 3, Q2 and Q3(ii)</p>
+  <aside class="notes">Review unchanged (word for word).</aside>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]   // named colour: MathJax reads '#' as a parameter and splits options on commas
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
 </html>

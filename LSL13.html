@@ -1,300 +1,288 @@
 <!DOCTYPE html>
-<html>
+<!--
+  Restyled Lecture 13 (inhomogeneous ODEs, continued), December 2026, pilot format.
+  New teaching material is marked NEW; every NEW slide is optional and can be skipped (handbook content unchanged).
+  Original backed up; also in Dropbox version history.
+  Also fixes: v3 CSS with v4 JS, Reveal.initialize twice, KaTeX ("latest", CDN), \color{white} boxes, <font> tags,
+  typos ("method over slide", "have use", "formula" for "formulae").
+
+  Corrections (please check; error E13 in agent-notes.md):
+    1. E13: Ex 13.1 printed A_13 = 1; with the given H and J (and LSL8 Ex 8.2) it is -1.
+    2. E13: "\tau++" in the integral of the third component.
+    3. NEW ERROR FOUND: the change-of-variable proof kept the limits 0 to t after substituting s = t - tau
+       (first line); they become t to 0, which is what the next line needs. Fixed.
+  All maths re-checked with sympy (H J H^{-1}, e^{At}, the solution, and that it satisfies the ODE).
+  NEW: change-of-variable figure; Ex 13.1 figure (why the solution grows like t^2); quick check (no PS7 matrices);
+  common mistakes.
+  Figure script: ../scripts/makefigs_lsl13.py
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Linear Systems, Lecture 13: Inhomogeneous systems of ODEs (continued)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ls-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<section>
-		<h1>Linear Systems</h1>
-		<h2>Lecture 13</h2>
-		<p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-		<p style="color: #00FF00">Nottingham Trent University</p>
-    </section>
-	  <!-- ################################################### -->
-      <!-- ################################################### -->
-	<section align="left">
-		<h1>Linear Systems L13</h1>
-		<br>
-		<ul>
-			<span style="color: #00FF00"> 
-			<li>Introduction to inhomogeneous ODEs (Ctd)</li>
-			</span>
-			<br>
-			<li>Further examples</li>			
-		</ul>
-	</section>				
-			
-											
-	<section>
-		<section  align="left">					
-			<h2>Inhomogeneous ODEs (ctd)</h2>					
-					
-			<p>Recall from last week that the system</p>					
-			\[
-			 \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}+\mathbf{f}(t):\quad \mathbf{x}(0)=\mathbf{x}_0
-			\]
-			<p>Has solution</p>
-			\[
-			\color{red}{\boxed{\color{white}{
-			 \begin{align*}
-			  \mathbf{x}(t) &= e^{At}\mathbf{x}_0 +\int_0^te^{A(t-\tau)}\mathbf{f}(\tau)\mathrm{d}\tau\\
-			  &= e^{At}\mathbf{x}_0 +\int_0^te^{A\tau}\mathbf{f}(t-\tau)\mathrm{d}\tau
-			 \end{align*}
-			 }}}
-			\]
-						
-			<p>The equivalence of the two formula follows via a simple change of variable</p>
-			
-		</section>
-		<section  align="left">		
-		<p>Consider the first integral</p>
-		\[
-		 \int_0^te^{A(t-\tau)}\mathbf{f}(\tau)\mathrm{d}\tau
-		\]
-		<p>Making the change of variable $\displaystyle s=t-\tau$ so that $\displaystyle \mathrm{d}s=-\mathrm{d}\tau$ gives</p>
-		\[
-		 \begin{align*}
-		 \int_0^te^{A(t-\tau)}\mathbf{f}(\tau)\mathrm{d}\tau&=\int_0^te^{As}\mathbf{f}(t-s)(-\mathrm{d}s)\\
-		 &=-\int_t^0e^{As}\mathbf{f}(t-s)\mathrm{d}s\\
-		 &=\int_0^te^{As}\mathbf{f}(t-s)\mathrm{d}s=\int_0^te^{A\tau}\mathbf{f}(t-\tau)\mathrm{d}\tau
-		 \end{align*}
-		\]
-		<p>As required</p>
-		
-		<span class="fragment fade-in">
-		<p>In the above we have use the fact that $\color{red}{\boxed{\color{white}{\int_a^b=-\int_b^a}}}$</p>
-		</span>
-		
-		</section>
-	</section>
-	
-	  <!-- ################################################### -->
-      <!-- ################################################### -->
-	<section align="left">
-		<h1>Linear Systems L13</h1>
-		<br>
-		<ul>			
-			<li>Introduction to inhomogeneous ODEs (Ctd)</li>			
-			<br>
-			<span style="color: #00FF00"> 
-			<li>Further examples</li>			
-			</span>
-		</ul>
-	</section>				
-			
-	<section>
-		<section  align="left">										
-		<h3>Example 13.1</h3> 
-		<font size="5">
-		<p>The matrix</p>
-		\[
-		 A=\begin{bmatrix}-2&1&1\\0&0&-2\\-4&2&0\end{bmatrix}=HJH^{-1}
-		\]
-		<p>Where</p>
-		\[
-		J=\begin{bmatrix}-2&0&0\\0&0&1\\0&0&0\end{bmatrix}\quad H=\begin{bmatrix}1&-1&0\\1&-2&0\\1&0&1\end{bmatrix}\quad 
-		H^{-1}=\begin{bmatrix}2&-1&0\\1&-1&0\\-2&1&1\end{bmatrix}
-		\]
-		<p>Compute the matrix exponential and use it to determine the solution of </p>
-		\[
-		\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}+\mathbf{f}(t):\quad \mathbf{x}(0)=\mathbf{x}_0
-		\]
-		<p>Where</p>
-		\[
-		 \mathbf{f} = \begin{bmatrix}0\\1\\0\end{bmatrix} \quad\text{and}\quad \mathbf{x}_0=\begin{bmatrix}0\\0\\0\end{bmatrix}
-		\]
-					</font>
-		</section>
-		
-		<section  align="left">											
-			<h3>Solution</h3>
-			<p>Recall that</p>
-			\[
-			 \begin{align*}
-			 e^{At}&=He^{Jt}H^{-1}\\
-			 &= \begin{bmatrix}1&-1&0\\1&-2&0\\1&0&1\end{bmatrix}\begin{bmatrix}e^{-2t}&0&0\\0&1&t\\0&0&1\end{bmatrix}
-		\begin{bmatrix}2&-1&0\\1&-1&0\\-2&1&1\end{bmatrix}\\		
-		&=\begin{bmatrix}1&-1&0\\1&-2&0\\1&0&1\end{bmatrix}\begin{bmatrix}2e^{-2t}&-e^{-2t}&0\\1-2t&t-1&t\\-2&1&1\end{bmatrix}\\
-		&=\color{red}{\boxed{\color{white}{
-		\begin{bmatrix}2e^{-2t}+2t-1&1-t-e^{-2t}&-t\\2e^{-2t}+4t-2&2-2t-e^{-2t}&-2t\\2e^{-2t}-2&1-e^{-2t}&1\end{bmatrix}}}}
-			 \end{align*}
-			\]
-		</section>
-		
-		<section  align="left">									
-		<p>Noting that</p>
-		\[
-		e^{At}\mathbf{0}=\mathbf{0}
-		\]
-		<p>And</p>
-		\[
-		\begin{align*}
-		e^{At}\mathbf{f}(t)&=\begin{bmatrix}2e^{-2t}+2t-1&1-t-e^{-2t}&-t\\2e^{-2t}+4t-2&2-2t-e^{-2t}&-2t\\2e^{-2t}-2&1-e^{-2t}&1\end{bmatrix}
-		\begin{bmatrix}0\\1\\0\end{bmatrix}\\
-		&=\color{red}{\boxed{\color{white}{\begin{bmatrix}1-t-e^{-2t}\\2-2t-e^{-2t}\\1-e^{-2t}\end{bmatrix}}}}
-		\end{align*}
-		\]
-		<span class="fragment fade-in">
-		<p>Thus</p>
-		\[
-		\mathbf{x}(t) = e^{At}\mathbf{x}_0+\int_0^te^{A\tau}\mathbf{f}(t-\tau)\mathrm{d}\tau = \int_0^t\begin{bmatrix}1-\tau-e^{-2\tau}\\2-2\tau-e^{-2\tau}\\1-e^{-2\tau}\end{bmatrix}\mathrm{d}\tau
-		\]
-		<p>So we just need to compute the integral to solve the ODE</p>
-		</span>
-		</section>
-		
-		<section  align="left">									
-		<p>We integrate component-wise so that</p>
-		\[
-		\begin{align*}
-		\int_0^t\begin{bmatrix}1-\tau-e^{-2\tau}\\2-2\tau-e^{-2\tau}\\1-e^{-2\tau}\end{bmatrix}\mathrm{d}\tau &= 
-		\left.\begin{bmatrix}\tau-\frac{\tau^2}{2}+\frac{1}{2}e^{-2\tau}\\2\tau-\tau^2+\frac{1}{2}e^{-2\tau}\\\tau++\frac{1}{2}e^{-2\tau}\end{bmatrix}\right|_0^t\\
-		&=\begin{bmatrix}t-\frac{t^2}{2}+\frac{1}{2}\left(e^{-2t}-1\right)\\2t-t^2+\frac{1}{2}\left(e^{-2t}-1\right)\\t+\frac{1}{2}\left(e^{-2t}-1\right)\end{bmatrix}
-		\end{align*}
-		\]
-		<span class="fragment fade-in">
-		<p>Thus</p>
-		\[
-		\color{#00FF00}{\boxed{\color{white}{
-		 \mathbf{x}(t) = \begin{bmatrix}t-\frac{t^2}{2}+\frac{1}{2}\left(e^{-2t}-1\right)\\2t-t^2+\frac{1}{2}\left(e^{-2t}-1\right)\\t+\frac{1}{2}\left(e^{-2t}-1\right)\end{bmatrix}
-		 }}}
-		\]
-		</span>
-		
-		
-		<span class="fragment fade-in">
-		<h3>Note</h3>
-		<ol>
-		<li>We chose to use the second formula since $\mathbf{f}$ is a constant vector</li>
-		<li class="fragment fade-in">Integration of a vector or matrix is performed component-wise</li>
-		</ol>
-		</span>
-		</section>
-	</section>
-	
-	<section  align="left">									
-	<p>Actually we could have solved this problem slightly differently</p>
-	\[
-	\begin{align*}
-	\mathbf{x}(t)&=\int_0^te^{A\tau}\mathbf{f}(t-\tau)\mathrm{d}\tau\\
-	&=\int_0^tHe^{J\tau}H^{-1}\mathbf{f}(t-\tau)\mathrm{d}\tau\\
-	&=H\left(\int_0^te^{J\tau}\mathrm{d}\tau\right)H^{-1}\mathbf{f} \quad \text{(since $\mathbf{f}$ is constant)}
-	\end{align*}
-	\]
-	<span class="fragment fade-in">
-	 <p>Thus in the case where $\mathbf{f}$ is a constant vector, we can integrate $\displaystyle e^{Jt}$ and then just multiply by $H$ and $H^{-1}$</p>
-	 
-	 <p class="fragment fade-in">Let's see how this works in practice</p>
-	</span>
-	</section>
-	
-	<section>
-	<section  align="left">											
-	<h3>Example 13.2</h3>
-	<p>Solve Example 13.1 using the method over slide</p>
-			<h3>Solution</h3>
-			<font size="5">
-			<span class="fragment fade-in">
-			<p>Recall that</p>
-			\[
-			J=\begin{bmatrix}-2&0&0\\0&0&1\\0&0&0\end{bmatrix}\quad H=\begin{bmatrix}1&-1&0\\1&-2&0\\1&0&1\end{bmatrix}\quad 
-		H^{-1}=\begin{bmatrix}2&-1&0\\1&-1&0\\-2&1&1\end{bmatrix}
-			\]
-			<p>So that</p>
-			\[
-			 e^{Jt} = \begin{bmatrix}e^{-2t}&0&0\\0&1&t\\0&0&1\end{bmatrix}
-			\]
-			</span>
-			
-			<span class="fragment fade-in">
-			<p>It follows that</p>
-			\[
-			\mathbf{x}(t) = H\left(\int_0^t \begin{bmatrix}e^{-2\tau}&0&0\\0&1&\tau\\0&0&1\end{bmatrix}\mathrm{d}\tau \right)H^{-1}\mathbf{f}
-			\]
-			</span>
-			</font>
-			
-		</section>
-		
-		<section  align="left">	
-		<p>Now</p>
-		\[
-		\int_0^t \begin{bmatrix}e^{-2\tau}&0&0\\0&1&\tau\\0&0&1\end{bmatrix}\mathrm{d}\tau = 
-		\left.\begin{bmatrix}-\frac{1}{2}e^{-2\tau}&0&0\\0&\tau&\frac{\tau^2}{2}\\0&0&\tau\end{bmatrix}\right|_0^t
-		\]
-		<span class="fragment fade-in">
-		<p>So that</p>
-		\[
-		\begin{align*}
-		\mathbf{x}(t) &= H\left(\int_0^t \begin{bmatrix}e^{-2\tau}&0&0\\0&1&\tau\\0&0&1\end{bmatrix}\mathrm{d}\tau \right)H^{-1}\mathbf{f}\\
-		&=\begin{bmatrix}1&-1&0\\1&-2&0\\1&0&1\end{bmatrix}\begin{bmatrix}\frac{1}{2}\left(1-e^{-2t}\right)&0&0\\0&t&\frac{t^2}{2}\\0&0&t\end{bmatrix}
-		\begin{bmatrix}-1\\-1\\1\end{bmatrix}\\
-		&=\begin{bmatrix}1&-1&0\\1&-2&0\\1&0&1\end{bmatrix}\begin{bmatrix}\frac{1}{2}(e^{-2t}-1)\\\frac{t^2}{2}-t\\t\end{bmatrix} = \color{red}{\boxed{\color{white}{
-		\begin{bmatrix}t-\frac{t^2}{2}+\frac{1}{2}(e^{-2t}-1)\\2t-t^2+\frac{1}{2}(e^{-2t}-1)\\t+\frac{1}{2}(e^{-2t}-1)\end{bmatrix}}}}
-		\end{align*}
-		\]		
-		</span>
-		</section>
-	</section>
-			
-	<section>
-		<h2 style="color:#00FF00">Lecture 13 Review</h2>
-		<br>				
-		<ul>						
-			<li>In this lecture we covered</li>
-					<ul>
-						<li>systems of inhomogeneous ODEs (Ctd)</li>													
-						<li>further examples</li>
-					</ul><br>
-					<li>After this lecture you should </li>
-					<ul>
-						<li>be confident in solving systems of inhomogeneous systems</li>												
-					</ul><br>					
-		</ul>			
-	</section>
-						
-		</div>
-	</div>
+<section class="title-slide">
+  <h1>Linear Systems</h1>
+  <p class="module-code">MATH30451</p>
+  <p class="lecture">Lecture 13: Inhomogeneous systems of ODEs (continued)</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">The NEW slides (two figures, quick check, common mistakes) are optional.</aside>
+</section>
 
-	<script src="dist/reveal.js"></script>
-	<script src="plugin/notes/notes.js"></script>
-	<script src="plugin/markdown/markdown.js"></script>
-	<script src="plugin/highlight/highlight.js"></script>
-	<script>
-		// More info about initialization & config:
-		// - https://revealjs.com/initialization/
-		// - https://revealjs.com/config/
-		Reveal.initialize({
-			hash: true,
-				// Learn about plugins: https://revealjs.com/plugins/
-			plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
-		});
-	</script>
-          <script src="plugin/math/math.js"></script>
-          <script>
-            Reveal.initialize({ plugins:[ RevealMath.KaTeX ] });
-          </script>
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 13</h2>
+  <ul class="agenda">
+    <li class="current">Introduction to inhomogeneous ODEs (ctd)</li>
+    <li>Further examples</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Recap (vertical stack) -->
+<section>
+  <section>
+    <h3>Inhomogeneous ODEs (ctd)</h3>
+    <p>Recall from last week that the system</p>
+    \[ \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}+\mathbf{f}(t),\qquad \mathbf{x}(0)=\mathbf{x}_0 \]
+    <p>has solution</p>
+    \[ \answer{\begin{aligned}
+      \mathbf{x}(t) &= e^{At}\mathbf{x}_0 +\int_0^te^{A(t-\tau)}\mathbf{f}(\tau)\,\mathrm{d}\tau\\
+      &= e^{At}\mathbf{x}_0 +\int_0^te^{A\tau}\mathbf{f}(t-\tau)\,\mathrm{d}\tau
+    \end{aligned}} \]
+    <p>The two formulae are equivalent by a simple change of variable.</p>
+  </section>
+
+  <section class="dense">
+    <h3>Why the two formulae agree</h3>
+    <p>In $\displaystyle\int_0^te^{A(t-\tau)}\mathbf{f}(\tau)\,\mathrm{d}\tau$, put $s=t-\tau$, so $\mathrm{d}s=-\mathrm{d}\tau$. When $\tau=0$, $s=t$; when $\tau=t$, $s=0$:</p>
+    \[ \begin{aligned}
+      \int_0^te^{A(t-\tau)}\mathbf{f}(\tau)\,\mathrm{d}\tau&=\int_{t}^{0}e^{As}\mathbf{f}(t-s)\,(-\mathrm{d}s)
+      =\int_0^te^{As}\mathbf{f}(t-s)\,\mathrm{d}s=\int_0^te^{A\tau}\mathbf{f}(t-\tau)\,\mathrm{d}\tau,
+    \end{aligned} \]
+    <p>as required. The last step just renames the dummy variable $s$ as $\tau$.</p>
+    <div class="fragment box key">
+      <span class="box-title">Used here</span>
+      <p>$\displaystyle\int_a^b=-\int_b^a$: swapping the limits absorbs the minus sign.</p>
+    </div>
+    <figure class="fragment">
+      <img src="figures/svg/LSL13-cov.svg" style="height:180px;width:auto;max-width:100%"
+           alt="Two number lines. The tau line runs left to right from 0 to t. The s line below runs the other way, so the point above tau = 0 is s = t, the point above tau is s = t minus tau, and the point above tau = t is s = 0.">
+      <figcaption class="small muted">$s=t-\tau$ reads the same interval backwards, so the limits swap.</figcaption>
+    </figure>
+    <aside class="notes">Corrected (new error, now logged): the original first line kept the limits 0 to t after the substitution, then wrote "-int_t^0" on the next line. The limits must change to t and 0 at the substitution step. The figure is NEW and optional.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 13</h2>
+  <ul class="agenda">
+    <li class="done">Introduction to inhomogeneous ODEs (ctd)</li>
+    <li class="current">Further examples</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Ex 13.1 (vertical stack) -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 13.1</span>
+      <p>The matrix $\ A=\begin{bmatrix}-2&1&-1\\0&0&-2\\-4&2&0\end{bmatrix}=HJH^{-1}$, where</p>
+      \[ J=\begin{bmatrix}-2&0&0\\0&0&1\\0&0&0\end{bmatrix},\quad H=\begin{bmatrix}1&-1&0\\1&-2&0\\1&0&1\end{bmatrix},\quad H^{-1}=\begin{bmatrix}2&-1&0\\1&-1&0\\-2&1&1\end{bmatrix}. \]
+      <p>Compute the matrix exponential and use it to solve</p>
+      \[ \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}+\mathbf{f},\qquad \mathbf{f} = \begin{bmatrix}0\\1\\0\end{bmatrix},\quad \mathbf{x}(0)=\begin{bmatrix}0\\0\\0\end{bmatrix}. \]
+    </div>
+    <aside class="notes">Corrected (E13): A_13 was printed as 1; H J H^{-1} has A_13 = -1 (checked with sympy; this is also the matrix of LSL8 Ex 8.2).</aside>
+  </section>
+
+  <section class="dense">
+    <h3>Example 13.1: the matrix exponential</h3>
+    \[ \begin{aligned}
+      e^{At}&=He^{Jt}H^{-1} = \begin{bmatrix}1&-1&0\\1&-2&0\\1&0&1\end{bmatrix}\begin{bmatrix}e^{-2t}&0&0\\0&1&t\\0&0&1\end{bmatrix} \begin{bmatrix}2&-1&0\\1&-1&0\\-2&1&1\end{bmatrix}\\
+      &=\begin{bmatrix}1&-1&0\\1&-2&0\\1&0&1\end{bmatrix}\begin{bmatrix}2e^{-2t}&-e^{-2t}&0\\1-2t&t-1&t\\-2&1&1\end{bmatrix}
+      =\answer{\begin{bmatrix}2e^{-2t}+2t-1&1-t-e^{-2t}&-t\\2e^{-2t}+4t-2&2-2t-e^{-2t}&-2t\\2e^{-2t}-2&1-e^{-2t}&1\end{bmatrix}}
+    \end{aligned} \]
+    <p class="fragment small">Check: at $t=0$ this is $I_3$.</p>
+  </section>
+
+  <section class="dense">
+    <h3>Example 13.1: setting up the integral</h3>
+    <p>$\mathbf{x}_0=\mathbf{0}$, so $e^{At}\mathbf{x}_0=\mathbf{0}$. And $\mathbf{f}$ is constant, so $\mathbf{f}(t-\tau)=\mathbf{f}$ and</p>
+    \[ e^{A\tau}\mathbf{f}=\text{column 2 of } e^{A\tau} =\answer{\begin{bmatrix}1-\tau-e^{-2\tau}\\2-2\tau-e^{-2\tau}\\1-e^{-2\tau}\end{bmatrix}} \]
+    <div class="fragment">
+      <p>Thus</p>
+      \[ \mathbf{x}(t) = e^{At}\mathbf{x}_0+\int_0^te^{A\tau}\mathbf{f}(t-\tau)\,\mathrm{d}\tau = \int_0^t\begin{bmatrix}1-\tau-e^{-2\tau}\\2-2\tau-e^{-2\tau}\\1-e^{-2\tau}\end{bmatrix}\mathrm{d}\tau, \]
+      <p>so we just need to compute the integral.</p>
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>Example 13.1: the integral</h3>
+    <p>Integrate component by component:</p>
+    \[ \int_0^t\begin{bmatrix}1-\tau-e^{-2\tau}\\2-2\tau-e^{-2\tau}\\1-e^{-2\tau}\end{bmatrix}\mathrm{d}\tau = \left[\begin{matrix}\tau-\frac{\tau^2}{2}+\frac{1}{2}e^{-2\tau}\\2\tau-\tau^2+\frac{1}{2}e^{-2\tau}\\\tau+\frac{1}{2}e^{-2\tau}\end{matrix}\right]_0^t \]
+    <div class="fragment">
+      <p>Thus</p>
+      \[ \answer{\mathbf{x}(t) = \begin{bmatrix}t-\frac{t^2}{2}+\frac{1}{2}\left(e^{-2t}-1\right)\\2t-t^2+\frac{1}{2}\left(e^{-2t}-1\right)\\t+\frac{1}{2}\left(e^{-2t}-1\right)\end{bmatrix}} \]
+    </div>
+    <div class="fragment box key">
+      <span class="box-title">Note</span>
+      <ol>
+        <li>We used the second formula because $\mathbf{f}$ is constant, so $\mathbf{f}(t-\tau)=\mathbf{f}$.</li>
+        <li class="fragment">Integration of a vector or matrix is performed component by component.</li>
+      </ol>
+    </div>
+    <aside class="notes">Corrected (E13): "\tau++" in the third component. Checked with sympy: x(t) satisfies dx/dt = Ax + f and x(0) = 0.</aside>
+  </section>
+
+  <!-- NEW: figure -->
+  <section>
+    <h3>Example 13.1: why the solution keeps growing</h3>
+    <figure>
+      <img src="figures/svg/LSL13-ex1.svg" style="height:320px;width:auto;max-width:100%"
+           alt="The three components of x(t) for t from 0 to 5. The third grows steadily like t; the first and second bend downwards like minus t squared over 2 and minus t squared, reaching about minus 8 and minus 15.">
+    </figure>
+    <p class="fragment">The $e^{-2t}$ part dies away, but $J$ has the eigenvalue $0$ in a $2\times2$ Jordan block. A constant push into that block is integrated <em>twice</em>, giving terms like $t^2$: the solution is unbounded.</p>
+    <aside class="notes">NEW, optional figure. Compare Lecture 12's quick check: when every eigenvalue has negative real part, constant forcing gives a constant limit -A^{-1} f. Here A is singular (eigenvalue 0), so there is no such limit.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Constant f shortcut + Ex 13.2 (vertical stack) -->
+<section>
+  <section>
+    <h3>A shortcut when $\mathbf{f}$ is constant</h3>
+    <p>We could have solved this problem slightly differently:</p>
+    \[ \mathbf{x}(t)=\int_0^te^{A\tau}\mathbf{f}(t-\tau)\,\mathrm{d}\tau =\int_0^tHe^{J\tau}H^{-1}\mathbf{f}\,\mathrm{d}\tau =H\left(\int_0^te^{J\tau}\,\mathrm{d}\tau\right)H^{-1}\mathbf{f}\quad\text{(since } \mathbf{f} \text{ is constant)}. \]
+    <p class="fragment">So when $\mathbf{f}$ is constant (and $\mathbf{x}_0=\mathbf{0}$) we can integrate $e^{J\tau}$, which is much simpler than $e^{A\tau}$, and then multiply by $H$ and $H^{-1}\mathbf{f}$.</p>
+    <p class="fragment">Let's see how this works in practice.</p>
+    <aside class="notes">If x_0 is not zero, add e^{At} x_0 as usual.</aside>
+  </section>
+
+  <section class="dense">
+    <div class="box example">
+      <span class="box-title">Example 13.2</span>
+      <p>Solve Example 13.1 using the shortcut on the previous slide.</p>
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      <p>Recall</p>
+      \[ J=\begin{bmatrix}-2&0&0\\0&0&1\\0&0&0\end{bmatrix},\quad H=\begin{bmatrix}1&-1&0\\1&-2&0\\1&0&1\end{bmatrix},\quad H^{-1}=\begin{bmatrix}2&-1&0\\1&-1&0\\-2&1&1\end{bmatrix},\quad\text{so}\quad e^{Jt} = \begin{bmatrix}e^{-2t}&0&0\\0&1&t\\0&0&1\end{bmatrix}. \]
+    </div>
+    <div class="fragment">
+      <p>It follows that</p>
+      \[ \mathbf{x}(t) = H\left(\int_0^t \begin{bmatrix}e^{-2\tau}&0&0\\0&1&\tau\\0&0&1\end{bmatrix}\mathrm{d}\tau \right)H^{-1}\mathbf{f}. \]
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>Example 13.2 (ctd)</h3>
+    \[ \int_0^t \begin{bmatrix}e^{-2\tau}&0&0\\0&1&\tau\\0&0&1\end{bmatrix}\mathrm{d}\tau = \left[\begin{matrix}-\frac{1}{2}e^{-2\tau}&0&0\\0&\tau&\frac{\tau^2}{2}\\0&0&\tau\end{matrix}\right]_0^t = \begin{bmatrix}\frac{1}{2}\left(1-e^{-2t}\right)&0&0\\0&t&\frac{t^2}{2}\\0&0&t\end{bmatrix} \]
+    <div class="fragment">
+      <p>and $H^{-1}\mathbf{f}=$ column 2 of $H^{-1}$ $=(-1,-1,1)^T$. So</p>
+      \[ \begin{aligned}
+        \mathbf{x}(t) &=\begin{bmatrix}1&-1&0\\1&-2&0\\1&0&1\end{bmatrix}\begin{bmatrix}\frac{1}{2}\left(1-e^{-2t}\right)&0&0\\0&t&\frac{t^2}{2}\\0&0&t\end{bmatrix} \begin{bmatrix}-1\\-1\\1\end{bmatrix}
+        =\begin{bmatrix}1&-1&0\\1&-2&0\\1&0&1\end{bmatrix}\begin{bmatrix}\frac{1}{2}(e^{-2t}-1)\\\frac{t^2}{2}-t\\t\end{bmatrix}\\
+        &= \answer{\begin{bmatrix}t-\frac{t^2}{2}+\frac{1}{2}(e^{-2t}-1)\\2t-t^2+\frac{1}{2}(e^{-2t}-1)\\t+\frac{1}{2}(e^{-2t}-1)\end{bmatrix}}
+      \end{aligned} \]
+    </div>
+    <p class="fragment small accent">The same answer as Example 13.1, with far less integration.</p>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: quick check -->
+<section class="dense">
+  <div class="box check">
+    <span class="box-title">Quick check (4 minutes)</span>
+    <p>(a) Find $\displaystyle\int_0^t e^{J\tau}\,\mathrm{d}\tau$ for $J=J_2(0)=\begin{bmatrix}0&1\\0&0\end{bmatrix}$.</p>
+    <p>(b) Solve $\ \dfrac{\mathrm{d}x}{\mathrm{d}t}=-2x+4,\ \ x(0)=0$. What happens as $t\to\infty$?</p>
+    <p>(c) Which form of the integral, $\int_0^te^{A(t-\tau)}\mathbf{f}(\tau)\,\mathrm{d}\tau$ or $\int_0^te^{A\tau}\mathbf{f}(t-\tau)\,\mathrm{d}\tau$, is easier when $\mathbf{f}$ is constant, and why?</p>
+  </div>
+  <div class="fragment">
+    <p><strong>Answers.</strong> (a) $e^{J\tau}=\begin{bmatrix}1&\tau\\0&1\end{bmatrix}$, so the integral is $\begin{bmatrix}t&\frac{t^2}{2}\\0&t\end{bmatrix}$.
+    (b) $x(t)=\int_0^t 4e^{-2\tau}\,\mathrm{d}\tau=2\left(1-e^{-2t}\right)\to2$.
+    (c) The second: $\mathbf{f}(t-\tau)=\mathbf{f}$ comes straight out, leaving only $\int_0^te^{A\tau}\,\mathrm{d}\tau$.</p>
+  </div>
+  <aside class="notes">Checked with sympy. None of these is on Problem Sheet 7.</aside>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes</h3>
+  <div class="cols even" style="align-items:start">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Changing the variable but not the limits.</li>
+        <li>Integrating $e^{-2\tau}$ to $-2e^{-2\tau}$ instead of $-\tfrac12e^{-2\tau}$.</li>
+        <li>Forgetting the value at the lower limit: $\left[\tfrac12e^{-2\tau}\right]_0^t=\tfrac12\left(e^{-2t}-1\right)$, not $\tfrac12e^{-2t}$.</li>
+        <li>Using the shortcut $H\left(\int e^{J\tau}\right)H^{-1}\mathbf{f}$ when $\mathbf{f}$ is <em>not</em> constant.</li>
+      </ul>
+    </div>
+    <div class="box check">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>$\mathbf{x}(0)=\mathbf{x}_0$: here every component must vanish at $t=0$.</li>
+        <li>$\dot{\mathbf{x}}(0)=A\mathbf{x}_0+\mathbf{f}$: here $\dot{\mathbf{x}}(0)=\mathbf{f}=(0,1,0)^T$.</li>
+        <li>Two methods, one answer (Examples 13.1 and 13.2).</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">Check of the second sanity check: differentiating the answer at t = 0 gives (1 - 0 - 1, 2 - 0 - 1, 1 - 1) = (0, 1, 0). Correct.</aside>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 13 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>systems of inhomogeneous ODEs (Ctd)</li>
+        <li>further examples</li>
+      </ul>
+    </li>
+    <li>After this lecture you should
+      <ul>
+        <li>be confident in solving systems of inhomogeneous systems</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 7, Q5–Q6</p>
+  <aside class="notes">Review unchanged (word for word).</aside>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]   // named colour: MathJax reads '#' as a parameter and splits options on commas
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
 </html>

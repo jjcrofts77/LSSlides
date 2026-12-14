@@ -1,487 +1,379 @@
 <!DOCTYPE html>
-<html>
+<!--
+  Restyled Lecture 8 (the matrix exponential; examples; properties; Cayley-Hamilton route), December 2026, pilot format.
+  New teaching material is marked NEW; every NEW slide is optional and can be skipped (handbook content unchanged).
+  Original backed up; also in Dropbox version history.
+  Also fixes: v3 CSS with v4 JS, Reveal.initialize twice, KaTeX ("latest", CDN), \color{white} boxes, <font> tags,
+  white link text (invisible on the new background).
+
+  Corrections (please check; error E9 in agent-notes.md):
+    1. E9: "i = 1, ..., n_k" now i = 1, ..., k.
+    2. Proof of property 3 (uniqueness): the last step x(t) = e^{At} y = e^{At} x_0 was missing; added. Also noted
+       why e^{A(t+h)} = e^{At} e^{Ah} (A commutes with itself).
+    3. Cayley-Hamilton route: the step summing the series to (e^{-2t} - 1 + 2t)/4 was skipped; added.
+       I_n written I_3 for the 3x3 example.
+    4. Typo "In the case were".
+  NEW: figure of the entries of e^{J_2(lambda)t}; phase portraits (diagonal vs Jordan block); quick check (no PS4/PS5
+  matrices); common mistakes. Speaker note on diagonal state matrices in S4D/Mamba.
+  Ex 8.2 and the Cayley-Hamilton calculation re-checked with sympy.
+  Figure script: ../scripts/makefigs_lsl8.py
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Linear Systems, Lecture 8: The matrix exponential</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ls-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<section>
-		<h1>Linear Systems</h1>
-		<h2>Lecture 8</h2>
-		<p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-		<p style="color: #00FF00">Nottingham Trent University</p>
-    </section>
-	  <!-- ################################################### -->
-      <!-- ################################################### -->
-	<section align="left">
-		<h1>Linear Systems L8</h1>
-		<br>
-		<ul>
-			<span style="color: #00FF00"> 
-			<li>The matrix exponential</li>
-			</span>
-			<br>
-			<li>Examples</li>
-			<br>			
-			<li>Properties of the matrix exponential</li>			
-		</ul>
-	</section>
-			
-			
-					
-	<section>			
-		<section  align="left">						
-			<h2>The matrix exponential</h2>					
-			<p> Recall from last week that if $A$ is diagonalisable (<em>i.e.</em> $A=HDH^{-1}$) then</p>
-			\[
-			e^{At} = H\begin{bmatrix}e^{\lambda_1t}&&&\\&e^{\lambda_2t}&&\\&&\ddots&\\&&&e^{\lambda_nt}\end{bmatrix}H^{-1}
-			\]
-			
-			<p>Where $H$ is an invertible matrix and $D$ is the diagonal matrix given by</p>			
-			
-			\[
-			D = \begin{bmatrix}\lambda_1&&&\\&\lambda_2&&\\&&\ddots&\\&&&\lambda_n\end{bmatrix}
-			\]
-			<p>whose diagonal entries are the eigenvalues of $A$</p>
-		</section>	
-				
-		<section  align="left">									
-			<p>In the case were $A$ is <em>not</em> diagonalisable we can use the eigendecomposition to write</p>
-			\[
-			\color{red}{\boxed{\color{white}{
-			 e^{At} = \sum_{r=0}^\infty \frac{A^rt^r}{r!} = H\begin{bmatrix}e^{J_{n_1}(\lambda_1)t}&&&\\&e^{J_{n_2}(\lambda_2)t}&&\\&&\ddots&\\&&&e^{J_{n_k}(\lambda_k)t}\end{bmatrix}H^{-1}
-			 }}}
-			\]
-			<span  class="fragment fade-in">
-			<p>This follows since</p>
-			\[
-			e^{Jt} = \sum_{r=0}^\infty \frac{J^rt^r}{r!} = 
-			\begin{bmatrix}\sum_{r=0}^\infty J_{n_1}(\lambda_1)^r\frac{t^r}{r!}&&&\\&\sum_{r=0}^\infty J_{n_2}(\lambda_2)^r\frac{t^r}{r!}&&\\&&\ddots&\\&&&\sum_{r=0}^\infty J_{n_k}(\lambda_k)^r\frac{t^r}{r!}\end{bmatrix}
-			\]
-			<p>And</p>
-			\[
-			 e^{J_{n_i}(\lambda_i)t} = \sum_{r=0}^\infty J_{n_i}(\lambda_i)^r\frac{t^r}{r!}, \quad i=1,\ldots, n_k
-			\]
-			</span>
-		</section>	
-											
-	</section>
-			
-	<section>
-		<section  align="left">						
-			<p>It follows that if we can compute the matrix exponential of a Jordan block then we can compute the matrix exponential of <em>any</em> matrix</p>
-			<span class="fragment fade-in">			
-			<p>To do this we need to use the fact that for <em>commutative</em> matrices $A, B$ (<em>i.e.</em> $AB=BA$) we have</p>
-			\[
-			\color{red}{\boxed{\color{white}{
-			 e^{At}e^{Bt} = e^{(A+B)t}
-			 }}}
-			\]
-			</span>
-			
-			<span class="fragment fade-in">			
-			<p>Let us start by writing </p>
-			<font size="5">
-			\[
-			 J_{n_i}(\lambda_i) = \lambda_i I_{n_i} +K_{n_i}
-			\]
-			<p>Where</p>
-			\[
-			 K_{n_i} = \begin{bmatrix}0&1&0&\cdots&\cdots&0\\0&0&1&\ddots&&\vdots\\
-			 0&0&0&1&\ddots&\vdots\\ \vdots&\ddots&0&0&1&0\\\vdots&&\ddots&0&0&1\\\
-			 0&\cdots&\cdots&0&0&0
-			 \end{bmatrix}\in\mathbb{R}^{n_i\times n_i}
-			\]
-			</font>
-			</span>
-			
-		</section>	
-				
-		<section  align="left">						
-		<p>Then using the result on the previous slide</p>
-		\[
-		\begin{align*}
-		e^{J_{n_i}(\lambda_i)t} &= e^{\left(\lambda_i I_{n_i}+K_{n_i}\right)t}\\
-		&=e^{\lambda_i t}e^{K_{n_i} t}
-		\end{align*}
-		\]
-		
-		<span class="fragment fade-in">
-		<p>Noting that</p>
-		\[
-		\begin{align*}
-		e^{K_{n_i} t}&=\sum_{r=0}^\infty \frac{t^r}{r!}K_{n_i}^r\\
-		&=\sum_{r=0}^{n_i-1} \frac{t^r}{r!}K_{n_i}^r
-		\end{align*}
-		\]
-		</span>
-		
-		<span class="fragment fade-in">
-		<p>This follows since $K_{n_i}$ is <em>nilpotent</em></p> 
-		<p>Recall that $K_{n_i}^{r}=0$ for $r \geq n_i$</p>
-		</span>
-		
-		</section>	
-				
-		<section  align="left">		
-		
-		<p>Thus</p>			
-		<font size="5">
-		\[
-		\begin{align*}
-		 e^{K_{n_i}t}&= I_{n_i}+K_{n_i}t + K_{n_i}^2\frac{t^2}{2!}+\cdots +K_{n_i}^{n_i-1}\frac{t^{n_i-1}}{(n_i-1)!}\\
-		 &=\begin{bmatrix}1&0&0&\cdots&\cdots&0\\0&1&0&\ddots&&\vdots\\
-			 0&0&1&0&\ddots&\vdots\\ \vdots&\ddots&0&1&0&0\\\vdots&&\ddots&0&1&0\\\
-			 0&\cdots&\cdots&0&0&1
-			 \end{bmatrix}+
-		 \begin{bmatrix}0&t&0&\cdots&\cdots&0\\0&0&t&\ddots&&\vdots\\
-			 0&0&0&t&\ddots&\vdots\\ \vdots&\ddots&0&0&t&0\\\vdots&&\ddots&0&0&t\\\
-			 0&\cdots&\cdots&0&0&0
-			 \end{bmatrix}+\begin{bmatrix}0&0&\frac{t^2}{2!}&0&\cdots&0\\0&0&0&\ddots&\ddots&\vdots\\
-			 0&0&0&0&\ddots&0\\ \vdots&\ddots&0&0&0&\frac{t^2}{2!}\\\vdots&&\ddots&0&0&0\\\
-			 0&\cdots&\cdots&0&0&0
-			 \end{bmatrix}+\cdots\\
-			 &+~\begin{bmatrix}0&0&0&\cdots&\cdots&\frac{t^{n_i-1}}{(n_i-1)!}\\0&0&0&\ddots&&\vdots\\
-			 0&0&0&0&\ddots&\vdots\\ \vdots&\ddots&0&0&0&0\\\vdots&&\ddots&0&0&0\\\
-			 0&\cdots&\cdots&0&0&0
-			 \end{bmatrix} = \color{#00FF00}{\boxed{\color{white}{\begin{bmatrix}1&t&\frac{t^2}{2!}&\cdots&\cdots&\frac{t^{n_i-1}}{(n_i-1)!}\\0&1&t&\ddots&&\vdots\\
-			 0&0&1&t&\ddots&\vdots\\ \vdots&\ddots&0&1&t&\frac{t^2}{2!}\\\vdots&&\ddots&0&1&t\\\
-			 0&\cdots&\cdots&0&0&1
-			 \end{bmatrix}}}}
-		 \end{align*}
-		\]
-		</font>
-		</span>
+<section class="title-slide">
+  <h1>Linear Systems</h1>
+  <p class="module-code">MATH30451</p>
+  <p class="lecture">Lecture 8: The matrix exponential</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">The NEW slides (entries figure, phase portraits, quick check, common mistakes) are optional.</aside>
+</section>
 
-		</section>	
-		
-		<section  align="left">						
-		<p>Putting this all together</p>
-		
-		<br>
-		\[
-		\color{red}{\boxed{\color{white}{
-		 e^{J_{n_i}(\lambda_i)t} = e^{\lambda_i t}\begin{bmatrix}1&t&\frac{t^2}{2!}&\cdots&\cdots&\frac{t^{n_i-1}}{(n_i-1)!}\\0&1&t&\ddots&&\vdots\\
-			 0&0&1&t&\ddots&\vdots\\ \vdots&\ddots&0&1&t&\frac{t^2}{2!}\\\vdots&&\ddots&0&1&t\\\
-			 0&\cdots&\cdots&0&0&1
-			 \end{bmatrix}
-			 }}}
-		\]			
-		
-		</section>	
-		
-				
-	</section>
-			
-	<!-- ################################################### -->
-    <!-- ################################################### -->
-	<section align="left">
-		<h1>Linear Systems L8</h1>
-		<br>
-		<ul>			
-			<li>The matrix exponential</li>			
-			<br>
-			<span style="color: #00FF00"> 
-			<li>Examples</li>
-			</span>
-			<br>			
-			<li>Properties of the matrix exponential</li>			
-		</ul>
-	</section>
-			
-	<section>		
-		<section  align="left">		
-			<h3>Example 8.1</h3>			
-			<p>If</p>
-			\[
-			J = \begin{bmatrix}1&&&&&\\&-1&&&&\\&&-1&&&\\&&&-2&1&0\\&&&0&-2&1\\&&&0&0&-2\end{bmatrix} = \begin{bmatrix}J_1(1)&&&\\&J_1(-1)&&\\&&J_1(-1)&\\&&&J_3(-2)\end{bmatrix}
-			\]
-			<p>Then</p>
-			\[
-			e^{Jt} = \begin{bmatrix}e^{J_1(1)t}&&&\\&e^{J_1(-1)t}&&\\&&e^{J_1(-1)t}&\\&&&e^{J_3(-2)t}\end{bmatrix}
-			\]
-			<span class="fragment fade-in">
-			<p>Here</p>
-			\[
-			e^{J_1(1)t}=e^t\quad \text{and}\quad e^{J_1(-1)t}=e^{-t} \quad\text{ (one by one blocks)}
-			\]
-			</span>
-		</section>
-			
-		<section  align="left">						
-						
-		<p>And, using the formula derived for the matrix exponential of a Jordan block</p>
-		\[
-		e^{J_3(-2)t} = \begin{bmatrix}e^{-2t}&te^{-2t}&\frac{t^2}{2!}e^{-2t}\\
-		0&e^{-2t}&te^{-2t}\\
-		0&0&e^{-2t}
-		\end{bmatrix}
-		\]
-		
-		<span class="fragment fade-in">
-		<p>And so</p>
-		\[
-		\color{red}{\boxed{\color{white}{
-		 e^{Jt} = \begin{bmatrix}e^t&0&0&&&\\
-		 0&e^{-t}&0&&&\\
-		 0&0&e^{-t}&&&\\
-		 &&&e^{-2t}&te^{-2t}&\frac{t^2}{2!}e^{-2t}\\
-		 &&&0&e^{-2t}&te^{-2t}\\
-		 &&&0&0&e^{-2t}
-		 \end{bmatrix}
-		 }}}
-		\]
-		</span>
-								
-		</section>
-		
-	</section>
-			
-	<section>		
-		<section  align="left" id="Ex8p2">						
-	
-		<h3>Example 8.2</h3> 
-		<p>Suppose that $A$ is given by</p>
-		\[
-		 A = \begin{bmatrix}-2&1&-1\\0&0&-2\\-4&2&0\end{bmatrix}
-		\]
-		<p>And that $A=HJH^{-1}$, where</p>
-		\[
-		H = \begin{bmatrix}1&-1&0\\1&-2&0\\1&0&1\end{bmatrix}\quad H^{-1} = \begin{bmatrix}2&-1&0\\1&-1&0\\-2&1&1\end{bmatrix}\quad J = \begin{bmatrix}-2&0&0\\0&0&1\\0&0&0\end{bmatrix}
-		\]		
-		<p>Compute the matrix exponential of $A$</p>
-		</section>	
-			
-		<section  align="left" id="Ex8p2Sol">						
-	
-		<h3>Solution</h3>
-		<p>To start</p>
-		\[
-		 e^{Jt} = \begin{bmatrix}e^{-2t}&\\&e^{J_2(0)t}\end{bmatrix} = \begin{bmatrix}e^{-2t}&&\\&1&t\\&0&1\end{bmatrix}
-		\]
-		<span class="fragment fade-in">
-		<p>So that</p>
-		\[
-		\begin{align*}
-		 e^{At} &= H\begin{bmatrix}e^{-2t}&\\&e^{J_2(0)t}\end{bmatrix}H^{-1}\\ 
-		 &= \begin{bmatrix}1&-1&0\\1&-2&0\\1&0&1\end{bmatrix}\begin{bmatrix}e^{-2t}&&\\&1&t\\&0&1\end{bmatrix}\begin{bmatrix}2&-1&0\\1&-1&0\\-2&1&1\end{bmatrix} \\
-		 &=\begin{bmatrix}1&-1&0\\1&-2&0\\1&0&1\end{bmatrix}\begin{bmatrix}2e^{-2t}&-e^{-2t}&0\\1-2t&t-1&t\\-2&1&1\end{bmatrix} 
-		 = 
-		 \color{red}{\boxed{\color{white}{
-		 \begin{bmatrix}2e^{-2t}+2t-1&1-t-e^{-2t}&-t\\2e^{-2t}+4t-2&2-2t-e^{-2t}&-2t\\2(e^{-2t}-1)&1-e^{-2t}&1\end{bmatrix}
-		 }}}
-		\end{align*}
-		\]
-		</span>		
-					
-		</section>
-	</section>
-			
-	<!-- ################################################### -->
-    <!-- ################################################### -->
-	<section align="left">
-		<h1>Linear Systems L8</h1>
-		<br>
-		<ul>			
-			<li>The matrix exponential</li>			
-			<br>			
-			<li>Examples</li>			
-			<br>	
-			<span style="color: #00FF00"> 			
-			<li>Properties of the matrix exponential</li>			
-			</span>
-		</ul>
-	</section>			
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 8</h2>
+  <ul class="agenda">
+    <li class="current">The matrix exponential</li>
+    <li>Examples</li>
+    <li>Properties of the matrix exponential</li>
+  </ul>
+</section>
 
-	<section>			
-		<section  align="left">						
-				
-			<h2>Properties of the matrix exponential</h2> 
-			<p>Recall that the matrix exponential is given by</p>
-			\[
-			\begin{align*}
-			e^{At}&=I+At+\frac{A^2t^2}{2!}+\frac{A^3t^3}{3!}+\cdots\\
-			&=\sum_{r=0}^\infty \frac{A^rt^r}{r!}
-			\end{align*}
-			\]								
-		
-			<span class="fragment fade-in">	
-			<p>Some important properties of the matrix exponential are:</p>
-			<ol>
-				<li>If $\displaystyle A=HJH^{-1}$ then $\displaystyle e^{A}=e^{HJH^{-1}} = He^{J}H^{-1}$</li>
-				<br>
-				<li class="fragment fade-in">If $\displaystyle A\in\mathbb{R}^{n\times n}$ then $\displaystyle e^{At}\left|_{t=0}\right. = I_n$</li>
-				<br>
-				<li class="fragment fade-in">$\displaystyle e^{At}\mathbf{x}_0$ is the unique solution of $\displaystyle \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t}=A\mathbf{x} : \mathbf{x}(0)=\mathbf{x}_0$</li>
-			</ol>
-			</span>
-		
-			<p class="fragment fade-in" style="color: #00FF00"><b>The last property is of particular interest to us!</b></p>
-		</section>
-	
-		<section align="left">
-	
-			<p>Proof of property 3</p>
-		
-			<p>(a) To show that $\displaystyle e^{At}\mathbf{x}_0$ is a solution note that</p>
-			\[
-			\begin{align*}
-			\frac{\mathrm{d}}{\mathrm{d}t}\left(e^{At}\right) &= \lim_{h\to 0}\frac{e^{A(t+h)}-e^{At}}{h}\\
-			&= \lim_{h\to 0}\frac{e^{At}\left(e^{Ah}-I_n\right)}{h}\\
-			&= e^{At}\lim_{h\to 0}\frac{e^{Ah}-I_n}{h}\\
-			&= e^{At}\lim_{h\to 0}\left(A+\frac{h}{2!}A^2+\cdots\right)\\
-			&= e^{At}A = Ae^{At}
-			\end{align*}
-			\]
-			<p>Thus $\displaystyle \frac{\mathrm{d}\mathbf{x}(t)}{\mathrm{d}t}= \frac{\mathrm{d}}{\mathrm{d}t} \left(e^{At}\mathbf{x}_0\right) 
-			= A\left(e^{At}\mathbf{x}_0\right) = A\mathbf{x}(t)$ as required</p>
-		</section>
-		
-		<section align="left">
-			<p>To prove uniqueness let $\displaystyle \mathbf{y}(t) = e^{-At}\mathbf{x}(t)$ where $\mathbf{x}(t)$ is any 
-			solution of our system.</p>
-			
-			<p>Then</p>
-			\[
-			\begin{align*}
-			\frac{\mathrm{d}\mathbf{y}(t)}{\mathrm{d}t} &= -Ae^{-At}\mathbf{x}(t) + e^{-At}\frac{\mathrm{d}\mathbf{x}(t)}{\mathrm{d}t}\\
-			&= -Ae^{-At}\mathbf{x}(t) + Ae^{-At}\mathbf{x}(t)\\
-			&= \left(-A+A\right)e^{-At}\mathbf{x}(t) = 0
-			\end{align*}
-			\]
-			<p>Thus $\mathbf{y}(t)$ is a constant.</p> 
-			
-			<p>Setting $t=0$ gives $\mathbf{y} = \mathbf{x}_0$ completing the proof. 
-		</section>
-	</section>					
-			
-	<section>
-		<section  align="left">						
-				
-			<h3>Calculating the matrix exponential using Cayley-Hamilton</h3> 
-			<p>Let us consider the matrix from <a href="#/Ex8p2" style="color:white">Example 8.2</a>, that is</p>
-			\[
-			 A = \begin{bmatrix}-2&1&-1\\0&0&-2\\-4&2&0\end{bmatrix}
-			\]
-			<span class="fragment fade-in">
-			<p>	It can be shown that the characteristic polynomial of $A$ is given by</p>
-			\[
-			\chi_A(t) = t^2(t+2) = t^3+2t^2 \qquad(\text{Exercise})
-			\]
-			<p>From which it follows that</p>
-			\[
-			 \chi_A(A) = A^3+2A^2=0\implies A^3=-2A^2
-			\]
-			</span>
-			<p class="fragment fade-in" style="color:#00FF00"><b>This is just CH theorem</b></p>
-		</section>
-	
-		<section  align="left">		
-			<p>Now, since $\displaystyle A^3=-2A^2$ we have that</p>
-			\[
-			 \begin{align*}
-			  A^4 &=-2A^3 = 4A^2,\quad A^5=4A^3=-8A^2,\\
-			  A^6 &=-8A^3=16A^2,\quad A^7=16A^3=-32A^2,...
-			 \end{align*}
-			\]
-			
-			<span class="fragment fade-in">
-			<p>Thus</p>
-			\[
-			\begin{align*}
-			e^{At}&= I_n+At+\frac{A^2t^2}{2!}+\frac{A^3t^3}{3!}+\frac{A^4t^4}{4!}+\frac{A^5t^5}{5!}+\frac{A^6t^6}{6!}+\cdots\\
-			&= I_n+At+\frac{A^2t^2}{2!}+\frac{(-2A^2)t^3}{3!}+\frac{(4A^2)t^4}{4!}+\frac{(-8A^2)t^5}{5!}+\frac{(16A^2)t^6}{6!}+\cdots\\
-			&=I_n+At+A^2\left(\frac{t^2}{2}-\frac{2t^3}{3!}+\frac{4t^4}{4!}-\frac{8t^5}{5!}+\cdots\right)\\
-			&=\color{red}{\boxed{\color{white}{I_n+At+A^2\left(\frac{1}{4}e^{-2t}-\frac{1}{4}+\frac{t}{2}\right)}}}
-			\end{align*}
-			\]
-			</span>			
-		</section>
-		
-		<section  align="left">		
-			<p>Thus</p>
-			\[
-			 e^{At} = I_n+At+A^2\left(\frac{1}{4}e^{-2t}-\frac{1}{4}+\frac{t}{2}\right)
-			\]
-			<p>And since</p>
-			\[
-			 A^2=\begin{bmatrix}8&-4&0\\8&-4&0\\8&-4&0\end{bmatrix}
-			\]
-						
-			<p>We have that</p>
-			\[
-			\begin{align*}
-			 e^{At}&=\begin{bmatrix}1&&\\&1&\\&&1\end{bmatrix}+\begin{bmatrix}-2&1&-1\\0&0&-2\\-4&2&0\end{bmatrix}t+
-			 \left(\frac{1}{4}e^{-2t}-\frac{1}{4}+\frac{t}{2}\right)\begin{bmatrix}8&-4&0\\8&-4&0\\8&-4&0\end{bmatrix}\\
-			 &=\begin{bmatrix}2e^{-2t}+2t-1&1-t-e^{-2t}&-t\\2e^{-2t}+4t-2&2-2t-e^{-2t}&-2t\\2(e^{-2t}-1)&1-e^{-2t}&1\end{bmatrix}
-			\end{align*}
-			\]
-			<p>Which agrees with our calculations in <a href="#/Ex8p2Sol" style="color:white">Example 8.2</a></p>			
-		</section>
-		
-	</section>
-		
-	<section>
-		<h2 style="color:#00FF00">Lecture 8 Review</h2>
-		<br>				
-		<ul>						
-			<li>In this lecture we covered</li>
-			<ul>
-				<li>matrix exponentials</li>
-				<li>properties of the matrix exponential</li>												
-			</ul><br>
-			<li>After this lecture you should</li>
-			<ul>
-				<li>know how to compute the exponential of a matrix</li>						
-				<li>understand the main properties of the matrix exponential</li>
-			</ul><br>					
-		</ul>			
-	</section>
-						
-		</div>
-	</div>
+<!-- ===================================================== Recap and Jordan case (vertical stack) -->
+<section>
+  <section>
+    <h3>The matrix exponential</h3>
+    <p>Recall from last week that if $A$ is diagonalisable, $A=HDH^{-1}$, then</p>
+    \[ e^{At} = H\begin{bmatrix}e^{\lambda_1t}&&&\\&e^{\lambda_2t}&&\\&&\ddots&\\&&&e^{\lambda_nt}\end{bmatrix}H^{-1}, \]
+    <p>where $H$ is invertible and $D = \mathrm{diag}(\lambda_1,\lambda_2,\ldots,\lambda_n)$ holds the eigenvalues of $A$.</p>
+    <p class="fragment accent">What if $A$ is <strong>not</strong> diagonalisable?</p>
+    <aside class="notes">Link to Lecture 7's state-space slide: models such as S4D and Mamba choose a diagonal state matrix precisely so that e^{A Delta} is just the exponentials of the diagonal entries.</aside>
+  </section>
 
-	<script src="dist/reveal.js"></script>
-	<script src="plugin/notes/notes.js"></script>
-	<script src="plugin/markdown/markdown.js"></script>
-	<script src="plugin/highlight/highlight.js"></script>
-	<script>
-		// More info about initialization & config:
-		// - https://revealjs.com/initialization/
-		// - https://revealjs.com/config/
-		Reveal.initialize({
-			hash: true,
-				// Learn about plugins: https://revealjs.com/plugins/
-			plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
-		});
-	</script>
-          <script src="plugin/math/math.js"></script>
-          <script>
-            Reveal.initialize({ plugins:[ RevealMath.KaTeX ] });
-          </script>
+  <section class="dense">
+    <h3>The non-diagonalisable case</h3>
+    <p>Use the Jordan decomposition $A=HJH^{-1}$:</p>
+    \[ \answer{e^{At} = \sum_{r=0}^\infty \frac{A^rt^r}{r!} = H\begin{bmatrix}e^{J_{n_1}(\lambda_1)t}&&&\\&e^{J_{n_2}(\lambda_2)t}&&\\&&\ddots&\\&&&e^{J_{n_k}(\lambda_k)t}\end{bmatrix}H^{-1}} \]
+    <div class="fragment">
+      <p>This follows because $A^r=HJ^rH^{-1}$ and powers of a block-diagonal matrix are taken block by block (Lecture 7):</p>
+      \[ e^{Jt} = \sum_{r=0}^\infty \frac{J^rt^r}{r!} = \begin{bmatrix}\sum_{r} J_{n_1}(\lambda_1)^r\frac{t^r}{r!}&&\\&\ddots&\\&&\sum_{r} J_{n_k}(\lambda_k)^r\frac{t^r}{r!}\end{bmatrix},
+         \qquad e^{J_{n_i}(\lambda_i)t} = \sum_{r=0}^\infty J_{n_i}(\lambda_i)^r\frac{t^r}{r!},\quad i=1,\ldots, k. \]
+    </div>
+    <aside class="notes">Corrected (E9): the index ran "i = 1, ..., n_k"; there are k blocks, so i = 1, ..., k.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Exponential of a Jordan block (vertical stack) -->
+<section>
+  <section>
+    <h3>The exponential of a Jordan block</h3>
+    <p>So if we can exponentiate a Jordan block, we can exponentiate <em>any</em> matrix.</p>
+    <div class="fragment box theorem">
+      <span class="box-title">Key fact</span>
+      <p>If $A$ and $B$ <strong>commute</strong> ($AB=BA$), then $\ e^{At}e^{Bt} = e^{(A+B)t}$.</p>
+    </div>
+    <div class="fragment">
+      <p>As in Lecture 7, write $\ J_{n_i}(\lambda_i) = \lambda_i I_{n_i} +K_{n_i}$, where $K_{n_i}$ has ones directly above the diagonal and zeros elsewhere:</p>
+      \[ K_{n_i} = \begin{bmatrix}0&1&&\\&\ddots&\ddots&\\&&0&1\\&&&0\end{bmatrix}\in\mathbb{R}^{n_i\times n_i} \]
+    </div>
+  </section>
+
+  <section>
+    <h3>The exponential of a Jordan block (ctd)</h3>
+    <p>$\lambda_i I_{n_i}$ commutes with everything, so</p>
+    \[ e^{J_{n_i}(\lambda_i)t} = e^{\left(\lambda_i I_{n_i}+K_{n_i}\right)t} =e^{\lambda_i t}\,e^{K_{n_i} t} \]
+    <div class="fragment">
+      <p>$K_{n_i}$ is <em>nilpotent</em>: $K_{n_i}^{r}=0$ for $r \geq n_i$. So the series stops:</p>
+      \[ e^{K_{n_i} t}=\sum_{r=0}^\infty \frac{t^r}{r!}K_{n_i}^r =\sum_{r=0}^{n_i-1} \frac{t^r}{r!}K_{n_i}^r = I_{n_i}+K_{n_i}t + K_{n_i}^2\frac{t^2}{2!}+\cdots +K_{n_i}^{n_i-1}\frac{t^{n_i-1}}{(n_i-1)!} \]
+    </div>
+    <p class="fragment">Each $K_{n_i}^r$ puts ones on the $r$-th diagonal above the main one (Lecture 7), so the terms fill successive diagonals.</p>
+  </section>
+
+  <section>
+    <h3>The exponential of a Jordan block: the result</h3>
+    <p>Putting this all together:</p>
+    \[ \answer{e^{J_{n_i}(\lambda_i)t} = e^{\lambda_i t}\begin{bmatrix}1&t&\frac{t^2}{2!}&\cdots&\frac{t^{n_i-1}}{(n_i-1)!}\\0&1&t&\ddots&\vdots\\
+       \vdots&&\ddots&\ddots&\frac{t^2}{2!}\\ \vdots&&&1&t\\ 0&\cdots&\cdots&0&1 \end{bmatrix}} \]
+    <p class="fragment">For example, $\ e^{J_2(\lambda)t} = e^{\lambda t}\begin{bmatrix}1&t\\0&1\end{bmatrix}$: the Jordan block brings in the extra factor $t$ (compare critical damping, Lecture 4).</p>
+  </section>
+
+  <!-- NEW: entries figure -->
+  <section>
+    <h3>Seeing the formula: the entries of $e^{J_2(\lambda)t}$</h3>
+    <figure>
+      <img src="figures/svg/LSL8-entries.svg" style="height:300px;width:auto;max-width:100%"
+           alt="Two panels plotting e^(lambda t) and t e^(lambda t) for t from 0 to 8. For lambda = -1 both decay, but the corner entry first rises to about 0.37 at t = 1. For lambda = 0 the diagonal stays at 1 and the corner grows linearly.">
+    </figure>
+    <ul>
+      <li class="fragment">$\lambda&lt;0$: $te^{\lambda t}$ rises at first but $e^{\lambda t}$ wins, so solutions still decay.</li>
+      <li class="fragment">$\lambda=0$: $e^{\lambda t}=1$ but $t$ grows, so a Jordan block makes solutions <strong>unbounded</strong>. This is the continuous-time version of the note in Lecture 7.</li>
+    </ul>
+    <aside class="notes">NEW, optional. The maximum of t e^{-t} is at t = 1, value 1/e, about 0.37.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 8</h2>
+  <ul class="agenda">
+    <li class="done">The matrix exponential</li>
+    <li class="current">Examples</li>
+    <li>Properties of the matrix exponential</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Ex 8.1 (vertical stack) -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 8.1</span>
+      <p>Compute $e^{Jt}$ for</p>
+      \[ J = \begin{bmatrix}1&&&&&\\&-1&&&&\\&&-1&&&\\&&&-2&1&0\\&&&0&-2&1\\&&&0&0&-2\end{bmatrix} = \begin{bmatrix}J_1(1)&&&\\&J_1(-1)&&\\&&J_1(-1)&\\&&&J_3(-2)\end{bmatrix}. \]
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      <p>Block by block: $\ e^{Jt} = \mathrm{diag}\left(e^{J_1(1)t},\ e^{J_1(-1)t},\ e^{J_1(-1)t},\ e^{J_3(-2)t}\right)$, with</p>
+      \[ e^{J_1(1)t}=e^t,\qquad e^{J_1(-1)t}=e^{-t}\qquad\text{(1 by 1 blocks)}. \]
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 8.1 (ctd)</h3>
+    <p>Using the formula for the exponential of a Jordan block:</p>
+    \[ e^{J_3(-2)t} = \begin{bmatrix}e^{-2t}&te^{-2t}&\frac{t^2}{2!}e^{-2t}\\ 0&e^{-2t}&te^{-2t}\\ 0&0&e^{-2t} \end{bmatrix} \]
+    <div class="fragment">
+      <p>So</p>
+      \[ \answer{e^{Jt} = \begin{bmatrix}e^t&0&0&0&0&0\\ 0&e^{-t}&0&0&0&0\\ 0&0&e^{-t}&0&0&0\\ 0&0&0&e^{-2t}&te^{-2t}&\frac{t^2}{2!}e^{-2t}\\ 0&0&0&0&e^{-2t}&te^{-2t}\\ 0&0&0&0&0&e^{-2t} \end{bmatrix}} \]
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== Ex 8.2 (vertical stack) -->
+<section>
+  <section id="Ex8p2">
+    <div class="box example">
+      <span class="box-title">Example 8.2</span>
+      <p>Let $\ A = \begin{bmatrix}-2&1&-1\\0&0&-2\\-4&2&0\end{bmatrix}\ $ with $A=HJH^{-1}$, where</p>
+      \[ H = \begin{bmatrix}1&-1&0\\1&-2&0\\1&0&1\end{bmatrix},\quad H^{-1} = \begin{bmatrix}2&-1&0\\1&-1&0\\-2&1&1\end{bmatrix},\quad J = \begin{bmatrix}-2&0&0\\0&0&1\\0&0&0\end{bmatrix}. \]
+      <p>Compute the matrix exponential of $A$.</p>
+    </div>
+    <p class="fragment">Here $J = J_1(-2)\oplus J_2(0)$.</p>
+  </section>
+
+  <section id="Ex8p2Sol" class="dense">
+    <h3>Example 8.2: solution</h3>
+    \[ e^{Jt} = \begin{bmatrix}e^{-2t}&\\&e^{J_2(0)t}\end{bmatrix} = \begin{bmatrix}e^{-2t}&0&0\\0&1&t\\0&0&1\end{bmatrix} \]
+    <div class="fragment">
+      <p>So</p>
+      \[ \begin{aligned}
+        e^{At} &= He^{Jt}H^{-1} = \begin{bmatrix}1&-1&0\\1&-2&0\\1&0&1\end{bmatrix}\begin{bmatrix}e^{-2t}&0&0\\0&1&t\\0&0&1\end{bmatrix}\begin{bmatrix}2&-1&0\\1&-1&0\\-2&1&1\end{bmatrix} \\
+        &=\begin{bmatrix}1&-1&0\\1&-2&0\\1&0&1\end{bmatrix}\begin{bmatrix}2e^{-2t}&-e^{-2t}&0\\1-2t&t-1&t\\-2&1&1\end{bmatrix}
+        = \answer{\begin{bmatrix}2e^{-2t}+2t-1&1-t-e^{-2t}&-t\\2e^{-2t}+4t-2&2-2t-e^{-2t}&-2t\\2(e^{-2t}-1)&1-e^{-2t}&1\end{bmatrix}}
+      \end{aligned} \]
+    </div>
+    <p class="fragment small">The terms in $t$ come from the block $J_2(0)$: they grow without bound, as in the figure for $\lambda=0$.</p>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: phase portraits -->
+<section>
+  <h3>What a Jordan block does to solutions</h3>
+  <p>Both matrices have the repeated eigenvalue $-1$; only the second has a Jordan block.</p>
+  <figure>
+    <img src="figures/svg/LSL8-phase.svg" style="height:410px;width:auto;max-width:100%"
+         alt="Two phase portraits. Left: for y' = -y every trajectory is a straight line into the origin. Right: for y' = J2(-1) y the trajectories curve and all enter the origin tangent to the horizontal axis, the only eigen-direction.">
+  </figure>
+  <p class="fragment small">Left: every direction is an eigenvector (GM $=2$), so solutions head straight in. Right: GM $=1$; the $te^{-t}$ term bends every solution towards the single eigen-direction.</p>
+  <aside class="notes">NEW, optional. Solutions: left y(t) = e^{-t} y0; right y(t) = e^{-t}(y0 + t (y0_2, 0)). Compare the shear picture in Lecture 3 (Example 3.1).</aside>
+</section>
+
+<!-- ===================================================== Agenda 3 -->
+<section class="agenda-slide">
+  <h2>Lecture 8</h2>
+  <ul class="agenda">
+    <li class="done">The matrix exponential</li>
+    <li class="done">Examples</li>
+    <li class="current">Properties of the matrix exponential</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Properties (vertical stack) -->
+<section>
+  <section>
+    <h3>Properties of the matrix exponential</h3>
+    <p>Recall that $\ e^{At}=I+At+\dfrac{A^2t^2}{2!}+\dfrac{A^3t^3}{3!}+\cdots =\displaystyle\sum_{r=0}^\infty \frac{A^rt^r}{r!}$.</p>
+    <div class="fragment box key">
+      <span class="box-title">Some important properties</span>
+      <ol>
+        <li>If $A=HJH^{-1}$ then $\ e^{A}=e^{HJH^{-1}} = He^{J}H^{-1}$.</li>
+        <li class="fragment">If $A\in\mathbb{R}^{n\times n}$ then $\ e^{At}\big|_{t=0} = I_n$.</li>
+        <li class="fragment">$e^{At}\mathbf{x}_0$ is the <strong>unique</strong> solution of $\ \dfrac{\mathrm{d}\mathbf{x}}{\mathrm{d}t}=A\mathbf{x},\ \mathbf{x}(0)=\mathbf{x}_0$.</li>
+      </ol>
+    </div>
+    <p class="fragment accent">The last property is of particular interest to us!</p>
+  </section>
+
+  <section class="dense">
+    <h3>Proof of property 3: existence</h3>
+    <p>To show that $e^{At}\mathbf{x}_0$ is a solution, differentiate from first principles. Since $A$ commutes with itself, $e^{A(t+h)}=e^{At}e^{Ah}$, so</p>
+    \[ \begin{aligned}
+      \frac{\mathrm{d}}{\mathrm{d}t}\left(e^{At}\right) &= \lim_{h\to 0}\frac{e^{A(t+h)}-e^{At}}{h} = e^{At}\lim_{h\to 0}\frac{e^{Ah}-I_n}{h}\\
+      &= e^{At}\lim_{h\to 0}\left(A+\frac{h}{2!}A^2+\cdots\right) = e^{At}A = Ae^{At}
+    \end{aligned} \]
+    <p class="fragment">Thus $\ \dfrac{\mathrm{d}\mathbf{x}}{\mathrm{d}t}= \dfrac{\mathrm{d}}{\mathrm{d}t} \left(e^{At}\mathbf{x}_0\right) = A\left(e^{At}\mathbf{x}_0\right) = A\mathbf{x}(t)$, as required.</p>
+  </section>
+
+  <section>
+    <h3>Proof of property 3: uniqueness</h3>
+    <p>Let $\mathbf{x}(t)$ be <em>any</em> solution, and set $\ \mathbf{y}(t) = e^{-At}\mathbf{x}(t)$. Then</p>
+    \[ \frac{\mathrm{d}\mathbf{y}}{\mathrm{d}t} = -Ae^{-At}\mathbf{x}(t) + e^{-At}\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = -Ae^{-At}\mathbf{x}(t) + e^{-At}A\mathbf{x}(t) = \mathbf{0}, \]
+    <p>since $e^{-At}$ commutes with $A$. So $\mathbf{y}$ is constant.</p>
+    <div class="fragment">
+      <p>Setting $t=0$ gives $\mathbf{y}=\mathbf{x}_0$. Hence</p>
+      \[ \answer{\mathbf{x}(t) = e^{At}\mathbf{y} = e^{At}\mathbf{x}_0}, \]
+      <p>so every solution is the one we found.</p>
+    </div>
+    <aside class="notes">Added the final line x(t) = e^{At} x_0 (the original stopped at "y = x_0"); it uses e^{At} e^{-At} = I (commuting again).</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Cayley-Hamilton route (vertical stack) -->
+<section>
+  <section>
+    <h3>Calculating the matrix exponential using Cayley–Hamilton</h3>
+    <p>Take the matrix from <a href="#/Ex8p2">Example 8.2</a>, $\ A = \begin{bmatrix}-2&1&-1\\0&0&-2\\-4&2&0\end{bmatrix}$.</p>
+    <div class="fragment">
+      <p>Its characteristic polynomial is (exercise)</p>
+      \[ \chi_A(t) = t^2(t+2) = t^3+2t^2, \]
+      <p>so by Cayley–Hamilton (Lecture 3)</p>
+      \[ \answer{\chi_A(A) = A^3+2A^2=0\implies A^3=-2A^2} \]
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>Cayley–Hamilton route (ctd)</h3>
+    <p>Since $A^3=-2A^2$: $\ A^4 =-2A^3 = 4A^2,\ A^5=-8A^2,\ A^6=16A^2,\ \ldots,\ $ i.e. $\ A^r = (-2)^{r-2}A^2$ for $r\geq2$.</p>
+    <div class="fragment">
+      \[ \begin{aligned}
+        e^{At}&= I_3+At+\frac{A^2t^2}{2!}+\frac{(-2A^2)t^3}{3!}+\frac{(4A^2)t^4}{4!}+\cdots
+        =I_3+At+A^2\left(\frac{t^2}{2!}-\frac{2t^3}{3!}+\frac{4t^4}{4!}-\cdots\right)
+      \end{aligned} \]
+    </div>
+    <div class="fragment">
+      <p>The bracket is $\ \dfrac14\displaystyle\sum_{r\geq2}\frac{(-2t)^r}{r!} = \frac14\left(e^{-2t}-1+2t\right)$, so</p>
+      \[ \answer{e^{At}=I_3+At+A^2\left(\frac{1}{4}e^{-2t}-\frac{1}{4}+\frac{t}{2}\right)} \]
+    </div>
+    <aside class="notes">Added the summation step: (-2)^{r-2} t^r / r! = (1/4)(-2t)^r / r!, and the full exponential series minus its first two terms 1 + (-2t) gives e^{-2t} - 1 + 2t.</aside>
+  </section>
+
+  <section class="dense">
+    <h3>Cayley–Hamilton route (ctd)</h3>
+    <p>With $\ A^2=\begin{bmatrix}8&-4&0\\8&-4&0\\8&-4&0\end{bmatrix}$:</p>
+    \[ \begin{aligned}
+      e^{At}&=\begin{bmatrix}1&0&0\\0&1&0\\0&0&1\end{bmatrix}+\begin{bmatrix}-2&1&-1\\0&0&-2\\-4&2&0\end{bmatrix}t+ \left(\frac{1}{4}e^{-2t}-\frac{1}{4}+\frac{t}{2}\right)\begin{bmatrix}8&-4&0\\8&-4&0\\8&-4&0\end{bmatrix}\\
+      &=\begin{bmatrix}2e^{-2t}+2t-1&1-t-e^{-2t}&-t\\2e^{-2t}+4t-2&2-2t-e^{-2t}&-2t\\2(e^{-2t}-1)&1-e^{-2t}&1\end{bmatrix}
+    \end{aligned} \]
+    <p class="fragment accent">This agrees with <a href="#/Ex8p2Sol">Example 8.2</a>, without needing $H$ or $J$.</p>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: quick check -->
+<section class="dense">
+  <div class="box check">
+    <span class="box-title">Quick check (3 minutes)</span>
+    <p>(a) Write down $e^{Jt}$ for $\ J=J_1(1)\oplus J_2(-3)$.</p>
+    <p>(b) $N=\begin{bmatrix}0&2\\0&0\end{bmatrix}$ satisfies $N^2=0$. What is $e^{Nt}$?</p>
+    <p>(c) True or false: $e^{(A+B)t}=e^{At}e^{Bt}$ for all square matrices $A$, $B$ of the same size.</p>
+  </div>
+  <div class="fragment">
+    <p><strong>Answers.</strong> (a) $\begin{bmatrix}e^{t}&0&0\\0&e^{-3t}&te^{-3t}\\0&0&e^{-3t}\end{bmatrix}$.
+    (b) The series stops: $e^{Nt}=I_2+Nt=\begin{bmatrix}1&2t\\0&1\end{bmatrix}$.
+    (c) <strong>False</strong> in general: it needs $AB=BA$ (e.g. $A=\begin{bmatrix}0&1\\0&0\end{bmatrix}$, $B=A^T$ fails).</p>
+  </div>
+  <aside class="notes">(c) With A = [[0,1],[0,0]], B = A^T: e^{(A+B)t} = [[cosh t, sinh t],[sinh t, cosh t]], but e^{At}e^{Bt} = [[1+t^2, t],[t, 1]].</aside>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes</h3>
+  <div class="cols even" style="align-items:start">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Exponentiating a Jordan block entry by entry: $e^{J_2(\lambda)t}$ has corner $te^{\lambda t}$, not $e^{t}$.</li>
+        <li>Using $e^{(A+B)t}=e^{At}e^{Bt}$ when $A$ and $B$ do not commute.</li>
+        <li>Forgetting the $1/r!$ factors: the $(1,3)$ entry of $e^{J_3(\lambda)t}$ is $\frac{t^2}{2}e^{\lambda t}$, not $t^2e^{\lambda t}$.</li>
+        <li>In the Cayley–Hamilton route, using $\chi_A(t)$ with the wrong sign or forgetting $I$: $A^3+2A^2=0$, not $A^3+2A^2=I$.</li>
+      </ul>
+    </div>
+    <div class="box check">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>At $t=0$ your answer must be $I$ (Ex 8.2: check it!).</li>
+        <li>$\frac{\mathrm{d}}{\mathrm{d}t}e^{At}\big|_{t=0}=A$.</li>
+        <li>Two methods (Jordan form and Cayley–Hamilton) should agree.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 8 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>matrix exponentials</li>
+        <li>properties of the matrix exponential</li>
+      </ul>
+    </li>
+    <li>After this lecture you should
+      <ul>
+        <li>know how to compute the exponential of a matrix</li>
+        <li>understand the main properties of the matrix exponential</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 4, Q2, Q3 and Q5</p>
+  <aside class="notes">Review unchanged (word for word).</aside>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]   // named colour: MathJax reads '#' as a parameter and splits options on commas
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
 </html>
-
-
-

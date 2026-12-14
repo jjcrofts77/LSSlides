@@ -1,359 +1,336 @@
 <!DOCTYPE html>
-<html>
+<!--
+  Restyled Lecture 12 (systems of inhomogeneous ODEs), December 2026, pilot format.
+  New teaching material is marked NEW; every NEW slide is optional and can be skipped (handbook content unchanged).
+  Original backed up; also in Dropbox version history.
+  Also fixes: v3 CSS with v4 JS, Reveal.initialize twice, KaTeX ("latest", CDN), \color{white} boxes,
+  absolutely positioned screenshots (BasicLTs.png, SeenB4.png replaced by typeset maths and underbraces).
+
+  Corrections (please check):
+    1. Convolution theorem: stated for two VECTOR functions f, g with product f-bar g-bar, which does not make sense
+       for vectors and is then used with a MATRIX g. Now stated as L[ int_0^t G(t - tau) f(tau) dtau ] = G-bar(s) f-bar(s)
+       for a matrix function G and vector function f (order matters).
+    2. "Here g(t) = e^{At}" now G(t) = e^{At} (a matrix).
+  All maths in the deck was checked with sympy: no other errors found (Exercise 12.1, H J H^{-1} = A, e^{At},
+  the solution of Ex 12.1).
+  NEW: "what the formula says" with a fading-memory figure; Laplace history slide; Ex 12.1 figure (forced vs
+  unforced); quick check (no PS7 matrices); common mistakes.
+  Figure script: ../scripts/makefigs_lsl12.py
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Linear Systems, Lecture 12: Inhomogeneous systems of ODEs</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ls-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<section>
-		<h1>Linear Systems</h1>
-		<h2>Lecture 12</h2>
-		<p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-		<p style="color: #00FF00">Nottingham Trent University</p>
-    </section>
-	<!-- ################################################### -->
-    <!-- ################################################### -->
-	<section align="left">
-		<h1>Linear Systems L12</h1>
-		<br>
-		<ul>
-			<span style="color: #00FF00"> 
-			<li>Solving systems of inhomogeneous ODEs</li>
-			</span>
-			<br>
-			<li>Examples</li>			
-		</ul>
-	</section>				
-			
-											
-	<section>
-		<section  align="left">					
-			<h2>Systems of inhomogeneous ODEs</h2>					
-					
-			<p>First let us remind ourselves how to solve a single inhomogeneous ODE of the form:</p>					
+<section class="title-slide">
+  <h1>Linear Systems</h1>
+  <p class="module-code">MATH30451</p>
+  <p class="lecture">Lecture 12: Inhomogeneous systems of ODEs</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">The NEW slides (what the formula says, history, Ex 12.1 figure, quick check, common mistakes) are optional.</aside>
+</section>
 
-			\[
-			\frac{\mathrm{d}x}{\mathrm{d}t} = ax+f(t):\quad x(0)=x_0
-			\]
-			
-			
-			<span class="fragment fade-in">
-			<p>Rearranging we get</p>
-			\[
-			 \frac{\mathrm{d}x}{\mathrm{d}t} -ax = f(t)
-			\]
-			</span>
-			<span class="fragment fade-in">
-			<p>Which upon multiplying by the <em>integrating factor</em> $\displaystyle e^{-at}$ becomes</p>
-			\[
-			\begin{align*}
-			e^{-at}\frac{\mathrm{d}x}{\mathrm{d}t}-ae^{-at}x= e^{-at}f(t)\quad &\implies \quad\frac{\mathrm{d}}{\mathrm{d}t}\left\{ e^{-at}x(t)\right\} = e^{-at}f(t)\\
-			&\implies\quad e^{-at}x(t)=x_0+\int_0^t e^{-a\tau}f(\tau)\mathrm{d}\tau
-			\end{align*}
-			\]
-			</span>
-		</section>
-		<section  align="left">		
-		<p>Finally we solve for $x$ to obtain</p>
-		\[
-		\color{red}{\boxed{\color{white}{
-		 x(t)=x_0e^{at}+\int_0^t e^{a(t-\tau)}f(\tau)\mathrm{d}\tau
-		 }}}
-		\]
-		
-		<span class="fragment fade-in">
-		<h3>Exercise 12.1</h3>
-		<p>Using the above formula, show that the equation</p>
-		
-		\[
-		\frac{\mathrm{d}x}{\mathrm{d}t} = 3x+e^{-2t}:\quad x(0)=2
-		\]
-		
-		<p>has solution </p>
-		\[
-		x(t) = \frac{11}{5}e^{3t}-\frac{1}{5}e^{-2t}
-		\]
-			
-		</span>
-		</section>
-	</section>
-			
-	<section>
-		<section  align="left">										
-		<p>Let us now consider a system of the form</p>
-		\[
-		\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}+\mathbf{f}(t): \quad \mathbf{x}(0)=\mathbf{x}_0
-		\]
-		
-		<span class="fragment fade-in">
-		<p>Applying Laplace transforms we obtain</p>
-		\[
-		s\bar{\mathbf{x}}(s)-\mathbf{x}_0 = A\bar{\mathbf{x}}(s) +\bar{\mathbf{f}}(s)		
-		\]
-		<p>Which rearranges to give</p>		
-		\[
-		 \begin{align*}
-		  \bar{\mathbf{x}}(s)&= (sI_n-A)^{-1}\left[\mathbf{x}_0+\bar{\mathbf{f}}(s)\right]\\
-		  &=(sI_n-A)^{-1}\mathbf{x}_0+(sI_n-A)^{-1}\bar{\mathbf{f}}(s)
-		 \end{align*}
-		\]
-		
-		<img style="margin:0px;padding:0px;position:absolute;top:200px;left:700px"				
-				height="150"					
-				src="figures/BasicLTs.png">
-		</span>					
-		<img style="margin:0px;padding:0px;position:absolute;top:425px;left:280px"				
-				height="100"					
-				src="figures/SeenB4.png" class="fragment fade-in">
-		</section>
-		<section  align="left">											
-			<p>From Lecture 7 we know that</p>
-			\[
-			 \mathcal{L}^{-1}\left[(sI_n-A)^{-1}\mathbf{x}_0\right] = \mathcal{L}^{-1}\left[(sI_n-A)^{-1}\right]\mathbf{x}_0 = e^{At}\mathbf{x}_0
-			\]
-			
-			<span class="fragment fade-in">
-			<p>In order to compute </p>
-			\[
-			 \mathcal{L}^{-1}\left[(sI_n-A)^{-1}\bar{\mathbf{f}}(s)\right]
-			\]
-			
-			<p>We need to use the so-called <em>convolution theorem</em> which states that</p>
-			\[
-			\color{red}{\boxed{\color{white}{
-			 \mathcal{L}\left[\int_0^t\mathbf{f}(\tau)\mathbf{g}(t-\tau)\mathrm{d}\tau\right] = \bar{\mathbf{f}}(s)\bar{\mathbf{g}}(s)
-			 }}}
-			\]
-			<p>Here</p>
-			<ul>
-				<li>$\displaystyle \bar{\mathbf{f}}(s), \bar{\mathbf{g}}(s)$ denote the Laplace transforms of the functions $\displaystyle \mathbf{f}(t), \mathbf{g}(t)$</li>
-				<li>And the integral
-				\[
-				\int_0^t\mathbf{f}(\tau)\mathbf{g}(t-\tau)\mathrm{d}\tau
-				\]
-				is a <em>convolution integral</em>
-				</li>
-			</ul>
-			</span>			
-			
-		</section>
-		
-		<section  align="left">									
-		<p>Setting</p>
-		\[
-		 \bar{\mathbf{g}}(s)=(sI_n-A)^{-1}
-		\]
-		<p>And using the fact that </p>
-		\[
-		 \mathcal{L}^{-1}\left[(sI_n-A)^{-1}\right] = e^{At}
-		\]
-		<p>We can use the convolution theorem to obtain</p>
-		\[
-		\begin{align*}
-		 \mathcal{L}^{-1}\left[\bar{\mathbf{g}}(s)\bar{\mathbf{f}}(s)\right]&=\mathcal{L}^{-1}\left[(sI_n-A)^{-1}\bar{\mathbf{f}}(s)\right]\\
-		 &= \int_0^te^{A(t-\tau)}\mathbf{f}(\tau)\mathrm{d}\tau
-		\end{align*}
-		\]
-		
-		<p>Here $\displaystyle g(t)=e^{At}$</p>
-		
-		<p class="fragment fade-in">We can use the above to solve our system of ODEs...</p>
-		</section>
-		
-		<section  align="left">									
-		<p>Applying inverse Laplace transforms to</p>
-		\[
-		 \bar{\mathbf{x}}(s) = (sI_n-A)^{-1}\mathbf{x}_0+(sI_n-A)^{-1}\bar{\mathbf{f}}(s)
-		\]
-		<p>We obtain</p>
-		\[
-		\begin{align*}
-		\mathbf{x}(t)&=\mathcal{L}^{-1}\left[(sI_n-A)^{-1}\mathbf{x}_0\right]+\mathcal{L}^{-1}\left[(sI_n-A)^{-1}\bar{\mathbf{f}}(s)\right]\\
-		&=\mathcal{L}^{-1}\left[(sI_n-A)^{-1}\right]\mathbf{x}_0+\mathcal{L}^{-1}\left[(sI_n-A)^{-1}\bar{\mathbf{f}}(s)\right]\\
-		&= \color{red}{\boxed{\color{white}{e^{At}\mathbf{x}_0 + \int_0^te^{A(t-\tau)}\mathbf{f}(\tau)\mathrm{d}\tau}}}
-		\end{align*}
-		\]
-		
-		<span class="fragment fade-in">
-		<h3>Note</h3>
-		<p>The above solution can also be written as</p>
-		\[
-		e^{At}\mathbf{x}_0 + \int_0^te^{A\tau}\mathbf{f}(t-\tau)\mathrm{d}\tau
-		\]
-		</span>
-		
-		</section>
-	</section>
-			
-	<!-- ################################################### -->
-    <!-- ################################################### -->
-	<section align="left">
-		<h1>Linear Systems L12</h1>
-		<br>
-		<ul>
-			
-			<li>Solving systems of inhomogeneous ODEs</li>			
-			<br>
-			<span style="color: #00FF00"> 
-			<li>Examples</li>			
-			</span>
-		</ul>
-	</section>				
-			
-	<section>
-		<section  align="left">									
-		
-		<h3>Example 12.1</h3> 
-		<p>The matrix</p>
-		\[
-		 A=\begin{bmatrix}-2&1&0\\0&-1&1\\1&-1&0\end{bmatrix}=HJH^{-1}
-		\]
-		<p>Where</p>
-		\[
-		J=\begin{bmatrix}-1&1&0\\0&-1&1\\0&0&-1\end{bmatrix}\quad H=\begin{bmatrix}1&0&1\\1&1&1\\0&1&1\end{bmatrix}\quad 
-		H^{-1}=\begin{bmatrix}0&1&-1\\-1&1&0\\1&-1&1\end{bmatrix}
-		\]
-		<p>Compute the matrix exponential and use it to determine the solution of </p>
-		\[
-		\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}+\mathbf{b}e^{-t}:\quad \mathbf{x}(0)=\begin{bmatrix}1&0&0\end{bmatrix}^T
-		\]
-		<p>Where</p>
-		\[
-		 \mathbf{b} = \begin{bmatrix}0&0&1\end{bmatrix}^T
-		\]
-		</section>
-		
-		<section  align="left">									
-		<h3>Solution</h3>
-		<p>Recall</p>
-		\[
-		e^{At}=He^{Jt}H^{-1} \quad\text{and}\quad e^{Jt}=\begin{bmatrix}1&t&\frac{t^2}{2}\\0&1&t\\0&0&1\end{bmatrix}e^{-t}
-		\]
-		
-		<span class="fragment fade-in">
-		<p>So that</p>
-		\[
-		 \begin{align*}
-		 e^{At}&=H \begin{bmatrix}1&t&\frac{t^2}{2}\\0&1&t\\0&0&1\end{bmatrix}\begin{bmatrix}0&1&-1\\-1&1&0\\1&-1&1\end{bmatrix}e^{-t}\\
-		 &=\begin{bmatrix}1&0&1\\1&1&1\\0&1&1\end{bmatrix}\begin{bmatrix}\frac{t^2}{2}-t&1+t-\frac{t^2}{2}&\frac{t^2}{2}-1\\
-		 t-1&1-t&t\\1&-1&1\end{bmatrix}e^{-t}\\
-		 &=\color{red}{\boxed{\color{white}{\begin{bmatrix}\frac{t^2}{2}-t+1&t-\frac{t^2}{2}&\frac{t^2}{2}\\\frac{t^2}{2}&1-\frac{t^2}{2}&\frac{t^2}{2}+t\\t&-t&1+t\end{bmatrix}e^{-t}}}}
-		 \end{align*}
-		\]
-		</span>
-		</section>
-		
-		<section  align="left">											
-		<p>Thus</p>
-		\[
-		 e^{At}\mathbf{x}_0 = e^{-t}\begin{bmatrix}\frac{t^2}{2}-t+1&t-\frac{t^2}{2}&\frac{t^2}{2}\\\frac{t^2}{2}&1-\frac{t^2}{2}&\frac{t^2}{2}+t\\t&-t&1+t\end{bmatrix}
-		 \begin{bmatrix}1\\0\\0\end{bmatrix} =\color{red}{\boxed{\color{white}{ \begin{bmatrix}\frac{t^2}{2}-t+1\\\frac{t^2}{2}\\t\end{bmatrix}e^{-t}}}}
-		\]
-		
-		<span class="fragment fade-in">
-		<p>And</p>
-		\[
-		 e^{A\tau}\mathbf{f}(t-\tau) = e^{-\tau}\begin{bmatrix}\frac{\tau^2}{2}-\tau+1&\tau-\frac{\tau^2}{2}&\frac{\tau^2}{2}\\\frac{\tau^2}{2}&1-\frac{\tau^2}{2}&\frac{\tau^2}{2}+\tau\\\tau&-\tau&1+\tau\end{bmatrix}
-		 \begin{bmatrix}0\\0\\e^{-(t-\tau)}\end{bmatrix} = \color{#00FF00}{\boxed{\color{white}{\begin{bmatrix}\frac{\tau^2}{2}\\\frac{\tau^2}{2}+\tau\\1+\tau\end{bmatrix}e^{-t}}}}
-		\]
-		</span>
-		
-		<span class="fragment fade-in">
-		<p>It follows that</p>
-		\[
-		\begin{align*}
-		\mathbf{x}(t) &=e^{At}\mathbf{x}_0+\int_0^te^{A\tau}\mathbf{f}(t-\tau)\mathrm{d}\tau\\&= \begin{bmatrix}\frac{t^2}{2}-t+1\\\frac{t^2}{2}\\t\end{bmatrix}e^{-t} + \int_0^t\begin{bmatrix}\frac{\tau^2}{2}\\\frac{\tau^2}{2}+\tau\\1+\tau\end{bmatrix}e^{-t} \mathrm{d}\tau
-		\end{align*}
-		\]
-		</section>
-		
-		<section  align="left">											
-		<p>Thus we need to compute the integral</p>
-		\[
-		\int_0^t\begin{bmatrix}\frac{\tau^2}{2}\\\frac{\tau^2}{2}+\tau\\1+\tau\end{bmatrix}e^{-t} \mathrm{d}\tau
-		\]
-		
-		<span class="fragment fade-in">
-		<p>For vector (or matrix) functions we perform integration component-wise</p>
-		
-		<p>Noting that $\displaystyle e^{-t}$ does not depend on the integration variable $\tau$ we can write</p>
-		\[
-		 \int_0^t\begin{bmatrix}\frac{\tau^2}{2}\\\frac{\tau^2}{2}+\tau\\1+\tau\end{bmatrix}e^{-t} \mathrm{d}\tau = 
-		 e^{-t}\left.\begin{bmatrix}\frac{\tau^3}{6}\\\frac{\tau^3}{6}+\frac{\tau^2}{2}\\\tau+\frac{\tau^2}{2}\end{bmatrix}\right|_0^t=\color{#00FF00}{\boxed{\color{white}{
-		 e^{-t}\begin{bmatrix}\frac{t^3}{6}\\\frac{t^3}{6}+\frac{t^2}{2}\\t+\frac{t^2}{2}\end{bmatrix}}}}
-		\]
-		</span>
-		
-		<span class="fragment fade-in">
-		<p>And so</p>
-		\[
-		 \mathbf{x}(t) = \begin{bmatrix}\frac{t^2}{2}-t+1\\\frac{t^2}{2}\\t\end{bmatrix}e^{-t}+\begin{bmatrix}\frac{t^3}{6}\\\frac{t^3}{6}+\frac{t^2}{2}\\t+\frac{t^2}{2}\end{bmatrix}e^{-t} = 
-		 \color{red}{\boxed{\color{white}{
-		 \begin{bmatrix}\frac{t^3}{6}+\frac{t^2}{2}-t+1\\\frac{t^3}{6}+t^2\\2t+\frac{t^2}{2}\end{bmatrix}e^{-t}}}}
-		\]
-		</span>
-		</section>
-	</section>
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 12</h2>
+  <ul class="agenda">
+    <li class="current">Solving systems of inhomogeneous ODEs</li>
+    <li>Examples</li>
+  </ul>
+</section>
 
-	<section>
-		<h2 style="color:#00FF00">Lecture 12 Review</h2>
-		<br>				
-		<ul>						
-			<li>In this lecture we covered</li>
-					<ul>
-						<li>solving systems of inhomogeneous ODEs</li>													
-						<li>examples</li>
-					</ul><br>
-					<li>After this lecture you should</li>
-					<ul>
-						<li>recall how to solve simple 1D inhomogeneous ODEs</li>												
-						<li>be able to derive similar results for systems using Laplace transforms</li>												
-					</ul><br>					
-		</ul>			
-	</section>
-						
-		</div>
-	</div>
+<!-- ===================================================== 1D case (vertical stack) -->
+<section>
+  <section>
+    <h3>Systems of inhomogeneous ODEs</h3>
+    <p>First, recall how to solve a single inhomogeneous ODE</p>
+    \[ \frac{\mathrm{d}x}{\mathrm{d}t} = ax+f(t),\qquad x(0)=x_0. \]
+    <div class="fragment">
+      <p>Rearranging, $\ \dfrac{\mathrm{d}x}{\mathrm{d}t} -ax = f(t)$. Multiply by the <em>integrating factor</em> $e^{-at}$:</p>
+      \[ \begin{aligned}
+        e^{-at}\frac{\mathrm{d}x}{\mathrm{d}t}-ae^{-at}x= e^{-at}f(t)\quad &\implies \quad\frac{\mathrm{d}}{\mathrm{d}t}\left\{ e^{-at}x(t)\right\} = e^{-at}f(t)\\
+        &\implies\quad e^{-at}x(t)=x_0+\int_0^t e^{-a\tau}f(\tau)\,\mathrm{d}\tau.
+      \end{aligned} \]
+    </div>
+  </section>
 
-	<script src="dist/reveal.js"></script>
-	<script src="plugin/notes/notes.js"></script>
-	<script src="plugin/markdown/markdown.js"></script>
-	<script src="plugin/highlight/highlight.js"></script>
-	<script>
-		// More info about initialization & config:
-		// - https://revealjs.com/initialization/
-		// - https://revealjs.com/config/
-		Reveal.initialize({
-			hash: true,
-				// Learn about plugins: https://revealjs.com/plugins/
-			plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
-		});
-	</script>
-          <script src="plugin/math/math.js"></script>
-          <script>
-            Reveal.initialize({ plugins:[ RevealMath.KaTeX ] });
-          </script>
+  <section>
+    <p>Finally, solve for $x$:</p>
+    \[ \answer{x(t)=x_0e^{at}+\int_0^t e^{a(t-\tau)}f(\tau)\,\mathrm{d}\tau} \]
+    <div class="fragment box example">
+      <span class="box-title">Exercise 12.1</span>
+      <p>Use the formula to show that</p>
+      \[ \frac{\mathrm{d}x}{\mathrm{d}t} = 3x+e^{-2t},\qquad x(0)=2 \]
+      <p>has solution $\ x(t) = \dfrac{11}{5}e^{3t}-\dfrac{1}{5}e^{-2t}$.</p>
+    </div>
+    <aside class="notes">Checked with sympy. The integral is int_0^t e^{3(t - tau)} e^{-2 tau} dtau = (e^{3t} - e^{-2t})/5.</aside>
+  </section>
+
+  <!-- NEW: what the formula says -->
+  <section class="dense">
+    <h3>What the formula says</h3>
+    <div class="cols" style="grid-template-columns:minmax(0,0.9fr) minmax(0,1.5fr);align-items:center">
+      <div>
+        <p>$x(t)$ has two parts:</p>
+        <ul>
+          <li>$x_0e^{at}$: the start, which fades away if $a&lt;0$;</li>
+          <li class="fragment">$\displaystyle\int_0^t e^{a(t-\tau)}f(\tau)\,\mathrm{d}\tau$: every past input $f(\tau)$, weighted by how long ago it happened.</li>
+        </ul>
+        <p class="fragment">With $a&lt;0$ the system has a <strong>fading memory</strong>: an input long ago (large $t-\tau$) is multiplied by a tiny $e^{a(t-\tau)}$.</p>
+      </div>
+      <figure>
+        <img src="figures/svg/LSL12-memory.svg" style="height:470px;width:auto;max-width:100%;max-height:none"
+             alt="Three stacked plots against tau from 0 to t. Top: an input f with a large early bump and a smaller late bump. Middle: the weight e to the a times t minus tau, tiny at tau = 0 and rising to 1 at tau = t. Bottom: their product, in which the early bump has almost vanished and the late bump survives; the shaded area under it is the forced part of x(t).">
+      </figure>
+    </div>
+    <aside class="notes">NEW, optional. Figure uses a = -0.7. The early input is bigger but has almost no effect at time t; the later, smaller one dominates. Same picture for systems, with e^{A(t - tau)} in place of e^{a(t - tau)}.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Systems (vertical stack) -->
+<section>
+  <section>
+    <h3>Systems: take Laplace transforms</h3>
+    <p>Now consider the system</p>
+    \[ \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}+\mathbf{f}(t),\qquad \mathbf{x}(0)=\mathbf{x}_0. \]
+    <div class="fragment">
+      <p>Since $\ \mathcal{L}\!\left[\dfrac{\mathrm{d}\mathbf{x}}{\mathrm{d}t}\right]=s\bar{\mathbf{x}}(s)-\mathbf{x}_0,\ \ \mathcal{L}[A\mathbf{x}]=A\bar{\mathbf{x}}(s)\ $ and $\ \mathcal{L}[\mathbf{f}(t)]=\bar{\mathbf{f}}(s)$,</p>
+      \[ s\bar{\mathbf{x}}(s)-\mathbf{x}_0 = A\bar{\mathbf{x}}(s) +\bar{\mathbf{f}}(s), \]
+      <p>which rearranges to</p>
+      \[ \bar{\mathbf{x}}(s)= (sI_n-A)^{-1}\left[\mathbf{x}_0+\bar{\mathbf{f}}(s)\right] =\underbrace{(sI_n-A)^{-1}\mathbf{x}_0}_{\text{seen before (Lecture 7)}}+\underbrace{(sI_n-A)^{-1}\bar{\mathbf{f}}(s)}_{\text{but what about this one?}} \]
+    </div>
+    <aside class="notes">The underbraces replace the SeenB4.png screenshot, and the list of transforms replaces BasicLTs.png. Laplace transforms are taught in Year 2.</aside>
+  </section>
+
+  <section>
+    <h3>The convolution theorem</h3>
+    <p>From Lecture 7, $\ \mathcal{L}^{-1}\left[(sI_n-A)^{-1}\mathbf{x}_0\right] = \mathcal{L}^{-1}\left[(sI_n-A)^{-1}\right]\mathbf{x}_0 = e^{At}\mathbf{x}_0$.</p>
+    <div class="fragment">
+      <p>For $\mathcal{L}^{-1}\left[(sI_n-A)^{-1}\bar{\mathbf{f}}(s)\right]$ we need the <em>convolution theorem</em>: for a matrix function $G(t)$ and a vector function $\mathbf{f}(t)$,</p>
+      \[ \answer{\mathcal{L}\left[\int_0^tG(t-\tau)\,\mathbf{f}(\tau)\,\mathrm{d}\tau\right] = \bar{G}(s)\,\bar{\mathbf{f}}(s)} \]
+      <ul>
+        <li>$\bar{G}(s)$ and $\bar{\mathbf{f}}(s)$ are the Laplace transforms of $G(t)$ and $\mathbf{f}(t)$ (entry by entry).</li>
+        <li>$\displaystyle\int_0^tG(t-\tau)\,\mathbf{f}(\tau)\,\mathrm{d}\tau$ is a <em>convolution integral</em>.</li>
+        <li>Keep the order: $G$ is a matrix, so $\bar G\bar{\mathbf{f}}$, not $\bar{\mathbf{f}}\bar G$.</li>
+      </ul>
+    </div>
+    <aside class="notes">Corrected: the original stated the theorem for two vector functions f, g with product f-bar g-bar (not defined for two column vectors) and then used it with a matrix g = e^{At}. The scalar theorem applies entry by entry, which gives the matrix-vector version shown.</aside>
+  </section>
+
+  <section>
+    <h3>Applying the convolution theorem</h3>
+    <p>Set $\ \bar{G}(s)=(sI_n-A)^{-1}$, so that $G(t)=\mathcal{L}^{-1}\left[(sI_n-A)^{-1}\right] = e^{At}$. Then</p>
+    \[ \mathcal{L}^{-1}\left[(sI_n-A)^{-1}\bar{\mathbf{f}}(s)\right] =\mathcal{L}^{-1}\left[\bar{G}(s)\bar{\mathbf{f}}(s)\right] = \int_0^te^{A(t-\tau)}\mathbf{f}(\tau)\,\mathrm{d}\tau. \]
+    <p class="fragment">We can now solve our system of ODEs.</p>
+  </section>
+
+  <section>
+    <h3>The solution</h3>
+    <p>Applying inverse Laplace transforms to $\ \bar{\mathbf{x}}(s) = (sI_n-A)^{-1}\mathbf{x}_0+(sI_n-A)^{-1}\bar{\mathbf{f}}(s)$:</p>
+    \[ \begin{aligned}
+      \mathbf{x}(t)&=\mathcal{L}^{-1}\left[(sI_n-A)^{-1}\right]\mathbf{x}_0+\mathcal{L}^{-1}\left[(sI_n-A)^{-1}\bar{\mathbf{f}}(s)\right]\\
+      &= \answer{e^{At}\mathbf{x}_0 + \int_0^te^{A(t-\tau)}\mathbf{f}(\tau)\,\mathrm{d}\tau}
+    \end{aligned} \]
+    <div class="fragment box key">
+      <span class="box-title">Note</span>
+      <p>This is the 1D formula with $a$ replaced by $A$. Substituting $\tau\to t-\tau$, it can also be written $\ \displaystyle e^{At}\mathbf{x}_0 + \int_0^te^{A\tau}\mathbf{f}(t-\tau)\,\mathrm{d}\tau$.</p>
+    </div>
+    <aside class="notes">Looking ahead: in control (Lecture 15 onwards) f = B u(t), and the integral is how an input u steers the state. The AI "state-space models" on the Lecture 7 slide compute their outputs with exactly this convolution, with kernel C e^{At} B.</aside>
+  </section>
+
+  <!-- NEW: history -->
+  <section class="dense">
+    <h3>Who was Laplace?</h3>
+    <div class="cols" style="grid-template-columns:200px minmax(0,1fr);align-items:start">
+      <figure>
+        <img src="figures/Laplace_Feytaud.jpg" style="max-height:230px;margin:0" alt="Painted portrait of Pierre-Simon Laplace, an older man with white hair, wearing a dark embroidered coat with a gold-lined cloak, a lace cravat and medals.">
+        <figcaption class="small muted">Pierre-Simon Laplace (1749–1827)<br><span style="font-size:0.75em">Portrait by Sophie Feytaud, 1842</span></figcaption>
+      </figure>
+      <ul class="timeline">
+        <li><b>1749</b> Born in Beaumont-en-Auge, Normandy, on 23 March.</li>
+        <li><b>c.&nbsp;1765</b> Studies theology at Caen University, where he discovers mathematics.</li>
+        <li><b>c.&nbsp;1768</b> Arrives in Paris aged 19 with a letter to d'Alembert, who finds him a post teaching mathematics at the École Militaire.</li>
+        <li><b>1773</b> Elected to the Académie des Sciences.</li>
+        <li><b>1785</b> Examines, and passes, a 16-year-old Napoleon Bonaparte.</li>
+        <li><b>1799</b> Napoleon makes him Minister of the Interior, then removes him after six weeks. First volumes of <em>Mécanique céleste</em>.</li>
+        <li><b>1812</b> <em>Théorie analytique des probabilités</em>, whose first book is on generating functions.</li>
+        <li><b>1827</b> Dies in Paris on 5 March.</li>
+      </ul>
+    </div>
+    <p class="small">Napoleon said Laplace "brought the spirit of the infinitely small into the government". Generating functions are the ancestors of the transforms in this module: the $z$-transform (the intermission before Lecture 14) is one.</p>
+    <p class="small muted">Find out more:
+      <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Laplace/" target="_blank" rel="noopener">MacTutor: Laplace</a> ·
+      <a href="https://en.wikipedia.org/wiki/Laplace_transform#History" target="_blank" rel="noopener">Wikipedia: history of the Laplace transform</a></p>
+    <aside class="notes">Optional slide. Checked against MacTutor, December 2026: birth and death dates and places; Caen University at 16 (theology); arrival in Paris aged 19 with a letter from Le Canu to d'Alembert (MacTutor gives the age, not the year, hence "c. 1768"); professor at the École Militaire; adjoint of the Académie 31 March 1773; examined Napoleon in 1785; Minister of the Interior for six weeks in 1799 and the "infinitely small" quote (from Napoleon's memoirs); Mécanique céleste vols 1-2 in 1799; Théorie analytique 1812, first book on generating functions. MacTutor does not discuss the transform itself; its bibliography cites Deakin, "The ascendancy of the Laplace transform and how it came about". The transform's modern use in ODEs came much later (Heaviside's operational calculus, then Doetsch in the 1930s). Portrait: Wikimedia Commons "Pierre-Simon Laplace.jpg", Sophie Feytaud, 1842 (posthumous), PD-Art.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 12</h2>
+  <ul class="agenda">
+    <li class="done">Solving systems of inhomogeneous ODEs</li>
+    <li class="current">Examples</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Ex 12.1 (vertical stack) -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 12.1</span>
+      <p>The matrix $\ A=\begin{bmatrix}-2&1&0\\0&-1&1\\1&-1&0\end{bmatrix}=HJH^{-1}$, where</p>
+      \[ J=\begin{bmatrix}-1&1&0\\0&-1&1\\0&0&-1\end{bmatrix},\quad H=\begin{bmatrix}1&0&1\\1&1&1\\0&1&1\end{bmatrix},\quad H^{-1}=\begin{bmatrix}0&1&-1\\-1&1&0\\1&-1&1\end{bmatrix}. \]
+      <p>Compute the matrix exponential and use it to solve</p>
+      \[ \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}+\mathbf{b}e^{-t},\qquad \mathbf{x}(0)=\begin{bmatrix}1&0&0\end{bmatrix}^T,\qquad \mathbf{b} = \begin{bmatrix}0&0&1\end{bmatrix}^T. \]
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>Example 12.1: the matrix exponential</h3>
+    <p>Recall $\ e^{At}=He^{Jt}H^{-1}$ and $\ e^{Jt}=\begin{bmatrix}1&t&\frac{t^2}{2}\\0&1&t\\0&0&1\end{bmatrix}e^{-t}$ (Lecture 8). So</p>
+    <div class="fragment">
+      \[ \begin{aligned}
+        e^{At}&=H \begin{bmatrix}1&t&\frac{t^2}{2}\\0&1&t\\0&0&1\end{bmatrix}\begin{bmatrix}0&1&-1\\-1&1&0\\1&-1&1\end{bmatrix}e^{-t}
+        =\begin{bmatrix}1&0&1\\1&1&1\\0&1&1\end{bmatrix}\begin{bmatrix}\frac{t^2}{2}-t&1+t-\frac{t^2}{2}&\frac{t^2}{2}-1\\ t-1&1-t&t\\1&-1&1\end{bmatrix}e^{-t}\\
+        &=\answer{\begin{bmatrix}\frac{t^2}{2}-t+1&t-\frac{t^2}{2}&\frac{t^2}{2}\\\frac{t^2}{2}&1-\frac{t^2}{2}&\frac{t^2}{2}+t\\t&-t&1+t\end{bmatrix}e^{-t}}
+      \end{aligned} \]
+    </div>
+    <p class="fragment small">Check: at $t=0$ this is $I_3$.</p>
+  </section>
+
+  <section class="dense">
+    <h3>Example 12.1: the two parts</h3>
+    \[ e^{At}\mathbf{x}_0 = \text{column 1 of } e^{At} =\answer{\begin{bmatrix}\frac{t^2}{2}-t+1\\\frac{t^2}{2}\\t\end{bmatrix}e^{-t}} \]
+    <div class="fragment">
+      <p>With $\mathbf{f}(t)=\mathbf{b}e^{-t}$, only column 3 of $e^{A\tau}$ survives:</p>
+      \[ e^{A\tau}\mathbf{f}(t-\tau) = e^{-\tau}\begin{bmatrix}\frac{\tau^2}{2}\\\frac{\tau^2}{2}+\tau\\1+\tau\end{bmatrix}e^{-(t-\tau)} = \answer{\begin{bmatrix}\frac{\tau^2}{2}\\\frac{\tau^2}{2}+\tau\\1+\tau\end{bmatrix}e^{-t}} \]
+    </div>
+    <div class="fragment">
+      <p>So</p>
+      \[ \mathbf{x}(t) =e^{At}\mathbf{x}_0+\int_0^te^{A\tau}\mathbf{f}(t-\tau)\,\mathrm{d}\tau = \begin{bmatrix}\frac{t^2}{2}-t+1\\\frac{t^2}{2}\\t\end{bmatrix}e^{-t} + \int_0^t\begin{bmatrix}\frac{\tau^2}{2}\\\frac{\tau^2}{2}+\tau\\1+\tau\end{bmatrix}e^{-t}\, \mathrm{d}\tau. \]
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>Example 12.1: the integral</h3>
+    <p>Integrate component by component. $e^{-t}$ does not depend on the integration variable $\tau$, so</p>
+    \[ \int_0^t\begin{bmatrix}\frac{\tau^2}{2}\\\frac{\tau^2}{2}+\tau\\1+\tau\end{bmatrix}e^{-t} \,\mathrm{d}\tau = e^{-t}\left[\begin{matrix}\frac{\tau^3}{6}\\\frac{\tau^3}{6}+\frac{\tau^2}{2}\\\tau+\frac{\tau^2}{2}\end{matrix}\right]_0^t= e^{-t}\begin{bmatrix}\frac{t^3}{6}\\\frac{t^3}{6}+\frac{t^2}{2}\\t+\frac{t^2}{2}\end{bmatrix}. \]
+    <div class="fragment">
+      <p>And so</p>
+      \[ \mathbf{x}(t) = \begin{bmatrix}\frac{t^2}{2}-t+1\\\frac{t^2}{2}\\t\end{bmatrix}e^{-t}+\begin{bmatrix}\frac{t^3}{6}\\\frac{t^3}{6}+\frac{t^2}{2}\\t+\frac{t^2}{2}\end{bmatrix}e^{-t} = \answer{\begin{bmatrix}\frac{t^3}{6}+\frac{t^2}{2}-t+1\\\frac{t^3}{6}+t^2\\2t+\frac{t^2}{2}\end{bmatrix}e^{-t}} \]
+    </div>
+    <p class="fragment small">Check: $\mathbf{x}(0)=(1,0,0)^T$. ✓</p>
+    <aside class="notes">Checked with sympy, by computing e^{At} directly and doing the convolution integral.</aside>
+  </section>
+
+  <!-- NEW: figure -->
+  <section>
+    <h3>Example 12.1: what the forcing does</h3>
+    <figure>
+      <img src="figures/svg/LSL12-ex1.svg" style="height:360px;width:auto;max-width:100%"
+           alt="The three components of x(t) for t from 0 to 12, solid with forcing and dashed without. With forcing the second and third components rise to humps of about 0.7 and 0.9 before decaying; without forcing all stay below about 0.4. Everything decays to zero by t = 10.">
+    </figure>
+    <p class="fragment">The forcing $\mathbf{b}e^{-t}$ pushes the solution much higher, but it dies away itself, and every eigenvalue of $A$ is $-1$. So the solution still tends to $\mathbf{0}$: the $t^3e^{-t}$ terms grow at first but $e^{-t}$ wins.</p>
+    <aside class="notes">NEW, optional figure. Solid: x(t); dashed: e^{At} x_0 only.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: quick check -->
+<section class="dense">
+  <div class="box check">
+    <span class="box-title">Quick check (4 minutes)</span>
+    <p>(a) Use the 1D formula to solve $\ \dfrac{\mathrm{d}x}{\mathrm{d}t}=-x+1,\ \ x(0)=0$.</p>
+    <p>(b) For $\ \dfrac{\mathrm{d}\mathbf{x}}{\mathrm{d}t}=A\mathbf{x}+\mathbf{f}$ with constant $\mathbf{f}$, the solution settles to a constant $\mathbf{x}_\infty$ when every eigenvalue of $A$ has negative real part. Find $\mathbf{x}_\infty$ for $\ A=\begin{bmatrix}-1&1\\0&-2\end{bmatrix},\ \mathbf{f}=\begin{bmatrix}0\\2\end{bmatrix}$.</p>
+    <p>(c) True or false: the integral term in the solution depends on $\mathbf{x}_0$.</p>
+  </div>
+  <div class="fragment">
+    <p><strong>Answers.</strong> (a) $x(t)=\int_0^te^{-(t-\tau)}\,\mathrm{d}\tau=1-e^{-t}$.
+    (b) At equilibrium $\mathbf{0}=A\mathbf{x}_\infty+\mathbf{f}$, so $\mathbf{x}_\infty=-A^{-1}\mathbf{f}=\begin{bmatrix}1\\1\end{bmatrix}$. (Check: $A\begin{bmatrix}1\\1\end{bmatrix}=\begin{bmatrix}0\\-2\end{bmatrix}$.)
+    (c) False: $\mathbf{x}_0$ appears only in $e^{At}\mathbf{x}_0$.</p>
+  </div>
+  <aside class="notes">Checked with sympy. None of these is on Problem Sheet 7.</aside>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes</h3>
+  <div class="cols even" style="align-items:start">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Writing $e^{A(t-\tau)}$ but integrating with respect to $t$ instead of $\tau$.</li>
+        <li>Taking $e^{-t}$ inside the integral as if it depended on $\tau$ (or the reverse).</li>
+        <li>Multiplying in the wrong order: $\mathbf{f}\,e^{At}$ is not defined; it is $e^{At}\mathbf{f}$.</li>
+        <li>Forgetting the $e^{At}\mathbf{x}_0$ term, or adding $\mathbf{x}_0$ instead.</li>
+      </ul>
+    </div>
+    <div class="box check">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>$e^{At}$ at $t=0$ must be $I_n$.</li>
+        <li>$\mathbf{x}(0)$ must equal $\mathbf{x}_0$ (the integral vanishes at $t=0$).</li>
+        <li>Differentiate your answer: does it satisfy $\dot{\mathbf{x}}=A\mathbf{x}+\mathbf{f}$?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 12 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>solving systems of inhomogeneous ODEs</li>
+        <li>examples</li>
+      </ul>
+    </li>
+    <li>After this lecture you should
+      <ul>
+        <li>recall how to solve simple 1D inhomogeneous ODEs</li>
+        <li>be able to derive similar results for systems using Laplace transforms</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 7, Q5–Q6</p>
+  <aside class="notes">Review unchanged (word for word).</aside>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]   // named colour: MathJax reads '#' as a parameter and splits options on commas
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
 </html>
-

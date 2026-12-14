@@ -1,357 +1,338 @@
 <!DOCTYPE html>
-<html>
+<!--
+  Restyled Lecture 20 (system and transfer functions), December 2026, pilot format.
+  New teaching material is marked NEW; every NEW slide is optional and can be skipped (handbook content unchanged).
+  Original backed up; also in Dropbox version history.
+  Also fixes: v3 CSS with v4 JS, Reveal.initialize twice, KaTeX ("latest", CDN), \color{white} boxes, <font> tags.
+
+  Corrections (agent-notes E20): Ex 20.1, the (3,2) entry of sI_3 - A is 2, not -2, and the first cofactor is
+  (s+1)(s+7)+2, not -2 (final answers were already right); Ex 20.2 referred to "Example 39.1", now 20.1;
+  the rearranged first equation now ends "= 0". Typo: "ouptut".
+  Notation: z[.] for the z-transform is now \mathcal{Z}[.], as in Lecture 14.
+  Clarification: Ex 20.2 needs x_0 = 0 (the z-transform of x_{k+1} is z xbar - z x_0); now stated.
+  The review says "continuous systems" although Ex 20.2 is discrete: review kept word for word (learning outcomes
+  are fixed); flagged in agent-notes.
+  Sympy-checked: sI - A, its adjugate and determinant, G(s), partial fractions and y(t) for Ex 20.1; Ex 20.2 against
+  direct iteration for k = 0..5; controllability rank 2 (so the cancelled pole s = 1 is an uncontrollable mode);
+  quick-check answers.
+  NEW: the big picture (block diagram); Ex 20.1 output figure; "what cancelled?" (hidden mode) with figure;
+  quick check (no PS9 matrices); common mistakes. Laplace history is in Lecture 12 (referenced, not repeated).
+  Figure script: ../scripts/makefigs_lsl20.py
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Linear Systems, Lecture 20: System and transfer functions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ls-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<section>
-		<h1>Linear Systems</h1>
-		<h2>Lecture 20</h2>
-		<p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-		<p style="color: #00FF00">Nottingham Trent University</p>
-    </section>
-	  <!-- ################################################### -->
-      <!-- ################################################### -->
-	<section align="left">
-		<h1>Linear Systems L20</h1>
-		<br>
-		<ul>
-			<span style="color: #00FF00"> 
-			<li>System and transfer functions</li>
-			</span>
-			<br>
-			<li>Examples</li>			
-		</ul>
-	</section>				
-			
-											
-	<section>
-		<section  align="left">					
-			<h2>System and transfer functions</h2>					
-					
-			<p>Consider an input-output system of the form</p>					
-						
-			\[
-			\begin{align*}
-			\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t}&=A\mathbf{x}+B\mathbf{u}\\
-			\mathbf{y}&=C\mathbf{x}
-			\end{align*}
-			\]
-			<p>Then assuming $\mathbf{x}(0)=\mathbf{0}$ we can take Laplace transforms to obtain</p>			
-			\[
-			 \begin{align*}
-			s\bar{\mathbf{x}}&=A\bar{\mathbf{x}}+B\bar{\mathbf{u}}\\
-			\bar{\mathbf{y}}&=C\bar{\mathbf{x}}
-			\end{align*}
-			\]
-			<p>Rearranging the first equation as $\displaystyle (sI_n-A)\bar{\mathbf{x}}+B(-\bar{\mathbf{u}})$ we can write</p>
-			\[
-			 \begin{bmatrix}sI_n-A&B\\-C&0\end{bmatrix}\begin{bmatrix}\bar{\mathbf{x}}\\-\bar{\mathbf{u}}\end{bmatrix} = \begin{bmatrix}\mathbf{0}\\-\bar{\mathbf{y}}\end{bmatrix}
-			\]
-		</section>
-		
-		<section  align="left">		
-		<p>Thus by transforming the original system we have a system of linear equations to solve for the state vector $\mathbf{x}$ and output $\mathbf{y}$
-		 (after inverting the LT!)</p>
-		\[
-			 \begin{bmatrix}sI_n-A&B\\-C&0\end{bmatrix}\begin{bmatrix}\bar{\mathbf{x}}\\-\bar{\mathbf{u}}\end{bmatrix} = \begin{bmatrix}\mathbf{0}\\-\bar{\mathbf{y}}\end{bmatrix}
-		\]
-		<p>We call the matrix</p>
-		\[
-		\color{red}{\boxed{\color{white}{
-		P(s) = \begin{bmatrix}sI_n-A&B\\-C&0\end{bmatrix}
-		}}}
-		\]
-		<p>the <em>state-space system matrix</em></p>
-		<span class="fragment fade-in">
-		<p>It follows that</p>
-		\[
-		\bar{\mathbf{x}} = (sI_n-A)^{-1}B\bar{\mathbf{u}}\qquad\text{and}\qquad \bar{\mathbf{y}} =C(sI_n-A)^{-1}B\bar{\mathbf{u}}
-		\]
-		</span>
-		</section>
-		
-		<section  align="left">		
-		<p>The function </p>
-		\[
-		\color{red}{\boxed{\color{white}{
-			 G(s) = C(sI_n-A)^{-1}B
-			 }}}
-		\]
-		<p>is called the <em>transfer function</em></p>
-		
-		<span class="fragment fade-in">
-		<p>Knowledge of the transfer function enables us to determine the output $\mathbf{y}$ from the equation</p>
-		\[
-		\color{red}{\boxed{\color{white}{
-		\begin{align*}
-			 \bar{\mathbf{y}} &= C(sI_n-A)^{-1}B\bar{\mathbf{u}}\\ &= G(s)\bar{\mathbf{u}}
-			 \end{align*}
-			 }}}
-		\]
-		<p>That is, if we know the Laplace transform of the input $\mathbf{u}(t)$ then we can compute the output $\mathbf{y}(t)$</p>
-		</span>
-		
-		<p class="fragment fade-in">Hopefully an example or two should help...</p>
-		</section>
-	</section>
-	
-	
-		  <!-- ################################################### -->
-      <!-- ################################################### -->
-	<section align="left">
-		<h1>Linear Systems L20</h1>
-		<br>
-		<ul>
-			<li>System and transfer functions</li>
-			
-			<br>
-					<span style="color: #00FF00"> 
-			<li>Examples</li>			
-			</span>
-		</ul>
-	</section>	
-	
-			
-	<section>
-		<section  align="left">										
-		<h3>Example 20.1</h3>
-		<font size="5">
-		<p>Derive the state-space system matrix and transfer function of the following system</p>
-		\[
-		\begin{align*}
-		\frac{\mathrm{d}}{\mathrm{d}t}\begin{bmatrix}x^{(1)}\\x^{(2)}\\x^{(3)}\end{bmatrix} &=\begin{bmatrix}6&-2&-5\\-1&-1&1\\8&-2&-7\end{bmatrix}\begin{bmatrix}x^{(1)}\\x^{(2)}\\x^{(3)}\end{bmatrix}
-		+\begin{bmatrix}2\\0\\3\end{bmatrix}u\\
-		y&= \begin{bmatrix}1&-2&0\end{bmatrix}\begin{bmatrix}x^{(1)}\\x^{(2)}\\x^{(3)}\end{bmatrix}
-		\end{align*}
-		\]
-		<p>Additionally, use the transfer function to determine the output $y(t)$ for an input of $\displaystyle u(t)=2e^{-3t}$</p>
-		
-		<h3>Solution</h3>
-		<span class="fragment fade-in">
-		\[
-		P(s) = \begin{bmatrix}sI_n-A&B\\-C&0\end{bmatrix} = 
-		\color{red}{\boxed{\color{white}{
-		\begin{bmatrix}s-6&2&5&|&2\\1&s+1&-1&|&0\\-8&2&s+7&|&3\\-&-&-&|&-\\-1&2&0&|&0\end{bmatrix}}}}
-		\]
-		</span>
-					</font>
-		</section>
-		<section  align="left">	
-		<font size="5">		
-			<p>To compute </p>
-			\[
-			 G(s) = C(sI_3-A)^{-1}B
-			\]
-			<p>we need to invert $\displaystyle sI_3-A$</p>
-			
-			<span class="fragment fade-in">
-			<p>Co-factor expansion gives</p>
-			\[
-			\begin{align*}
-			 \begin{bmatrix}s-6&2&5\\1&s+1&-1\\-8&-2&s+7\end{bmatrix}^{-1} &= \frac{1}{\Delta}\begin{bmatrix}(s+1)(s+7)-2&*&-2-5(s+1)\\-(s+7-8)&*&-(6-s-5)\\*&*&*\end{bmatrix}\\
-			 &=\frac{1}{\Delta}\begin{bmatrix}s^2+8s+9&*&-5s-7\\1-s&*&s-1\\*&*&*\end{bmatrix}
-			 \end{align*}
-			\]
-			</span>
-			
-			<span class="fragment fade-in">
-			<p>Where</p>
-			\[
-			\begin{align*}
-			\Delta = \begin{vmatrix}s-6&2&5\\1&s+1&-1\\-8&2&s+7\end{vmatrix} &= (s-6)\begin{vmatrix}s+1&-1\\2&s+7\end{vmatrix}
-			-2\begin{vmatrix}1&-1\\-8&s+7\end{vmatrix}+5\begin{vmatrix}1&s+1\\-8&2\end{vmatrix}\\
-			&= \color{red}{\boxed{\color{white}{s^3+2s^2-s-2 = (s+2)(s+1)(s-1)}}}
-			\end{align*}
-			\]
-			</span>
-			</font>
-		</section>
-		
-		<section  align="left">									
-		<p>Thus</p>
-		\[
-		\begin{align*}
-		 G(s) &= \frac{1}{(s+2)(s+1)(s-1)}\begin{bmatrix}1&-2&0\end{bmatrix}\begin{bmatrix}s^2+8s+9&*&-5s-7\\1-s&*&s-1\\*&*&*\end{bmatrix}\begin{bmatrix}2\\0\\3\end{bmatrix}\\
-		 &=\frac{1}{(s+2)(s+1)(s-1)}\begin{bmatrix}1&-2&0\end{bmatrix}\begin{bmatrix}2s^2+s-3\\s-1\\*\end{bmatrix}\\
-		 &=\frac{2s^2-s-1}{(s+2)(s+1)(s-1)} = \color{red}{\boxed{\color{white}{\frac{2s+1}{(s+2)(s+1)}}}}
-		 \end{align*}
-		\]
-		
-		<span class="fragment fade-in">
-		<p>To determine the ouptut $y(t)$ we must solve</p>
-		\[
-		 \bar{y} = G(s)\bar{u}
-		\]
-		<p>Or upon noting that $\displaystyle \mathcal{L}\left[2e^{-3t}\right] = \frac{2}{s+3}$</p>
-		\[
-		 \bar{y} = \frac{2s+1}{(s+2)(s+1)}\cdot\frac{2}{(s+3)} = \frac{4s+2}{(s+1)(s+2)(s+3)}
-		\]
-		</span>
-		</section>
-		
-		<section  align="left">									
-		<p>We can rewrite using partial fractions (exercise) as</p>
-		\[
-		\begin{align*}
-		\bar{y} &= \frac{4s+2}{(s+1)(s+2)(s+3)}\\
-		&=\frac{-1}{s+1}+\frac{6}{s+2}-\frac{5}{s+3}
-		\end{align*}
-		\]
-		
-		<span class="fragment fade-in">
-		<p>Inverting we obtain</p>
-		\[
-		\color{red}{\boxed{\color{white}{
-		 y(t) = -e^{-t}+6e^{-2t}-5e^{-3t}
-		 }}}
-		\]
-		</span>
-		<br>
-		<span  class="fragment fade-in">
-		<p>Here we have used the fact that </p>
-		\[
-		\mathcal{L}\left[ae^{bt}\right] = \frac{a}{s-b}\qquad \text{or}\qquad \mathcal{L}^{-1}\left[\frac{a}{s-b}\right]=ae^{bt}
-		\]
-		</span>
-		</section>
-	</section>
-			
-			
-	<section>
-		<section  align="left">									
-		
-		<h3>Example 20.2</h3> 		
-		<p>Suppose we have the discrete time system</p>
-		\[
-		 \begin{align*}
-		 \mathbf{x}_{k+1}&=A\mathbf{x}_k+Bu_k\\
-		 y_k&=C\mathbf{x}_k
-		 \end{align*}
-		\]
-		<p>with</p>
-		\[
-		A=\begin{bmatrix}6&-2&-5\\-1&-1&1\\8&-2&-7\end{bmatrix} \qquad B=\begin{bmatrix}2\\0\\3\end{bmatrix} \qquad C=\begin{bmatrix}1&-2&0\end{bmatrix}
-		\]
-		<p>as in the previous example</p>
-		
-		<p>Derive the state-space system matrix and transfer function for this system and use them to determine the output $y_k$ for input $\displaystyle u_k=2(-3)^k$</p>
-						
-		</section>
-		
-		<section  align="left">									
-		<h3>Solution</h3>		
-		<p>As in the continuous case</p>
-		\[
-		P(z) =  \begin{bmatrix}zI_n-A&B\\-C&0\end{bmatrix} = 
-		\color{red}{\boxed{\color{white}{
-		\begin{bmatrix}z-6&2&5&|&2\\1&z+1&-1&|&0\\-8&2&z+7&|&3\\-&-&-&|&-\\-1&2&0&|&0\end{bmatrix}}}}
-		\]
-		
-		<span class="fragment fade-in">
-		<p>The transfer function takes the same form as that in Example 39.1:</p>
-		\[
-		\color{red}{\boxed{\color{white}{
-		G(z) = \frac{2z+1}{(z+1)(z+2)}
-		}}}
-		\]
-		</span>
-		
-		<span class="fragment fade-in">
-		<p>Thus to find $y_k$ we should solve</p>
-		\[
-		\bar{y} = G(z)\bar{u}
-		\]
-		<p>and invert the result</p>
-		</span>
-		</section>
-		<section  align="left">	
-		<p>Recalling</p>
-		\[
-		z\left[b(a)^k\right]  = \frac{bz}{z-a}\quad \implies \quad z\left[2(-3)^k\right]  = \frac{2z}{z+3}
-		\]		
-		
-		<span class="fragment fade-in">
-		<p>So that</p>
-		\[
-		\begin{align*}
-		\bar{y} = \frac{2z+1}{(z+1)(z+2)}\cdot\frac{2z}{z+3} &=\frac{z(4z+2)}{(z+1)(z+2)(z+3)}\\
-		&=z\left[\frac{-1}{z+1}+\frac{6}{z+2}-\frac{5}{z+3}\right] = \frac{-z}{z+1}+\frac{6z}{z+2}-\frac{5z}{z+3}
-		\end{align*}
-		\]
-		<p>(again leaving partial fractions as an exercise)</p>
-		</span>
-		
-		<span class="fragment fade-in">
-		<p>Inverting gives the solution</p>
-		\[
-		\color{red}{\boxed{\color{white}{
-		 y_k = -(-1)^k+6(-2)^k-5(-3)^k
-		 }}}
-		\]
-		</span>
-		</section>
-	</section>
-	
-	<section>
-		<h2 style="color:#00FF00">Lecture 20 Review</h2>
-		<br>				
-		<ul>						
-			<li>In this lecture we covered</li>
-					<ul>
-						<li>system and transfer functions for continuous systems</li>													
-						<li>examples (cts systems)</li>
-					</ul><br>
-					<li>After this lecture you should </li>
-					<ul>
-						<li>be able to construct system matrices and transfer functions</li>												
-						<li>know how to use properties of the Laplace transform to solve controllability problems via the transfer function</li>												
-					</ul><br>					
-		</ul>			
-	</section>
-						
-		</div>
-	</div>
+<section class="title-slide">
+  <h1>Linear Systems</h1>
+  <p class="module-code">MATH30451</p>
+  <p class="lecture">Lecture 20: System and transfer functions</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">The NEW slides (big picture, output figure, what cancelled?, quick check, common mistakes) are optional.</aside>
+</section>
 
-	<script src="dist/reveal.js"></script>
-	<script src="plugin/notes/notes.js"></script>
-	<script src="plugin/markdown/markdown.js"></script>
-	<script src="plugin/highlight/highlight.js"></script>
-	<script>
-		// More info about initialization & config:
-		// - https://revealjs.com/initialization/
-		// - https://revealjs.com/config/
-		Reveal.initialize({
-			hash: true,
-				// Learn about plugins: https://revealjs.com/plugins/
-			plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
-		});
-	</script>
-          <script src="plugin/math/math.js"></script>
-          <script>
-            Reveal.initialize({ plugins:[ RevealMath.KaTeX ] });
-          </script>
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 20</h2>
+  <ul class="agenda">
+    <li class="current">System and transfer functions</li>
+    <li>Examples</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Theory (vertical stack) -->
+<section>
+  <section>
+    <h3>System and transfer functions</h3>
+    <p>Consider an input&ndash;output system of the form</p>
+    \[ \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t}=A\mathbf{x}+B\mathbf{u},\qquad \mathbf{y}=C\mathbf{x} \]
+    <div class="fragment">
+      <p>Assuming $\mathbf{x}(0)=\mathbf{0}$, take Laplace transforms (Lecture 12):</p>
+      \[ s\bar{\mathbf{x}}=A\bar{\mathbf{x}}+B\bar{\mathbf{u}},\qquad \bar{\mathbf{y}}=C\bar{\mathbf{x}} \]
+    </div>
+    <div class="fragment">
+      <p>Rearranging the first equation as $(sI_n-A)\bar{\mathbf{x}}+B(-\bar{\mathbf{u}})=\mathbf{0}$ we can write</p>
+      \[ \begin{bmatrix}sI_n-A&amp;B\\-C&amp;0\end{bmatrix}\begin{bmatrix}\bar{\mathbf{x}}\\-\bar{\mathbf{u}}\end{bmatrix} = \begin{bmatrix}\mathbf{0}\\-\bar{\mathbf{y}}\end{bmatrix} \]
+    </div>
+  </section>
+
+  <section>
+    <p>Transforming has turned the ODEs into a system of <em>linear equations</em> for $\bar{\mathbf{x}}$ and $\bar{\mathbf{y}}$ (then invert the Laplace transform).</p>
+    <div class="box definition">
+      <span class="box-title">Definition: state-space system matrix</span>
+      \[ P(s) = \begin{bmatrix}sI_n-A&amp;B\\-C&amp;0\end{bmatrix} \]
+    </div>
+    <div class="fragment">
+      <p>It follows that</p>
+      \[ \bar{\mathbf{x}} = (sI_n-A)^{-1}B\bar{\mathbf{u}}\qquad\text{and}\qquad \bar{\mathbf{y}} =C(sI_n-A)^{-1}B\bar{\mathbf{u}} \]
+    </div>
+  </section>
+
+  <section>
+    <div class="box definition">
+      <span class="box-title">Definition: transfer function</span>
+      \[ G(s) = C(sI_n-A)^{-1}B \]
+    </div>
+    <div class="fragment">
+      <p>Knowledge of the transfer function gives the output directly:</p>
+      \[ \answer{\bar{\mathbf{y}} = C(sI_n-A)^{-1}B\,\bar{\mathbf{u}} = G(s)\,\bar{\mathbf{u}}} \]
+      <p>That is, if we know the Laplace transform of the input $\mathbf{u}(t)$ we can compute the output $\mathbf{y}(t)$.</p>
+    </div>
+    <p class="fragment">Hopefully an example or two will help&hellip;</p>
+  </section>
+
+  <section>
+    <h3>The big picture</h3>
+    <figure>
+      <img src="figures/svg/LSL20-block.svg" alt="Block diagram: in the time domain the input u(t) passes through the state-space system to give y(t); after the Laplace transform with zero initial state the input u-bar(s) is simply multiplied by G(s) = C(sI-A)^{-1}B to give y-bar(s)." style="height:300px;width:auto;max-width:100%">
+    </figure>
+    <ul>
+      <li>In time the system <em>convolves</em> the input with a memory kernel (Lecture 12); in $s$ it just <em>multiplies</em> by $G(s)$.</li>
+      <li>$G(s)$ is a single rational function: the system as seen from outside, input in, output out.</li>
+    </ul>
+    <p class="small muted">The Laplace transform and Laplace himself: see Lecture 12.</p>
+    <aside class="notes">Optional. Convolution theorem from Lecture 12: y(t) = integral of g(t - tau) u(tau), with g = inverse Laplace transform of G (the impulse response).</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 20</h2>
+  <ul class="agenda">
+    <li class="done">System and transfer functions</li>
+    <li class="current">Examples</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Example 20.1 (vertical stack) -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 20.1</span>
+      <p>Derive the state-space system matrix and transfer function of the system</p>
+      \[ \frac{\mathrm{d}}{\mathrm{d}t}\begin{bmatrix}x^{(1)}\\x^{(2)}\\x^{(3)}\end{bmatrix} =\begin{bmatrix}6&amp;-2&amp;-5\\-1&amp;-1&amp;1\\8&amp;-2&amp;-7\end{bmatrix}\begin{bmatrix}x^{(1)}\\x^{(2)}\\x^{(3)}\end{bmatrix} +\begin{bmatrix}2\\0\\3\end{bmatrix}u,\qquad
+      y= \begin{bmatrix}1&amp;-2&amp;0\end{bmatrix}\begin{bmatrix}x^{(1)}\\x^{(2)}\\x^{(3)}\end{bmatrix} \]
+      <p>Use the transfer function to find the output $y(t)$ for the input $u(t)=2e^{-3t}$ (with $\mathbf{x}(0)=\mathbf{0}$).</p>
+    </div>
+    <div class="fragment">
+      <p class="solution-label">Solution</p>
+      \[ P(s) = \begin{bmatrix}sI_3-A&amp;B\\-C&amp;0\end{bmatrix} =
+      \answer{\left[\begin{array}{ccc|c}s-6&amp;2&amp;5&amp;2\\1&amp;s+1&amp;-1&amp;0\\-8&amp;2&amp;s+7&amp;3\\\hline -1&amp;2&amp;0&amp;0\end{array}\right]} \]
+    </div>
+  </section>
+
+  <section class="denser">
+    <p>To compute $G(s) = C(sI_3-A)^{-1}B$ we need to invert $sI_3-A$.</p>
+    <div class="fragment">
+      <p>Cofactor expansion gives (we only need the entries that meet $C$ and $B$; the rest are $*$)</p>
+      \[ \begin{bmatrix}s-6&amp;2&amp;5\\1&amp;s+1&amp;-1\\-8&amp;2&amp;s+7\end{bmatrix}^{-1} = \frac{1}{\Delta}\begin{bmatrix}(s+1)(s+7)+2&amp;*&amp;-2-5(s+1)\\-(s+7-8)&amp;*&amp;-(6-s-5)\\*&amp;*&amp;*\end{bmatrix}
+      =\frac{1}{\Delta}\begin{bmatrix}s^2+8s+9&amp;*&amp;-5s-7\\1-s&amp;*&amp;s-1\\*&amp;*&amp;*\end{bmatrix} \]
+    </div>
+    <div class="fragment">
+      <p>where</p>
+      \[ \begin{aligned}
+      \Delta = \begin{vmatrix}s-6&amp;2&amp;5\\1&amp;s+1&amp;-1\\-8&amp;2&amp;s+7\end{vmatrix} &amp;= (s-6)\begin{vmatrix}s+1&amp;-1\\2&amp;s+7\end{vmatrix}
+      -2\begin{vmatrix}1&amp;-1\\-8&amp;s+7\end{vmatrix}+5\begin{vmatrix}1&amp;s+1\\-8&amp;2\end{vmatrix}\\
+      &amp;= \answer{s^3+2s^2-s-2 = (s+2)(s+1)(s-1)}
+      \end{aligned} \]
+    </div>
+    <aside class="notes">Corrected: the original showed the (3,2) entry as -2 and the first cofactor as (s+1)(s+7)-2. Both are +2; the final answers were already right.</aside>
+  </section>
+
+  <section>
+    <p>Thus</p>
+    \[ \begin{aligned}
+    G(s) &amp;= \frac{1}{(s+2)(s+1)(s-1)}\begin{bmatrix}1&amp;-2&amp;0\end{bmatrix}\begin{bmatrix}s^2+8s+9&amp;*&amp;-5s-7\\1-s&amp;*&amp;s-1\\*&amp;*&amp;*\end{bmatrix}\begin{bmatrix}2\\0\\3\end{bmatrix}\\
+    &amp;=\frac{1}{(s+2)(s+1)(s-1)}\begin{bmatrix}1&amp;-2&amp;0\end{bmatrix}\begin{bmatrix}2s^2+s-3\\s-1\\*\end{bmatrix}\\
+    &amp;=\frac{2s^2-s-1}{(s+2)(s+1)(s-1)} = \frac{(2s+1)(s-1)}{(s+2)(s+1)(s-1)} = \answer{\frac{2s+1}{(s+2)(s+1)}}
+    \end{aligned} \]
+    <div class="fragment">
+      <p>To find the output $y(t)$ we solve $\bar{y} = G(s)\bar{u}$. Since $\mathcal{L}\left[2e^{-3t}\right] = \dfrac{2}{s+3}$,</p>
+      \[ \bar{y} = \frac{2s+1}{(s+2)(s+1)}\cdot\frac{2}{s+3} = \frac{4s+2}{(s+1)(s+2)(s+3)} \]
+    </div>
+  </section>
+
+  <section>
+    <div class="cols" style="grid-template-columns:1fr 1.25fr;align-items:start">
+      <div>
+        <p>Partial fractions (exercise):</p>
+        \[ \bar{y} = \frac{4s+2}{(s+1)(s+2)(s+3)} =\frac{-1}{s+1}+\frac{6}{s+2}-\frac{5}{s+3} \]
+        <div class="fragment">
+          <p>Inverting, using $\mathcal{L}^{-1}\left[\dfrac{a}{s-b}\right]=ae^{bt}$:</p>
+          \[ \answer{y(t) = -e^{-t}+6e^{-2t}-5e^{-3t}} \]
+          <p class="small muted">Check: $y(0)=0$, as it must be when $\mathbf{x}(0)=\mathbf{0}$.</p>
+        </div>
+      </div>
+      <figure class="fragment">
+        <img src="figures/svg/LSL20-ex1.svg" alt="Plot of the input 2e^{-3t}, which decays from 2, and the output y(t), which starts at 0, peaks at about 0.5 near t = 0.35, dips slightly negative and decays to zero." style="height:330px;width:auto;max-width:100%">
+        <figcaption class="small muted">Input and output of Example 20.1.</figcaption>
+      </figure>
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: what cancelled? -->
+<section class="dense">
+  <h3>What cancelled?</h3>
+  <p>$\Delta$ has a factor $(s-1)$, so $A$ has the <em>unstable</em> eigenvalue $\lambda=1$, but $G(s)$ does not: the factor cancelled.</p>
+  <div class="cols" style="grid-template-columns:1fr 1.15fr;align-items:start">
+    <div>
+      <ul>
+        <li>The controllability matrix $\begin{bmatrix}B&amp;AB&amp;A^2B\end{bmatrix}$ has rank $2&lt;3$ (Lecture 16): the input cannot reach the $\lambda=1$ eigenvector $(1,0,1)^T$.</li>
+        <li class="fragment">So $G(s)$ only describes the response <em>from rest</em>. A tiny non-zero start along $(1,0,1)^T$ grows like $e^{t}$ and no input can stop it.</li>
+        <li class="fragment">Moral: a stable-looking $G(s)$ does not mean a stable system. Always look at $\det(sI_n-A)$ too.</li>
+      </ul>
+    </div>
+    <figure>
+      <img src="figures/svg/LSL20-hidden.svg" alt="Two output curves: the response from rest to 2e^{-3t}, which decays, and the free response from x(0) = 0.02(1,0,1)^T with no input, which grows like e^t." style="height:300px;width:auto;max-width:100%">
+    </figure>
+  </div>
+  <aside class="notes">Optional. Sympy: rank [B AB A^2B] = 2; appending (1,0,1) gives rank 3. Observability rank is 3, so the mode is seen in y but cannot be driven.</aside>
+</section>
+
+<!-- ===================================================== Example 20.2 (vertical stack) -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 20.2</span>
+      <p>Suppose we have the discrete-time system</p>
+      \[ \mathbf{x}_{k+1}=A\mathbf{x}_k+Bu_k,\qquad y_k=C\mathbf{x}_k,\qquad \mathbf{x}_0=\mathbf{0} \]
+      <p>with</p>
+      \[ A=\begin{bmatrix}6&amp;-2&amp;-5\\-1&amp;-1&amp;1\\8&amp;-2&amp;-7\end{bmatrix} \qquad B=\begin{bmatrix}2\\0\\3\end{bmatrix} \qquad C=\begin{bmatrix}1&amp;-2&amp;0\end{bmatrix} \]
+      <p>as in the previous example. Derive the state-space system matrix and transfer function, and use them to find the output $y_k$ for the input $u_k=2(-3)^k$.</p>
+    </div>
+    <aside class="notes">x_0 = 0 added: the z-transform of x_{k+1} is z xbar - z x_0, so the transfer function needs a zero initial state, just as in the continuous case.</aside>
+  </section>
+
+  <section>
+    <p class="solution-label">Solution</p>
+    <p>As in the continuous case, with $\mathcal{Z}$ in place of $\mathcal{L}$ and $z$ in place of $s$:</p>
+    \[ P(z) =  \begin{bmatrix}zI_3-A&amp;B\\-C&amp;0\end{bmatrix} =
+    \answer{\left[\begin{array}{ccc|c}z-6&amp;2&amp;5&amp;2\\1&amp;z+1&amp;-1&amp;0\\-8&amp;2&amp;z+7&amp;3\\\hline -1&amp;2&amp;0&amp;0\end{array}\right]} \]
+    <div class="fragment">
+      <p>The transfer function takes the same form as that in Example 20.1:</p>
+      \[ \answer{G(z) = \frac{2z+1}{(z+1)(z+2)}} \]
+    </div>
+    <div class="fragment">
+      <p>Thus to find $y_k$ we solve $\bar{y} = G(z)\bar{u}$ and invert the result.</p>
+    </div>
+  </section>
+
+  <section>
+    <p>Recalling</p>
+    \[ \mathcal{Z}\left[b\,a^k\right]  = \frac{bz}{z-a}\quad \implies \quad \mathcal{Z}\left[2(-3)^k\right]  = \frac{2z}{z+3} \]
+    <div class="fragment">
+      <p>so that</p>
+      \[ \begin{aligned}
+      \bar{y} = \frac{2z+1}{(z+1)(z+2)}\cdot\frac{2z}{z+3} &amp;=\frac{z(4z+2)}{(z+1)(z+2)(z+3)}\\
+      &amp;=z\left[\frac{-1}{z+1}+\frac{6}{z+2}-\frac{5}{z+3}\right] = \frac{-z}{z+1}+\frac{6z}{z+2}-\frac{5z}{z+3}
+      \end{aligned} \]
+      <p class="small muted">Same partial fractions as Example 20.1. Divide by $z$ first, so that each term has the form $\dfrac{bz}{z-a}$.</p>
+    </div>
+    <div class="fragment">
+      <p>Inverting gives</p>
+      \[ \answer{y_k = -(-1)^k+6(-2)^k-5(-3)^k} \]
+      <p class="small muted">Check by iterating: $y_0,y_1,y_2,y_3 = 0,\ 4,\ -22,\ 88$ both ways.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: quick check -->
+<section class="dense">
+  <div class="box check">
+    <span class="box-title">Quick check (5 minutes)</span>
+    <p>(a) $\dot{x}=-2x+u,\ y=x$. Find $G(s)$ and the response from rest to the unit step $u(t)=1$.</p>
+    <p>(b) $\dot{\mathbf{x}}=\begin{bmatrix}0&amp;1\\-2&amp;-3\end{bmatrix}\mathbf{x}+\begin{bmatrix}0\\1\end{bmatrix}u,\ \ y=\begin{bmatrix}1&amp;0\end{bmatrix}\mathbf{x}$. Write down $P(s)$ and find $G(s)$.</p>
+    <p>(c) $x_{k+1}=\tfrac12x_k+u_k,\ y_k=x_k$. Find $G(z)$.</p>
+  </div>
+  <div class="fragment">
+    <p><strong>Answers.</strong> (a) $G(s)=\dfrac{1}{s+2}$, $\ \bar{y}=\dfrac{1}{s(s+2)}$, $\ y(t)=\tfrac12\left(1-e^{-2t}\right)$.
+    (b) $P(s)=\left[\begin{array}{cc|c}s&amp;-1&amp;0\\2&amp;s+3&amp;1\\\hline -1&amp;0&amp;0\end{array}\right]$, $\ G(s)=\dfrac{1}{(s+1)(s+2)}$.
+    (c) $G(z)=\dfrac{1}{z-\frac12}$.</p>
+  </div>
+  <aside class="notes">Checked with sympy. None of these is on Problem Sheet 9.</aside>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes</h3>
+  <div class="cols even" style="align-items:start">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Wrong order: $G=C(sI_n-A)^{-1}B$, not $B(sI_n-A)^{-1}C$. Check the sizes: $(1\times n)(n\times n)(n\times1)$.</li>
+        <li>Forgetting the minus signs in $P(s)$: the off-diagonal entries of $sI_n-A$ are $-a_{ij}$, and the bottom row is $-C$.</li>
+        <li>Using $G$ when $\mathbf{x}(0)\neq\mathbf{0}$: it gives the response from rest only.</li>
+        <li>Discrete case: inverting $\dfrac{1}{z-a}$ instead of $\dfrac{z}{z-a}$. Divide by $z$ before partial fractions.</li>
+      </ul>
+    </div>
+    <div class="box check">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>The denominator of $G$ divides $\det(sI_n-A)$; anything that cancels is a hidden mode.</li>
+        <li>From rest, $y(0)=C\mathbf{x}(0)=0$.</li>
+        <li>Discrete: iterate two or three steps and compare with your $y_k$.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 20 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>system and transfer functions for continuous systems</li>
+        <li>examples (cts systems)</li>
+      </ul>
+    </li>
+    <li>After this lecture you should
+      <ul>
+        <li>be able to construct system matrices and transfer functions</li>
+        <li>know how to use properties of the Laplace transform to solve controllability problems via the transfer function</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 9, Q1–Q4</p>
+  <aside class="notes">Review unchanged (word for word). Example 20.2 is discrete although the review says continuous only (agent-notes E20); left for the module leader.</aside>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]   // named colour: MathJax reads '#' as a parameter and splits options on commas
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
 </html>

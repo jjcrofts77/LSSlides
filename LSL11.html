@@ -1,426 +1,402 @@
 <!DOCTYPE html>
-<html>
+<!--
+  Restyled Lecture 11 (regular Markov processes; long-term behaviour), December 2026, pilot format.
+  New teaching material is marked NEW; every NEW slide is optional and can be skipped (handbook content unchanged).
+  Original backed up; also in Dropbox version history.
+  Also fixes: v3 CSS with v4 JS, Reveal.initialize twice, KaTeX ("latest", CDN), \color{white} boxes, <textBox>
+  tags, per-deck .container/.half CSS, unclosed <span> (Ex 11.1), absolutely positioned screenshots,
+  typos ("transistion", "transtions", "betweens").
+
+  Corrections (please check; error E12 in agent-notes.md):
+    1. E12: Ex 11.2, the third sub-slide was labelled "P_2:" but shows P_3; "P is not regular" now reads P_1.
+    2. E12: the slide equated "regular" with "one communicating class" / "non-zero probability of moving between
+       any two states". That is irreducibility. Now: regular => one communicating class, but not conversely
+       (Lecture 10's Ex 10.2 has one class and is not regular).
+    3. E12: Theorem 11.1 said "almost all initial vectors"; convergence holds for EVERY initial probability vector,
+       to the same limit.
+    4. E12: Ex 11.3(c): the reason states 1 and 2 cannot be reached from state 4 is that no arrows leave {3, 4}
+       towards them, not "because state 3 is absorbing".
+    5. "Does not have a dominant eigenvalue" (P = [0 1; 1 0]) now "lambda = 1 is not STRICTLY dominant"
+       (Lecture 10: every eigenvalue has |lambda| <= 1, so 1 is always dominant).
+    6. "probabilities of moving between states i and j" now "from state i to state j".
+  Screenshots redrawn as SVG: StateDiagram.png, StateDiagram2Node.png, Ex11p2_P1.png, Ex11p2_P2.png,
+  Ex11p2_P3.png, Ex11p3.png (all checked: the old diagrams' numbers were correct).
+  NEW: "what regularity buys" (P^k -> identical rows); Ex 11.1 convergence figure; powers-of-P figure (P_2 never
+  fills in, P_3 does); Ex 11.3(c) figure; attention in AI models as a regular transition matrix (lab-meeting
+  plan) with figure; quick check (no PS6 matrices); common mistakes. Perron-Frobenius history in speaker notes
+  only (lab-meeting plan).
+  All examples re-checked with sympy.
+  Figure script: ../scripts/makefigs_lsl11.py
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
-  
-      <style>
-        .container {
-            display: flex;
-        }
-        
-        .half {
-            flex: 1;
-            padding: 20px;
-        }
-    </style>
-  
-  
+  <title>Linear Systems, Lecture 11: Regular Markov processes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ls-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<section>
-		<h1>Linear Systems</h1>
-		<h2>Lecture 11</h2>
-		<p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-		<p style="color: #00FF00">Nottingham Trent University</p>
-    </section>
-	  <!-- ################################################### -->
-      <!-- ################################################### -->
-	<section align="left">
-		<h1>Linear Systems L11</h1>
-		<br>
-		<ul>
-			<span style="color: #00FF00"> 
-			<li>Further examples of Markov processes</li>
-			</span>
-			<br>
-			<li>Long-term behaviour of Markov processes</li>		
-			<ul>
-			<li>Examples</li>			
-			</ul>
-		</ul>
-	</section>				
-			
-											
-	<section>
-		<section  align="left">					
-			<h2>Markov processes (ctd)</h2>					
-			<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;top:100px;left:150px"				
-			height="150" src="figures/StateDiagram.png">		
-			
-			<br><br><br><br>
-			<p>Recall that a <em>Markov process</em> on $n$ states</p>					
-			\[
-			\{S_1, S_2,\ldots, S_n\}
-			\]
-						
-			<p>is completely determined by the transition matrix</p>
-			\[
-			 P = \begin{bmatrix}p_{11}&p_{12}&\cdots&p_{1n}\\p_{21}&&&p_{2n}\\\vdots&&&\vdots\\p_{n1}&p_{n2}&\cdots&p_{nn}\end{bmatrix}
-			\]
-			<p>whose entries give the probabilities of moving between states $i$ and $j$</p>
-			
-		</section>
-		<section  align="left">		
-		<p>Recall from Lecture 10 the simple Markov process given by</p>
-		\[
-		 P=\begin{bmatrix}0&1\\1&0\end{bmatrix}
-		\]
-		<p>So that the state diagram is</p>
-		
-		<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;top:200px;left:375px"				
-			 height="150" src="figures/StateDiagram2Node.png">		
-		
-		<br><br><br>
-		<p class="fragment fade-in">This system does <em>not</em> settle down to a constant vector in the long term, in fact it oscillates
-		between the two states</p>
-		
-		<span  class="fragment fade-in">
-		<p>This is because the matrix $P$ does not have a dominant eigenvalue</p>
-		<p>Its eigenvalues are $\lambda_{1,2}=\pm 1$</p>
-		</span>
-				
-		</section>
-	</section>
-			
-	<section>
-		<section  align="left">										
-		<p>There is a condition on the transition matrix that ensures that $\lambda=1$ is the dominant eigenvalue and so ensures convergence of the sequence</p>		
-		\[
-		\mathbf{x}_{k+1}=P^T\mathbf{x}_k
-		\]
-					<br>
-		<span class="fragment fade-in">
-		<textBox touch-action="none">
-            <boxTitle>
-              <h3>Definition 11.1</h3>
-            </boxTitle>
-			<p>We say that a matrix $P$ is <em>regular</em> if there exists an integer $\displaystyle r\in\mathbb{Z^+}$ such that $P^r$ has elements that are all positive <em>i.e.</em> $P^r_{ij} > 0 ~\forall i, j$</p>            
-          </textBox>
-		  </span>
-		  <span class="fragment fade-in">
-		  <p>Clearly the matrix $\displaystyle P=\begin{bmatrix}0&1\\1&0\end{bmatrix}$ from our previous example is not regular since</p>
-		  \[
-		  \begin{align*}
-		  P^2 &= \begin{bmatrix}1&0\\0&1\end{bmatrix} = I_2\\
-		  P^3 &= \begin{bmatrix}0&1\\1&0\end{bmatrix} = P\quad\text{etc.}\quad \text{(at least 2 entries equal zero)}
-		  \end{align*}
-		  \]
-		  </span>
-		</section>
-		
-		<section  align="left">
+<section class="title-slide">
+  <h1>Linear Systems</h1>
+  <p class="module-code">MATH30451</p>
+  <p class="lecture">Lecture 11: Regular Markov processes</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">The NEW slides (what regularity buys, three figures, attention, quick check, common mistakes) are optional.</aside>
+</section>
 
-		<p>From the previous slide it should be clear that</p>
-		\[
-		  \begin{align*}
-		  P^r &= \begin{bmatrix}1&0\\0&1\end{bmatrix} = I_2 \quad \text{$r$ even}\\
-		  P^r &= \begin{bmatrix}0&1\\1&0\end{bmatrix} = P\quad\text{$r$ odd}
-		  \end{align*}
-		 \]
-		 <p>Proving that $P$ is <em>not</em> regular</p>
-		
-		<span class="fragment fade-in">
-		<textBox touch-action="none">
-            <boxTitle>
-              <h3>Theorem 11.1</h3>
-            </boxTitle>
-			<p>If the transition matrix $P$ is regular then the sequence $\mathbf{x}_0, \mathbf{x}_1, \mathbf{x}_2,\ldots$ (resulting from $\mathbf{x}_{k+1}=P^T\mathbf{x}_k$)
-			converges to a constant vector for almost all initial vectors $\mathbf{x}_0$</p>            
-         </textBox>
-		 </span>
-		 
-		 <span class="fragment fade-in">
-		 <p>As we shall see, it is often convenient to use the state diagram to deduce whether a transition matrix is regular or not</p>
-		 </span>
-		  
-		</section>
-		
-	</section>
-			
-	  <!-- ################################################### -->
-      <!-- ################################################### -->
-	<section align="left">
-		<h1>Linear Systems L11</h1>
-		<br>
-		<ul>			
-			<li>Further examples of Markov processes</li>			
-			<br>
-			<span style="color: #00FF00"> 
-			<li>Long-term behaviour of Markov processes</li>					
-			<ul>
-			<li>Examples</li>			
-			</ul>
-			</span>
-		</ul>
-	</section>		
-			
-	<section>
-		<section  align="left">									
-		
-		<h3>Example 11.1</h3> 
-		<p>Let</p>
-		\[
-		 P = \begin{bmatrix}0.2&0.8\\0.6&0.4\end{bmatrix}
-		\]
-		<p>Then $P$ is clearly regular, just choose $r=1$</p>
-				
-		<span class="fragment fade-in">
-		<p>Its characteristic polynomial is given by</p>
-		\[
-		\begin{align*}
-		\chi_{P}(t)&=|P-tI_2|\\
-		&=t^2-0.6t-0.4\\
-		&=(t-1)(t+0.4)=0
-		\end{align*}
-		\]
-		<p><em>i.e.</em> the eigenvalues are $1$ and $-0.4$</p>
-		</span>
-		
-		<span class="fragment fade-in">
-		<p>Thus the system converges to a constant vector given by the left eigenvector of $P$ corresponding to the eigenvalue $\lambda=1$</p>		
-		
-		</section>
-		
-		<section  align="left">									
-		<p>To find the <em>equilibrium solution</em> of our problem we solve</p>
-		\[
-		 (P^T-I_2)\mathbf{u}=0
-		\]
-		<p>Or</p>
-		\[
-		 \begin{bmatrix}
-		 -0.8&0.6\\0.8&-0.6
-		 \end{bmatrix}\mathbf{u}=\mathbf{0}
-		\]
-		
-		<span class="fragment fade-in">
-		<p>Which solves to give</p>
-		\[
-		\Biggl \{ \alpha\begin{bmatrix}3\\4\end{bmatrix}: \alpha\in\mathbb{R} \Biggr \}
-		\]
-		<p>And so the equilibrium (or steady state) solution is given by</p>
-		\[
-		\color{#00FF00}{\boxed{\color{white}{
-		 \mathbf{x}^*=\begin{bmatrix}\frac{3}{7}\\\frac{4}{7}\end{bmatrix}
-		 }}}
-		\]
-		</span>
-		<p class="fragment fade-in" style="color:#00FF00"><b>Remember to normalise to obtain a probability vector</b></p>
-		</section>
-	</section>
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 11</h2>
+  <ul class="agenda">
+    <li class="current">Further examples of Markov processes</li>
+    <li>Long-term behaviour of Markov processes: examples</li>
+  </ul>
+</section>
 
+<!-- ===================================================== Recap (vertical stack) -->
+<section>
+  <section>
+    <h3>Markov processes (ctd)</h3>
+    <figure>
+      <img src="figures/svg/LSL11-walk.svg" style="height:170px;width:auto;max-width:100%"
+           alt="State diagram of a random walk on states 0, 1, 2 and so on. From each state the walker steps right with probability p and left with probability 1 minus p; state 0 stays put with probability 1 minus p.">
+      <figcaption class="small muted">A state diagram: a random walk that steps right with probability $p$.</figcaption>
+    </figure>
+    <p>Recall that a <em>Markov process</em> on $n$ states $\{S_1, S_2,\ldots, S_n\}$ is completely determined by its transition matrix</p>
+    \[ P = \begin{bmatrix}p_{11}&p_{12}&\cdots&p_{1n}\\p_{21}&p_{22}&\cdots&p_{2n}\\\vdots&&\ddots&\vdots\\p_{n1}&p_{n2}&\cdots&p_{nn}\end{bmatrix}, \]
+    <p>where $p_{ij}$ is the probability of moving <strong>from</strong> state $i$ <strong>to</strong> state $j$.</p>
+    <aside class="notes">The random walk has infinitely many states, so it is only a picture of a state diagram; everything in this module has finitely many states. Redrawn from StateDiagram.png.</aside>
+  </section>
 
-	<section>
-		<section  align="left">									
-		
-		<h3>Example 11.2</h3> 
-		<p>Which of the following matrices are regular?</p>
-		\[
-		 P_1 = \begin{bmatrix}1&0\\\frac{1}{2}&\frac{1}{2}\end{bmatrix}\quad P_2 = 
-		 \begin{bmatrix}\frac{2}{5}&0&\frac{3}{5}&0\\0&\frac{4}{9}&0&\frac{5}{9}\\\frac{1}{2}&0&\frac{1}{2}&0\\0&\frac{1}{3}&0&\frac{2}{3}\end{bmatrix}
-		 \quad P_3 = \begin{bmatrix}\frac{1}{4}&\frac{3}{4}&0\\\frac{1}{3}&0&\frac{2}{3}\\0&\frac{4}{7}&\frac{3}{7}\end{bmatrix}
-		\]
-						
-		<h3>Solution</h3>
-		
-		<p class="fragment fade-in">Perhaps the easiest way to tell is to draw the state diagrams</p>		
-		
-		<span class="fragment fade-in">
-		<ul>
-			<li>Recall that $\displaystyle \left(P^r\right)_{ij}$ gives the probability of moving betweens states $i$ and $j$</li>
-			<li>$\displaystyle \left(P_1^r\right)_{12} = 0~\forall r$</li>
-			<li>We say state 1 is an <em>absorbing state</em></li>
-			<li>$P$ is <em>not</em> regular
-		</ul>
-		<img style="margin:0px;padding:0px;border: 3px solid red;position:absolute;top:450px;left:650px"				
-				height="175"					
-				src="figures/Ex11p2_P1.png">
-		</span>
-		</section>
-		
-		<section  align="left">									
-			
-		<div class="container">
-			<div class="half">
-            <!-- Content for the first section -->
-				<p>$P_2:$</p>
-		
-			<img style="margin:0px;padding:0px;border: 3px solid red"				
-				height="350"					
-				src="figures/Ex11p2_P2.png">
-			</div>
-			<div class="half">
-            <!-- Content for the second section -->            
-			<ul>
-				<li> $P_2$ is <em>not</em> regular since
-				\[
-				\left(P^r\right)_{12}=\left(P^r\right)_{14}=\left(P^r\right)_{32}=\left(P^r\right)_{34}=0 \forall r
-				\]
-				</li>
-				<br>
-				<li class="fragment fade-in">The nodes are partitioned into two sets 
-				\[
-				C_1 = \{1,3\}\quad\text{and}\quad C_2=\{2,4\}
-				\]
-				called <em>communicating classes</em>
-				</li><br>
-				<li class="fragment fade-in">For the transition matrix to be regular we must have only one communicating class</li>
-				<br>
-				<li class="fragment fade-in">In other words, there must be a non-zero probability of moving between any two states</li>
-				</ul>
-			</div>
-		</div>
-		
-		</section>
-		
-		<section  align="left">									
-			
-		<div class="container">
-			<div class="half">
-            <!-- Content for the first section -->
-				<p>$P_2:$</p>
-		
-			<img style="margin:0px;padding:0px;border: 3px solid red"				
-				height="350"					
-				src="figures/Ex11p2_P3.png">
-			</div>
-			<div class="half">
-            <!-- Content for the second section -->            
-			<ul>
-				<li> $P_3$ <em>is</em> regular</li>
-				<br>
-				<li class="fragment fade-in">This is not so obvious from the state diagram
-				</li><br>				
-				<li class="fragment fade-in">Instead, computing powers of $P$ we see that
-				\[
-				P_3^2 =   \begin{bmatrix}\frac{1}{4}&\frac{3}{4}&0\\\frac{1}{3}&0&\frac{2}{3}\\0&\frac{4}{7}&\frac{3}{7}\end{bmatrix}\begin{bmatrix}\frac{1}{4}&\frac{3}{4}&0\\\frac{1}{3}&0&\frac{2}{3}\\0&\frac{4}{7}&\frac{3}{7}\end{bmatrix}
-				>0
-				\]
-				</li>
-				<br>
-				<li class="fragment fade-in"><em>i.e.</em> there is a non-zero probability of moving between any two states in two steps</li>
-				</ul>
-			</div>
-		</div>
-		
-		</section>
-	</section>
-	
-	<section>
-		<section  align="left">									
-		
-		<h3>Example 11.3</h3> 
-		<p>A certain Markov process is governed by the transistion matrix</p>
-		\[		 
-		 P = \begin{bmatrix}0.8&0&0.2&0\\0.2&0.6&0&0.2\\0&0&1&0\\0&0&0.4&0.6\end{bmatrix}		 
-		\]
-		<p>(a) If there are initially 200 elements in each of the four states, how many elements will be in each state after one transition?</p>		
-		<p>(b) By drawing the state diagram corresponding to $P$, or otherwise, explain what eventually happens to an element that is initially in state 4</p>		
-		<p>(c) For each state $i=1, 2, 3$ and 4, calculate the probability of an element moving from state 4 to state $i$ after $n$ transitions</p>		
-		</section>
-					
-		<section  align="left">		
-		<h3>Solution</h3>		
-		<p>(a)</p>
-		\[
-		 \mathbf{x}_1 = P^T\mathbf{x}_0 = \begin{bmatrix}0.8&0.2&0&0\\0&0.6&0&0\\0.2&0&1&0.4\\0&0.2&0&0.6\end{bmatrix}\begin{bmatrix}200\\200\\200\\200\end{bmatrix}=
-		 \color{#00FF00}{\boxed{\color{white}{\begin{bmatrix}200\\120\\320\\160\end{bmatrix}}}}
-		\]
-		<br>
-		<span class="fragment fade-in">
-		<div class="container">
-			<div class="half">
-            <!-- Content for the first section -->
-				<p>(b) &emsp; Looking at the state diagram we see that an element in the fourth state can either move to the third state or stay in the fourth.</p>
-				<p class="fragment fade-in"> An element in the third state remains there since it is an absorbing state</p>
-				<p class="fragment fade-in">Thus, an element in the fourth state moves to the third state and stays there</p>
-			</div>
-			<div class="half">
-            <!-- Content for the second section -->            
-			
-			<img style="margin:0px;padding:0px;border: 3px solid red"				
-				height="375" align="right"
-				src="figures/Ex11p3.png">
-			
-			</div>
-		</div>
-		</span>
-		</section>
-		<section  align="left">									
-		
-		<p>(c) &emsp; For $i=1,2$ there is zero probability of an element moving from state 4 to state $i$, because state 3 is absorbing</p>
-		
-		<p class="fragment fade-in">For $i=4$ the only way to stay in state 4 after $n$ transtions is for the element to stay in state 4 for each individual transition. This occurs
-with probability $\left(0.6\right)^n$		</p>
-		
-		<p class="fragment fade-in">For $i=3$ note that the probabilities must add up to 1 over all 4 states giving a probability of $1-\left(0.6\right)^n$</p>
-		
-		<br><br><br><br><br>
-				
-		</section>
-	</section>
+  <section>
+    <h3>A process that never settles</h3>
+    <div class="cols" style="grid-template-columns:minmax(0,1fr) 330px;align-items:center">
+      <div>
+        <p>Recall from Lecture 10 the process with</p>
+        \[ P=\begin{bmatrix}0&1\\1&0\end{bmatrix}. \]
+      </div>
+      <figure>
+        <img src="figures/svg/LSL11-flip.svg" style="height:140px;width:auto;max-width:100%"
+             alt="Two states S1 and S2; S1 goes to S2 with probability 1 and S2 goes back to S1 with probability 1.">
+      </figure>
+    </div>
+    <p class="fragment">This system does <em>not</em> settle down to a constant vector in the long term: it oscillates between the two states.</p>
+    <p class="fragment">Its eigenvalues are $\lambda_{1,2}=\pm 1$. Both have $|\lambda|=1$, so $\lambda=1$ is not <em>strictly</em> dominant.</p>
+    <aside class="notes">Wording changed: the original said "P does not have a dominant eigenvalue". Lecture 10 showed every eigenvalue of a transition matrix has |lambda| &lt;= 1, so 1 is always dominant; the problem is that it is not strictly dominant.</aside>
+  </section>
+</section>
 
-	<section>
-		<h2 style="color:#00FF00">Lecture 11 Review</h2>
-		<br>				
-		<ul>						
-			<li>In this lecture we covered</li>
-					<ul>
-						<li>further examples of Markov processes</li>													
-						<li>regular matrices</li>
-						<li>Long-term behaviour of Markov processes and equilibrium solutions</li>
-					</ul><br>
-					<li>After this lecture you should </li>
-					<ul>
-						<li>be confident in applying the taught methods to solve problems concerning Markov processes</li>												
-						<li>be able to determine whether a matrix is regular or not</li>												
-						<li>be able to comment on the long-term behaviour of a Markov model</li>												
-					</ul><br>					
-		</ul>			
-	</section>
-						
-		</div>
-	</div>
+<!-- ===================================================== Regular matrices (vertical stack) -->
+<section>
+  <section>
+    <h3>Regular transition matrices</h3>
+    <p>A condition on $P$ ensures that $\lambda=1$ is strictly dominant, and so that $\mathbf{x}_{k+1}=P^T\mathbf{x}_k$ converges.</p>
+    <div class="fragment box definition">
+      <span class="box-title">Definition 11.1</span>
+      <p>A transition matrix $P$ is <em>regular</em> if there is an integer $r\ge1$ such that every entry of $P^r$ is positive: $\left(P^r\right)_{ij} &gt; 0$ for all $i, j$.</p>
+    </div>
+    <div class="fragment">
+      <p>$P=\begin{bmatrix}0&1\\1&0\end{bmatrix}$ is not regular, since</p>
+      \[ P^r = \begin{bmatrix}1&0\\0&1\end{bmatrix} = I_2 \ \ (r \text{ even}),\qquad P^r = \begin{bmatrix}0&1\\1&0\end{bmatrix} = P\ \ (r \text{ odd}): \]
+      <p>every power has two zero entries.</p>
+    </div>
+  </section>
 
-	<script src="dist/reveal.js"></script>
-	<script src="plugin/notes/notes.js"></script>
-	<script src="plugin/markdown/markdown.js"></script>
-	<script src="plugin/highlight/highlight.js"></script>
-	<script>
-		// More info about initialization & config:
-		// - https://revealjs.com/initialization/
-		// - https://revealjs.com/config/
-		Reveal.initialize({
-			hash: true,
-				// Learn about plugins: https://revealjs.com/plugins/
-			plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
-		});
-	</script>
-          <script src="plugin/math/math.js"></script>
-          <script>
-            Reveal.initialize({ plugins:[ RevealMath.KaTeX ] });
-          </script>
+  <section>
+    <div class="box theorem">
+      <span class="box-title">Theorem 11.1</span>
+      <p>If the transition matrix $P$ is regular, then for <strong>every</strong> initial probability vector $\mathbf{x}_0$ the sequence $\mathbf{x}_0, \mathbf{x}_1, \mathbf{x}_2,\ldots$ given by $\mathbf{x}_{k+1}=P^T\mathbf{x}_k$ converges to the same constant vector $\mathbf{x}^*$: the eigenvector of $P^T$ for $\lambda=1$, normalised so its entries sum to 1.</p>
+    </div>
+    <p class="fragment">The state diagram is often the quickest way to decide whether a transition matrix is regular.</p>
+    <aside class="notes">Corrected (E12): the original said "for almost all initial vectors". For a regular P, lambda = 1 is simple and strictly dominant, so every probability vector converges, and to the same limit (Lecture 9: x_k -> h_n h^_n x_0, and h^_n x_0 = 1 for probability vectors here). History, for interest: this is part of the Perron-Frobenius theorem (Oskar Perron, 1907, for positive matrices; Georg Frobenius, 1908-1912, for non-negative ones). Not checked against MacTutor; not on a slide.</aside>
+  </section>
+
+  <!-- NEW -->
+  <section>
+    <h3>What regularity buys</h3>
+    <p>Take $\mathbf{x}_0=\mathbf{e}_i$ (start surely in state $i$). Then $\mathbf{x}_k=(P^T)^k\mathbf{e}_i$ is row $i$ of $P^k$, written as a column.</p>
+    <ul>
+      <li class="fragment">By Theorem 11.1, every row of $P^k$ tends to the same row $\left(\mathbf{x}^*\right)^T$:
+        \[ P^k \longrightarrow \begin{bmatrix}\left(\mathbf{x}^*\right)^T\\\vdots\\\left(\mathbf{x}^*\right)^T\end{bmatrix}\quad\text{as } k\to\infty. \]</li>
+      <li class="fragment">In words: in the long run, <em>where you started stops mattering</em>.</li>
+    </ul>
+    <aside class="notes">NEW, optional. The powers figure in Example 11.2 shows this happening for P_3.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 11</h2>
+  <ul class="agenda">
+    <li class="done">Further examples of Markov processes</li>
+    <li class="current">Long-term behaviour of Markov processes: examples</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Ex 11.1 (vertical stack) -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 11.1</span>
+      <p>Let $\ P = \begin{bmatrix}0.2&0.8\\0.6&0.4\end{bmatrix}$. Then $P$ is clearly regular: take $r=1$.</p>
+    </div>
+    <div class="fragment">
+      <p>Its characteristic polynomial is</p>
+      \[ \chi_{P}(t)=|P-tI_2| =t^2-0.6t-0.4 =(t-1)(t+0.4), \]
+      <p>so the eigenvalues are $1$ and $-0.4$.</p>
+    </div>
+    <p class="fragment">So the system converges to a constant vector, given by the eigenvector of $P^T$ (the <em>left</em> eigenvector of $P$) for $\lambda=1$.</p>
+  </section>
+
+  <section>
+    <h3>Example 11.1: the equilibrium</h3>
+    <p>To find the <em>equilibrium</em> (or <em>steady state</em>) solution, solve $(P^T-I_2)\mathbf{u}=\mathbf{0}$:</p>
+    \[ \begin{bmatrix} -0.8&0.6\\0.8&-0.6 \end{bmatrix}\mathbf{u}=\mathbf{0} \quad\implies\quad \mathbf{u}\in\left\{ \alpha\begin{bmatrix}3\\4\end{bmatrix}: \alpha\in\mathbb{R} \right\}. \]
+    <div class="fragment">
+      <p>So the equilibrium solution is</p>
+      \[ \answer{\mathbf{x}^*=\begin{bmatrix}\frac{3}{7}\\\frac{4}{7}\end{bmatrix}} \]
+    </div>
+    <p class="fragment accent">Remember to normalise to obtain a probability vector.</p>
+  </section>
+
+  <!-- NEW: figure -->
+  <section>
+    <h3>Example 11.1: watching it converge</h3>
+    <figure>
+      <img src="figures/svg/LSL11-ex1.svg" style="height:320px;width:auto;max-width:100%"
+           alt="The first component of x_k for k from 0 to 10, from two starts. Starting in state 1 it goes 1, 0.2, 0.52, and so on; starting in state 2 it goes 0, 0.6, 0.36, and so on. Both zig-zag in towards 3/7.">
+    </figure>
+    <p class="fragment">Both starts reach $\tfrac37$. They zig-zag because the other eigenvalue, $-0.4$, is negative; the error shrinks by a factor $0.4$ each step.</p>
+    <aside class="notes">NEW, optional figure. Exact: from state 1, x_k^(1) = 3/7 + (4/7)(-0.4)^k; from state 2, 3/7 - (3/7)(-0.4)^k.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Ex 11.2 (vertical stack) -->
+<section>
+  <section class="dense">
+    <div class="box example">
+      <span class="box-title">Example 11.2</span>
+      <p>Which of the following matrices are regular?</p>
+      \[ P_1 = \begin{bmatrix}1&0\\\frac{1}{2}&\frac{1}{2}\end{bmatrix},\qquad P_2 = \begin{bmatrix}\frac{2}{5}&0&\frac{3}{5}&0\\0&\frac{4}{9}&0&\frac{5}{9}\\\frac{1}{2}&0&\frac{1}{2}&0\\0&\frac{1}{3}&0&\frac{2}{3}\end{bmatrix}, \qquad P_3 = \begin{bmatrix}\frac{1}{4}&\frac{3}{4}&0\\\frac{1}{3}&0&\frac{2}{3}\\0&\frac{4}{7}&\frac{3}{7}\end{bmatrix} \]
+    </div>
+    <span class="solution-label fragment">Solution: draw the state diagrams</span>
+    <div class="fragment cols" style="grid-template-columns:minmax(0,1fr) 480px;align-items:center">
+      <ul>
+        <li>$\left(P^r\right)_{ij}$ is the probability of moving from state $i$ to state $j$ in $r$ steps.</li>
+        <li>$\left(P_1^r\right)_{12} = 0$ for all $r$: state 1 is an <em>absorbing state</em>.</li>
+        <li>So $P_1$ is <em>not</em> regular.</li>
+      </ul>
+      <figure>
+        <img src="figures/svg/LSL11-P1.svg" style="height:175px;width:auto;max-width:100%"
+             alt="State diagram of P1: state 1 loops to itself with probability 1 and is marked absorbing; state 2 loops with 1/2 and moves to state 1 with 1/2.">
+      </figure>
+    </div>
+    <aside class="notes">Corrected (E12): the original said "P is not regular"; it is P_1.</aside>
+  </section>
+
+  <section class="dense">
+    <h3>Example 11.2: $P_2$</h3>
+    <div class="cols" style="grid-template-columns:470px minmax(0,1fr);align-items:start">
+      <figure>
+        <img src="figures/svg/LSL11-P2.svg" style="height:420px;width:auto;max-width:100%"
+             alt="State diagram of P2 in two shaded groups. Group C1 holds states 1 and 3, which move between each other; group C2 holds states 2 and 4, which move between each other. No arrows join the two groups.">
+      </figure>
+      <ul>
+        <li>$P_2$ is <em>not</em> regular, since for all $r$
+          \[ \left(P_2^r\right)_{12}=\left(P_2^r\right)_{14}=\left(P_2^r\right)_{32}=\left(P_2^r\right)_{34}=0. \]</li>
+        <li class="fragment">The states split into two <em>communicating classes</em>, $C_1 = \{1,3\}$ and $C_2=\{2,4\}$, with no way between them.</li>
+        <li class="fragment">A regular matrix must have just <strong>one</strong> communicating class: every state can reach every other.</li>
+        <li class="fragment">But one class is not enough: $\begin{bmatrix}0&1\\1&0\end{bmatrix}$ has one class and is not regular (it cycles).</li>
+      </ul>
+    </div>
+    <aside class="notes">Corrected (E12): the original said "for the transition matrix to be regular we must have only one communicating class. In other words, there must be a non-zero probability of moving between any two states", which reads as if one class were enough. One class (irreducibility) is necessary but not sufficient; the flip-flop chain is irreducible but periodic. Regular = irreducible and aperiodic, if you want to mention the term.</aside>
+  </section>
+
+  <section class="dense">
+    <h3>Example 11.2: $P_3$</h3>
+    <div class="cols" style="grid-template-columns:440px minmax(0,1fr);align-items:start">
+      <figure>
+        <img src="figures/svg/LSL11-P3.svg" style="height:330px;width:auto;max-width:100%"
+             alt="State diagram of P3: state 1 loops with 1/4 and goes to 2 with 3/4; state 2 goes to 1 with 1/3 and to 3 with 2/3; state 3 goes to 2 with 4/7 and loops with 3/7.">
+      </figure>
+      <ul>
+        <li>$P_3$ <em>is</em> regular.</li>
+        <li class="fragment">This is not so obvious from the state diagram. Instead, compute a power:
+          \[ P_3^2 = \begin{bmatrix}\frac{5}{16}&\frac{3}{16}&\frac{1}{2}\\[2pt]\frac{1}{12}&\frac{53}{84}&\frac{2}{7}\\[2pt]\frac{4}{21}&\frac{12}{49}&\frac{83}{147}\end{bmatrix} &gt; 0. \]</li>
+        <li class="fragment">That is, there is a non-zero probability of moving between any two states in exactly two steps. (The loop at state 1 is what stops it cycling.)</li>
+      </ul>
+    </div>
+    <aside class="notes">Corrected (E12): this sub-slide was labelled "P_2:". P_3^2 checked with sympy.</aside>
+  </section>
+
+  <!-- NEW: figure -->
+  <section>
+    <h3>Example 11.2: powers of $P_2$ and $P_3$</h3>
+    <figure>
+      <img src="figures/svg/LSL11-powers.svg" style="height:430px;width:auto;max-width:100%"
+           alt="Grids of entries of P2, P2 squared and P2 to the 20, and of P3, P3 squared and P3 to the 20, with zero entries in grey. P2 keeps the same checkerboard of zeros in every power. P3 has two zeros, none in P3 squared, and in P3 to the 20 every row is 0.17, 0.38, 0.45.">
+    </figure>
+    <p class="small">$P_2$'s zeros never fill in. $P_3^2$ is positive, and by $P_3^{20}$ every row is $\mathbf{x}^{*T}\approx(0.17,0.38,0.45)$, exactly as "what regularity buys" predicts.</p>
+    <aside class="notes">NEW, optional figure. Exact: x* = (8/47, 18/47, 21/47) for P_3 (sympy).</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Ex 11.3 (vertical stack) -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 11.3</span>
+      <p>A Markov process has transition matrix</p>
+      \[ P = \begin{bmatrix}0.8&0&0.2&0\\0.2&0.6&0&0.2\\0&0&1&0\\0&0&0.4&0.6\end{bmatrix}. \]
+      <p>(a) If there are initially 200 elements in each of the four states, how many are in each state after one transition?</p>
+      <p>(b) By drawing the state diagram, or otherwise, explain what eventually happens to an element that starts in state 4.</p>
+      <p>(c) For each state $i=1,2,3,4$, find the probability that an element moves from state 4 to state $i$ in $n$ transitions.</p>
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>Example 11.3: solution</h3>
+    <p>(a)</p>
+    \[ \mathbf{x}_1 = P^T\mathbf{x}_0 = \begin{bmatrix}0.8&0.2&0&0\\0&0.6&0&0\\0.2&0&1&0.4\\0&0.2&0&0.6\end{bmatrix}\begin{bmatrix}200\\200\\200\\200\end{bmatrix}= \answer{\begin{bmatrix}200\\120\\320\\160\end{bmatrix}} \]
+    <div class="fragment cols" style="grid-template-columns:minmax(0,1fr) 450px;align-items:center">
+      <div>
+        <p>(b) From state 4 an element can only move to state 3 or stay in state 4.</p>
+        <p class="fragment">State 3 is absorbing: an element there stays there.</p>
+        <p class="fragment">So an element in state 4 eventually moves to state 3, and stays there.</p>
+      </div>
+      <figure>
+        <img src="figures/svg/LSL11-ex3.svg" style="height:300px;width:auto;max-width:100%"
+             alt="State diagram for Example 11.3. State 1 loops 0.8 and goes to 3 with 0.2. State 2 loops 0.6 and goes to 1 and to 4 with 0.2 each. State 3 loops with probability 1 and is marked absorbing. State 4 loops 0.6 and goes to 3 with 0.4.">
+      </figure>
+    </div>
+    <aside class="notes">Here x counts elements rather than probabilities; the total stays 800. Redrawn from Ex11p3.png.</aside>
+  </section>
+
+  <section>
+    <h3>Example 11.3: solution (c)</h3>
+    <ul>
+      <li>$i=1,2$: probability $0$. From state 4 the only arrows go to states 3 and 4, and from state 3 only back to itself, so states 1 and 2 can never be reached.</li>
+      <li class="fragment">$i=4$: to be in state 4 after $n$ transitions, the element must stay at every step: probability $\left(0.6\right)^n$.</li>
+      <li class="fragment">$i=3$: the four probabilities sum to 1, so the probability is $1-\left(0.6\right)^n$.</li>
+    </ul>
+    <figure class="fragment">
+      <img src="figures/svg/LSL11-ex3c.svg" style="height:300px;width:auto;max-width:100%"
+           alt="Probability of being in state 4, which is 0.6 to the n and falls to 0, and of being in state 3, which is 1 minus 0.6 to the n and rises to 1, for n from 0 to 12.">
+    </figure>
+    <aside class="notes">Corrected (E12): the original gave "because state 3 is absorbing" as the reason states 1 and 2 cannot be reached; the reason is that no arrows lead from {3, 4} to {1, 2}. Checked with sympy: row 4 of P^n is (0, 0, 1 - 0.6^n, 0.6^n). The figure is NEW and optional.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: attention -->
+<section class="dense">
+  <h3>A modern example: attention in AI language models</h3>
+  <p>Models such as ChatGPT and Claude mix information between the words of a sentence with an <em>attention matrix</em> $A$.</p>
+  <ul>
+    <li class="fragment">Each row is made by a "softmax", so every entry is positive and each row sums to 1: $A$ is a <strong>regular transition matrix</strong> (take $r=1$). Word $i$ "moves" its attention to word $j$ with probability $a_{ij}$.</li>
+    <li class="fragment">Applying attention many times without anything else multiplies by $A^k$. By "what regularity buys", every row tends to the same $\mathbf{x}^{*T}$: all the words end up looking identical.</li>
+  </ul>
+  <figure class="fragment">
+    <img src="figures/svg/LSL11-attention.svg" style="height:270px;width:auto;max-width:100%"
+         alt="Three 5 by 5 grids of numbers: an attention matrix A with very different rows, A squared with rows more alike, and A to the 10 where all five rows are about 0.35, 0.18, 0.14, 0.10, 0.23.">
+  </figure>
+  <p class="fragment small">Engineers call this <em>rank collapse</em>; real models add the input back at each layer ("skip connections") to stop it.</p>
+  <aside class="notes">NEW, optional motivation; not examinable (lab-meeting plan: attention as a row-stochastic matrix). The 5x5 A is a random softmax matrix (seeded; see the figure script). Entries shown as 0.00 are positive but below 0.005. Rank collapse in pure-attention networks: Dong, Cordonnier and Loukas (2021), "Attention is not all you need: pure attention loses rank doubly exponentially with depth".</aside>
+</section>
+
+<!-- ===================================================== NEW: quick check -->
+<section class="dense">
+  <div class="box check">
+    <span class="box-title">Quick check (4 minutes)</span>
+    <p>(a) Is $\ Q=\begin{bmatrix}0&1\\\frac12&\frac12\end{bmatrix}\ $ regular? If so, find its equilibrium vector.</p>
+    <p>(b) Is $\ \begin{bmatrix}\frac12&\frac12&0\\\frac12&\frac12&0\\0&0&1\end{bmatrix}\ $ regular?</p>
+    <p>(c) True or false: if every state can reach every other state, the matrix is regular.</p>
+  </div>
+  <div class="fragment">
+    <p><strong>Answers.</strong> (a) Yes: $Q^2=\begin{bmatrix}\frac12&\frac12\\\frac14&\frac34\end{bmatrix}&gt;0$. $\ Q^T\mathbf{v}=\mathbf{v}$ gives $v_1=\tfrac12v_2$, so $\mathbf{x}^*=\left(\tfrac13,\tfrac23\right)^T$.
+    (b) No: two communicating classes, $\{1,2\}$ and $\{3\}$ (state 3 is absorbing).
+    (c) False: $\begin{bmatrix}0&1\\1&0\end{bmatrix}$.</p>
+  </div>
+  <aside class="notes">Checked with sympy. None of these matrices is on Problem Sheet 6.</aside>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes</h3>
+  <div class="cols even" style="align-items:start">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Checking only $P$ for zeros: a zero in $P$ does not stop regularity ($P_3$); you need some power with <em>no</em> zeros.</li>
+        <li>Thinking "one communicating class" means regular (it can still cycle).</li>
+        <li>Using the eigenvector of $P$ instead of $P^T$.</li>
+        <li>Forgetting to normalise $\mathbf{x}^*$.</li>
+      </ul>
+    </div>
+    <div class="box check">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>$\mathbf{x}^*$ has non-negative entries summing to 1 and satisfies $P^T\mathbf{x}^*=\mathbf{x}^*$.</li>
+        <li>Absorbing state? Then $P$ is not regular (unless it is the only state).</li>
+        <li>Counts of elements are conserved: totals before and after must match (Ex 11.3(a)).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 11 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>further examples of Markov processes</li>
+        <li>regular matrices</li>
+        <li>Long-term behaviour of Markov processes and equilibrium solutions</li>
+      </ul>
+    </li>
+    <li>After this lecture you should
+      <ul>
+        <li>be confident in applying the taught methods to solve problems concerning Markov processes</li>
+        <li>be able to determine whether a matrix is regular or not</li>
+        <li>be able to comment on the long-term behaviour of a Markov model</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 6, Q2, Q5 (and Q6* for a challenge)</p>
+  <aside class="notes">Review unchanged (word for word).</aside>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]   // named colour: MathJax reads '#' as a parameter and splits options on commas
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
 </html>
