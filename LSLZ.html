@@ -57,7 +57,7 @@
   <p>Laplace transforms turn an ODE into algebra: $\ \mathcal{L}\!\left[\dfrac{\mathrm{d}x}{\mathrm{d}t}\right] = s\bar{x}(s)-x_0$.</p>
   <p>For a <em>difference</em> equation such as $\ x_{k+1}=3x_k+2\ $ we want a transform that turns the <em>shift</em> $x_k\mapsto x_{k+1}$ into algebra.</p>
   <div class="box definition fragment">
-    <span class="box-title">Definition</span>
+    <span class="box-title" role="heading" aria-level="4">Definition</span>
     <p>The <em>$z$-transform</em> of a sequence $x_0,x_1,x_2,\ldots$ is</p>
     \[ \answer{\bar{x}(z) = \mathcal{Z}[x_k] = \sum_{k=0}^{\infty} x_k\,z^{-k} = x_0+\frac{x_1}{z}+\frac{x_2}{z^2}+\cdots} \]
     <p class="small">The series converges for $|z|$ large enough. For vectors, transform each entry: $\bar{\mathbf{x}}=\mathcal{Z}[\mathbf{x}_k]$.</p>
@@ -71,7 +71,7 @@
   <section>
     <h3>Example Z.1: the first transforms</h3>
     <div class="box example">
-      <span class="box-title">Example Z.1</span>
+      <span class="box-title" role="heading" aria-level="4">Example Z.1</span>
       <p>Find $\mathcal{Z}[a^k]$, and hence $\mathcal{Z}[1]$ and $\mathcal{Z}[2^k-3(\tfrac12)^k]$.</p>
     </div>
     <p class="solution-label fragment">Solution</p>
@@ -88,7 +88,7 @@
   <section>
     <h3>Example Z.2: $k$ and $k\,a^{k-1}$</h3>
     <div class="box example">
-      <span class="box-title">Example Z.2</span>
+      <span class="box-title" role="heading" aria-level="4">Example Z.2</span>
       <p>Find $\mathcal{Z}[k\,a^{k-1}]$ and $\mathcal{Z}[k]$.</p>
     </div>
     <p class="solution-label fragment">Solution</p>
@@ -120,7 +120,7 @@
       <p class="small">$\delta_{k,r}=1$ if $k=r$ and $0$ otherwise: the only term of the sum is $z^{-r}$.</p>
     </div>
     <div class="box key">
-      <span class="box-title">Rules</span>
+      <span class="box-title" role="heading" aria-level="4">Rules</span>
       <ul>
         <li><b>Linearity:</b> $\mathcal{Z}[\alpha x_k+\beta y_k]=\alpha\bar{x}+\beta\bar{y}$; $\ \mathcal{Z}[A\mathbf{x}_k]=A\bar{\mathbf{x}}$.</li>
         <li class="fragment"><b>Shift forward:</b> $\ \answer{\mathcal{Z}[x_{k+1}]=z\bar{x}-z\,x_0}$<br>
@@ -161,7 +161,7 @@
     <h3>Inverting: divide by $z$ first</h3>
     <div class="cols even" style="align-items:start">
     <div class="box key">
-      <span class="box-title">Method</span>
+      <span class="box-title" role="heading" aria-level="4">Method</span>
       <p>Every entry of the table has a $z$ on top. So to find $\mathcal{Z}^{-1}[\bar{x}]$:</p>
       <ol>
         <li>write down $\bar{x}/z$;</li>
@@ -170,7 +170,7 @@
       </ol>
     </div>
     <div class="box example fragment">
-      <span class="box-title">Example Z.3</span>
+      <span class="box-title" role="heading" aria-level="4">Example Z.3</span>
       <p>Find $x_k$ when $\ \bar{x}(z)=\dfrac{3z}{(z-1)(z+2)}$.</p>
     </div>
     </div>
@@ -186,7 +186,7 @@
   <section class="dense">
     <h3>Example Z.4: two more inverses</h3>
     <div class="box example">
-      <span class="box-title">Example Z.4</span>
+      <span class="box-title" role="heading" aria-level="4">Example Z.4</span>
       <p>Find $\ \text{(a)}\ \mathcal{Z}^{-1}\!\left[\dfrac{z^2}{(z-1)(z-\frac12)}\right]\ $ and $\ \text{(b)}\ \mathcal{Z}^{-1}\!\left[\dfrac{z}{(z-2)^2}\right]$.</p>
     </div>
     <div class="fragment">
@@ -217,7 +217,7 @@
 <section>
   <h3>Example Z.5: a first-order equation</h3>
   <div class="box example">
-    <span class="box-title">Example Z.5</span>
+    <span class="box-title" role="heading" aria-level="4">Example Z.5</span>
     <p>Solve $\ x_{k+1}=3x_k+2,\ \ x_0=1$.</p>
   </div>
   <p class="solution-label fragment">Solution</p>
@@ -238,7 +238,7 @@
   <section>
     <h3>Example Z.6: the Fibonacci numbers</h3>
     <div class="box example">
-      <span class="box-title">Example Z.6</span>
+      <span class="box-title" role="heading" aria-level="4">Example Z.6</span>
       <p>Solve $\ F_{k+2}=F_{k+1}+F_k,\ \ F_0=0,\ F_1=1\ $ (so $0,1,1,2,3,5,8,13,\ldots$).</p>
     </div>
     <p class="solution-label fragment">Solution</p>
@@ -275,7 +275,7 @@
 <section>
   <h3>Example Z.7: a delayed kick</h3>
   <div class="box example">
-    <span class="box-title">Example Z.7</span>
+    <span class="box-title" role="heading" aria-level="4">Example Z.7</span>
     <p>Solve $\ x_{k+1}=\tfrac12x_k+\delta_{k,2},\ \ x_0=4$. &nbsp;<span class="small muted">(A tank losing half its contents each day, topped up by 1 unit on day 2.)</span></p>
   </div>
   <p class="solution-label fragment">Solution</p>
@@ -294,7 +294,7 @@
 <section class="dense">
   <h3>Example Z.8: a system, and a preview of Lecture 14</h3>
   <div class="box example">
-    <span class="box-title">Example Z.8</span>
+    <span class="box-title" role="heading" aria-level="4">Example Z.8</span>
     <p>Solve $\ \mathbf{x}_{k+1}=A\mathbf{x}_k$, $\ A=\begin{pmatrix}0&amp;1\\-2&amp;3\end{pmatrix}$, $\ \mathbf{x}_0=\begin{pmatrix}1\\0\end{pmatrix}$.</p>
   </div>
   <div class="fragment">
@@ -338,7 +338,7 @@
     </table>
     <p class="fragment"><b>Sampling makes the link:</b> take $x(t)=e^{\lambda t}$ at $t=0,T,2T,\ldots$: $\ x_k=e^{\lambda kT}=(e^{\lambda T})^k$. The Laplace pole $s=\lambda$ becomes the $z$ pole $\ \answer{z=e^{\lambda T}}$.</p>
     <div class="box key small">
-      <span class="box-title">Where it came from</span>
+      <span class="box-title" role="heading" aria-level="4">Where it came from</span>
       <p>The idea goes back to generating functions, introduced by de Moivre in 1730 to solve linear recurrences, and was known to Laplace. It was reintroduced in 1947 by W.&nbsp;Hurewicz and others for sampled-data control systems used with radar, and named "the $z$-transform" by Ragazzini and Zadeh at Columbia University in 1952. It is now the standard tool for designing digital filters.</p>
     </div>
     <aside class="notes">Laplace transforms are taught in year 2 (module leader), so the left column is revision. The delay row uses the step u(t-a) as on the revision sheet.</aside>
@@ -357,7 +357,7 @@
 <section>
   <h3>Quick check</h3>
   <div class="box check">
-    <span class="box-title">Quick check (4 minutes)</span>
+    <span class="box-title" role="heading" aria-level="4">Quick check (4 minutes)</span>
     <ol>
       <li>Write down $\mathcal{Z}\left[(-1)^k+k\right]$.</li>
       <li>Solve $\ x_{k+1}=2x_k+1,\ \ x_0=0$, using $z$-transforms.</li>
@@ -378,7 +378,7 @@
   <h3>Common mistakes</h3>
   <div class="cols even" style="align-items:start">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>Shift rule with $-x_0$ (the Laplace version) instead of $-z\,x_0$.</li>
         <li>Partial fractions on $\bar{x}$ instead of $\bar{x}/z$: terms like $\frac{1}{z-a}$ are not in the table.</li>
@@ -387,7 +387,7 @@
       </ul>
     </div>
     <div class="box check">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>$k=0$ must give $x_0$.</li>
         <li>Iterate two or three steps by hand and compare.</li>
@@ -436,6 +436,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer

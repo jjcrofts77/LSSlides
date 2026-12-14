@@ -94,7 +94,7 @@
 
   <section>
     <div class="box definition">
-      <span class="box-title">Definition 18.1 (stability)</span>
+      <span class="box-title" role="heading" aria-level="3">Definition 18.1 (stability)</span>
       <p>We say that the equilibrium solution $\mathbf{x}^*=\mathbf{0}$ of the free system is <em>stable</em> if, given $\epsilon>0$, there exists a $\delta>0$ such that</p>
       \[ \|\mathbf{x}(t)\|<\epsilon \quad \forall\, t\geq 0 \qquad\text{provided}\qquad \|\mathbf{x}(0)\|<\delta. \]
     </div>
@@ -150,7 +150,7 @@
 <section>
   <section>
     <div class="box example">
-      <span class="box-title">Example 18.1</span>
+      <span class="box-title" role="heading" aria-level="3">Example 18.1</span>
       <p>Let $\ A = \begin{bmatrix}0&1\\-1&0\end{bmatrix}$. Then clearly $\mathbf{x}^*=\mathbf{0}$ is an equilibrium solution.</p>
     </div>
     <div class="fragment">
@@ -174,7 +174,7 @@
       \[ \|\mathbf{x}\|_2 = \sqrt{(x^{(1)})^2+(x^{(2)})^2+\cdots+ (x^{(n)})^2}. \]
     </div>
     <div class="fragment box key">
-      <span class="box-title">Conclusion</span>
+      <span class="box-title" role="heading" aria-level="3">Conclusion</span>
       <p>Solutions of our ODE lie on a circle of radius $\|\mathbf{x}_0\|_2$ in the phase plane. The system is stable (take $\delta=\epsilon$) but it is <em>not</em> asymptotically stable.</p>
     </div>
     <aside class="notes">Correction: the original said "lie on a cylinder". In the phase plane it is a circle; if we draw time as a third axis, the solution is a helix on a cylinder, which matches the tube picture of Definition 18.1.</aside>
@@ -194,6 +194,8 @@
 <!-- ===================================================== Eigenvalues (vertical stack) -->
 <section>
   <section>
+    <h3 class="sr-only">Example 18.1 in pictures (continued)</h3>
+
     <p class="accent">Considerations of stability can be related to the eigenvalues of the matrix $A$.</p>
     <p>To see this, recall that the solution of $\ \dfrac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x},\ \mathbf{x}(0)=\mathbf{x}_0\ $ is</p>
     \[ \mathbf{x}(t)=e^{At}\mathbf{x}_0=He^{Jt}H^{-1}\mathbf{x}_0 \qquad (\text{here } A=HJH^{-1}). \]
@@ -206,6 +208,8 @@
   </section>
 
   <section class="denser">
+    <h3 class="sr-only">Example 18.1 in pictures (continued)</h3>
+
     \[ e^{Jt} = \begin{bmatrix}e^{J_{n_1}t}&0&\cdots&0\\&e^{J_{n_2}t}&\ddots&\vdots\\&&\ddots&0\\&&&e^{J_{n_k}t}\end{bmatrix} \]
     <p>with $e^{J_{n_i}t}$ being either</p>
     \[ e^{\lambda_it}\begin{bmatrix}1&0&\cdots&0\\&1&\ddots&\vdots\\&&\ddots&0\\&&&1\end{bmatrix}\in\mathbb{R}^{n_i\times n_i} \quad\text{or}\quad
@@ -218,7 +222,7 @@
   <section class="dense">
     \[ \answer{\mathbf{x}(t) = He^{Jt}H^{-1}\mathbf{x}(0) = \sum_{i=1}^k\mathbf{P}_i(t)e^{\lambda_it}} \]
     <div class="box theorem">
-      <span class="box-title">Stability from the eigenvalues</span>
+      <span class="box-title" role="heading" aria-level="3">Stability from the eigenvalues</span>
       <ol>
         <li>If <em>any</em> eigenvalue of $A$ has positive real part, then the free system is unstable.</li>
         <li class="fragment">If <em>all</em> eigenvalues of $A$ have negative real part, then the free system is asymptotically stable (a.&nbsp;stable).</li>
@@ -249,7 +253,7 @@
 <section>
   <section class="dense">
     <div class="box example">
-      <span class="box-title">Example 18.2</span>
+      <span class="box-title" role="heading" aria-level="3">Example 18.2</span>
       <p>Suppose that $A=HJH^{-1}$ where $J$ is one of</p>
       \[ \text{(i) }\begin{bmatrix}-1&0&0\\0&-1&1\\0&0&-1\end{bmatrix}\qquad \text{(ii) }\begin{bmatrix}i&&&\\&-i&&\\&&-2&\\&&&-1\end{bmatrix}\qquad \text{(iii) }\begin{bmatrix}-1&0&0\\0&1&1\\0&0&1\end{bmatrix} \]
       <p>Determine the stability properties of $\ \dfrac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x},\ \mathbf{x}(0)=\mathbf{x}_0\ $ in each case.</p>
@@ -264,6 +268,8 @@
   </section>
 
   <section>
+    <h3 class="sr-only">Where the eigenvalues live (continued)</h3>
+
     \[ \text{(ii)}\quad e^{Jt} = \begin{bmatrix}e^{it}&0&0&0\\0&e^{-it}&0&0\\0&0&e^{-2t}&0\\0&0&0&e^{-t}\end{bmatrix} \implies \text{stable but }\textbf{not}\text{ a. stable} \]
     <p>This follows since the $e^{\pm it}=\cos t\pm i\sin t$ terms are bounded (they neither grow nor shrink).</p>
     <div class="fragment">
@@ -330,7 +336,7 @@
 
   <section>
     <div class="box theorem">
-      <span class="box-title">Routh–Hurwitz criterion</span>
+      <span class="box-title" role="heading" aria-level="3">Routh–Hurwitz criterion</span>
       <p>The system with characteristic polynomial $\chi_A(t)$ is asymptotically stable if and only if all the leading principal minors of $H$ are positive:</p>
       \[ H_1 = a_1>0,\qquad
          H_2 = \begin{vmatrix}a_1&a_3\\1&a_2\end{vmatrix}>0,\qquad
@@ -345,7 +351,7 @@
 <section>
   <section class="dense">
     <div class="box example">
-      <span class="box-title">Example 18.3</span>
+      <span class="box-title" role="heading" aria-level="3">Example 18.3</span>
       <p>A matrix has characteristic polynomial $\ \chi_A(t) = t^4+8t^3+22t^2+33t+36$. Is the free system asymptotically stable?</p>
     </div>
     <div class="fragment">
@@ -373,7 +379,7 @@
     \[ \answer{\lambda_1=-3,\quad\lambda_2=-4\quad\text{and}\quad \lambda_{3,4}=\frac{-1\pm\sqrt{11}\,i}{2}} \]
     <p class="small muted">All four lie in the left half-plane: see the crosses on the "Where the eigenvalues live" slide.</p>
     <div class="fragment box key">
-      <span class="box-title">Note</span>
+      <span class="box-title" role="heading" aria-level="3">Note</span>
       <ol>
         <li>If any of the coefficients of the characteristic polynomial is non-positive, then the free system is <em>not</em> a.&nbsp;stable.</li>
         <li class="fragment">For a quadratic $\ \chi_A(t)=t^2+at+b$, the eigenvalues have negative real part iff $a, b>0$. <strong>It is left as an exercise to prove this.</strong></li>
@@ -473,7 +479,7 @@
 <!-- ===================================================== NEW: quick check -->
 <section class="dense">
   <div class="box check">
-    <span class="box-title">Quick check (5 minutes)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (5 minutes)</span>
     <p>(a) Use the Hurwitz matrix to decide whether $\ \chi_A(t)=t^3+2t^2+3t+1\ $ gives an asymptotically stable system.</p>
     <p>(b) Repeat for $\ \chi_A(t)=t^3+t^2+2t+3$.</p>
     <p>(c) Is $\ \dot{\mathbf{x}}=A\mathbf{x}\ $ with $\ A=\begin{bmatrix}-1&4\\-1&-1\end{bmatrix}\ $ asymptotically stable? (Use the quadratic note.)</p>
@@ -494,7 +500,7 @@
   <h3>Common mistakes</h3>
   <div class="cols even" style="align-items:start">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>Building $H$ with the coefficients in the wrong places: row 1 is $a_1,a_3,a_5,\dots$, row 2 is $1,a_2,a_4,\dots$, and each later pair of rows shifts one place right.</li>
         <li>Forgetting that $a_i=0$ for $i>n$.</li>
@@ -504,7 +510,7 @@
       </ul>
     </div>
     <div class="box check">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>$H_n=a_nH_{n-1}$, so the last minor is quick.</li>
         <li>For $n=2$: a.&nbsp;stable iff $\mathrm{tr}\,A<0$ and $\det A>0$.</li>
@@ -551,6 +557,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer

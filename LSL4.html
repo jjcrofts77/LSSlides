@@ -54,13 +54,13 @@
   <section class="dense">
     <h3>Jordan blocks</h3>
     <div class="box definition">
-      <span class="box-title">Jordan block</span>
+      <span class="box-title" role="heading" aria-level="4">Jordan block</span>
       <p>The <em>Jordan block</em> $J_{n_i}(\lambda)$ is the $n_i\times n_i$ matrix with $\lambda$ on the diagonal and ones directly <strong>above</strong> the diagonal:</p>
       \[ J_{n_i}(\lambda) = \begin{bmatrix}\lambda&1&0&\cdots &0\\ 0&\lambda&1&&0\\
          \vdots&&\ddots&\ddots&\\0&&&\lambda&1\\0&\cdots&&0&\lambda\end{bmatrix}\in\mathbb{R}^{n_i\times n_i} \]
     </div>
     <div class="fragment box example">
-      <span class="box-title">Example 4.1</span>
+      <span class="box-title" role="heading" aria-level="4">Example 4.1</span>
       \[ J_2(1) = \begin{bmatrix}1&1\\0&1\end{bmatrix}, \qquad J_3(-2) = \begin{bmatrix}-2&1&0\\0&-2&1\\0&0&-2\end{bmatrix}, \qquad J_1(3) = \begin{bmatrix}3\end{bmatrix} \]
     </div>
     <p class="small muted">Named after Camille Jordan: see his history slide in Lecture 2.</p>
@@ -72,7 +72,7 @@
     \[ J = \begin{bmatrix}J_{n_1}(\lambda_1)&&&\\&J_{n_2}(\lambda_2)&&\\&&\ddots&\\&&&J_{n_k}(\lambda_k)\end{bmatrix}\in\mathbb{R}^{n\times n},\qquad n_1+n_2+\cdots +n_k=n \]
     <p class="fragment"><strong>Note.</strong> Diagonal matrices are in JNF, since $1\times1$ blocks are allowed.</p>
     <div class="fragment box example">
-      <span class="box-title">Example 4.2</span>
+      <span class="box-title" role="heading" aria-level="4">Example 4.2</span>
       \[ \begin{bmatrix}3&0&0\\0&-2&1\\0&0&-2\end{bmatrix} = \begin{bmatrix}J_1(3)&\\&J_2(-2)\end{bmatrix},\qquad \begin{bmatrix}4&0\\0&5\end{bmatrix}=\begin{bmatrix}J_1(4)&\\&J_1(5)\end{bmatrix} \]
     </div>
   </section>
@@ -80,11 +80,11 @@
   <section class="dense">
     <h3>Every matrix has a JNF</h3>
     <div class="box theorem">
-      <span class="box-title">Key fact</span>
+      <span class="box-title" role="heading" aria-level="4">Key fact</span>
       <p>Every matrix $A\in\mathbb{R}^{n\times n}$ is similar to a Jordan matrix $J$: $\ A = PJP^{-1}\ $ for some invertible matrix $P$.</p>
     </div>
     <div class="box key fragment">
-      <span class="box-title">Note</span>
+      <span class="box-title" role="heading" aria-level="4">Note</span>
       <ol>
         <li>$J$ is unique up to reordering the blocks.</li>
         <li class="fragment">$J$ and $A$ have the same characteristic and minimal polynomials.</li>
@@ -129,7 +129,7 @@
     <p>Since $\ (A-\lambda I_2)\mathbf{u}_2 = \mathbf{u}_1\implies (A-\lambda I_2)^2\mathbf{u}_2 = (A-\lambda I_2)\mathbf{u}_1 = \mathbf{0}$, we often solve instead</p>
     \[ \answer{\begin{aligned} (A-\lambda I_2)\mathbf{u}_1 &= \mathbf{0} \\ (A-\lambda I_2)^2\mathbf{u}_2 &= \mathbf{0} \end{aligned}} \]
     <div class="fragment box key">
-      <span class="box-title">Note</span>
+      <span class="box-title" role="heading" aria-level="4">Note</span>
       <ol>
         <li>Vectors that solve the second equation are called <em>generalised eigenvectors</em>.</li>
         <li>The set of all of them, $\ \mathrm{Ker}\left[(A-\lambda I_2)^2\right] = \left\{\mathbf{u}\in\mathbb{R}^2 : (A-\lambda I_2)^2\mathbf{u}=\mathbf{0}\right\}$, is the <em>generalised eigenspace</em>.</li>
@@ -145,7 +145,7 @@
 <section>
   <section class="dense">
     <div class="box example">
-      <span class="box-title">Example 4.3</span>
+      <span class="box-title" role="heading" aria-level="3">Example 4.3</span>
       <p>Let $\ A = \begin{bmatrix}5&4&2&1\\0&1&-1&-1\\-1&-1&3&0\\1&1&-1&2\end{bmatrix}$. It can be shown that $\lambda_1=1$, $\lambda_2=2$ and $\lambda_{3,4}=4$. Find the GM of $\lambda=4$.</p>
     </div>
     <div class="fragment">
@@ -188,12 +188,12 @@
     <p>For $A\in\mathbb{R}^{2\times 2}$ there are two cases.</p>
     <div class="cols even" style="align-items:start">
       <div class="box key">
-        <span class="box-title">Case 1: $\ \chi_A(t)=(t-\lambda_1)(t-\lambda_2)$, $\ \lambda_1\neq\lambda_2$</span>
+        <span class="box-title" role="heading" aria-level="4">Case 1: $\ \chi_A(t)=(t-\lambda_1)(t-\lambda_2)$, $\ \lambda_1\neq\lambda_2$</span>
         <p>The eigenvalues are distinct, AM $=$ GM $=1$ for both, and $J$ is diagonal:</p>
         \[ J = \begin{bmatrix}\lambda_1&0\\0&\lambda_2\end{bmatrix} \]
       </div>
       <div class="box key fragment">
-        <span class="box-title">Case 2: $\ \chi_A(t)=(t-\lambda)^2$</span>
+        <span class="box-title" role="heading" aria-level="4">Case 2: $\ \chi_A(t)=(t-\lambda)^2$</span>
         <p>First compute the eigenspace for $\lambda$.</p>
         <ul>
           <li>If GM $=2$: $\ J = \begin{bmatrix}\lambda&0\\0&\lambda\end{bmatrix}$.</li>
@@ -231,7 +231,7 @@
 <section>
   <section>
     <div class="box example">
-      <span class="box-title">Example 4.4</span>
+      <span class="box-title" role="heading" aria-level="3">Example 4.4</span>
       <p>Compute the Jordan normal form of $\ A = \begin{bmatrix}4&1\\-1&6\end{bmatrix}$.</p>
     </div>
     <div class="fragment">
@@ -302,7 +302,7 @@
 <!-- ===================================================== NEW: quick check -->
 <section class="dense">
   <div class="box check">
-    <span class="box-title">Quick check (3 minutes)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (3 minutes)</span>
     <p>(a) Is $\ \begin{bmatrix}3&0&0\\0&3&1\\0&0&5\end{bmatrix}\ $ in Jordan normal form?</p>
     <p>(b) Find the JNF of $\ A=\begin{bmatrix}3&1\\-1&1\end{bmatrix}$, and an eigenvector $\mathbf{u}$ and generalised eigenvector $\mathbf{v}$.</p>
   </div>
@@ -318,7 +318,7 @@
   <h3>Common mistakes</h3>
   <div class="cols even" style="align-items:start">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>Choosing $\mathbf{v}$ <em>in</em> the eigenspace: then $\mathbf{u}=(A-\lambda I)\mathbf{v}=\mathbf{0}$ and $P$ is not invertible.</li>
         <li>Putting the columns in the wrong order: $P=[\mathbf{u}\ \mathbf{v}]$, eigenvector first, gives $J$ with the $1$ <strong>above</strong> the diagonal.</li>
@@ -327,7 +327,7 @@
       </ul>
     </div>
     <div class="box check">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>$\det P\neq0$.</li>
         <li>$AP=PJ$ is quicker to check than $P^{-1}AP=J$.</li>
@@ -373,6 +373,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer

@@ -62,7 +62,7 @@
     \[ \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}+B\mathbf{u}(t), \qquad \mathbf{x}(0)=\mathbf{x}_0 \]
     <p>is controllable if and only if there is <strong>no</strong> non-zero vector $\mathbf{x}$ with $\ \mathbf{x}^Te^{At}B = \mathbf{0}^T\ $ for all $t\in[0,t_f]$.</p>
     <div class="fragment box definition">
-      <span class="box-title">The controllability matrix</span>
+      <span class="box-title" role="heading" aria-level="4">The controllability matrix</span>
       \[ \answer{G = \begin{bmatrix}B & AB & A^2B & \cdots & A^{n-1}B\end{bmatrix}\in\mathbb{R}^{n\times np}} \]
       <p>where $A\in\mathbb{R}^{n\times n}$ and $B\in\mathbb{R}^{n\times p}$ ($p$ inputs).</p>
     </div>
@@ -92,7 +92,7 @@
     </div>
     <p class="fragment">In particular $\mathbf{x}_1^TG = \mathbf{0}^T$, so $G$ is not of full rank.</p>
     <div class="fragment box theorem">
-      <span class="box-title">Theorem (the rank test)</span>
+      <span class="box-title" role="heading" aria-level="4">Theorem (the rank test)</span>
       <p>The system $\dot{\mathbf{x}}=A\mathbf{x}+B\mathbf{u}$ is controllable <strong>if and only if</strong> $\mathrm{rank}\,G = n$. For one input ($p=1$), $G$ is square: controllable $\iff |G|\neq0$.</p>
     </div>
     <aside class="notes">Corrected: the original said "for all r in Z^+", which can be read as excluding r = 0; the r = 0 case (x1^T B = 0) is needed.</aside>
@@ -128,7 +128,7 @@
 <section>
   <section class="dense">
     <div class="box example">
-      <span class="box-title">Example 16.1</span>
+      <span class="box-title" role="heading" aria-level="3">Example 16.1</span>
       <p>By computing the controllability matrix $G$, decide whether the system $\ \dot{\mathbf{x}} = A\mathbf{x}+Bu(t)\ $ with</p>
       \[ A = \begin{bmatrix}0&1&1\\-1&-2&-1\\3&5&2\end{bmatrix},\qquad B=\begin{bmatrix}0\\1\\0\end{bmatrix} \]
       <p>is controllable.</p>
@@ -152,7 +152,7 @@
 <!-- ===================================================== Ex 16.2 -->
 <section class="dense">
   <div class="box example">
-    <span class="box-title">Example 16.2</span>
+    <span class="box-title" role="heading" aria-level="3">Example 16.2</span>
     <p>By computing $G$, decide whether $\ \dot{\mathbf{x}} = A\mathbf{x}+Bu(t)\ $ with</p>
     \[ A = \begin{bmatrix}0&1&0\\0&0&1\\0&1&0\end{bmatrix},\qquad B=\begin{bmatrix}0\\1\\1\end{bmatrix} \]
     <p>is controllable.</p>
@@ -182,13 +182,13 @@
     <h3>Application (ctd): apply the rank test</h3>
     <div class="cols even" style="align-items:start">
       <div class="box example">
-        <span class="box-title">Stimulate region 1: $B = (1,0,0)^T$</span>
+        <span class="box-title" role="heading" aria-level="4">Stimulate region 1: $B = (1,0,0)^T$</span>
         \[ AB = \begin{bmatrix}-1\\1\\0\end{bmatrix},\quad A^2B = \begin{bmatrix}1\\-2\\1\end{bmatrix} \]
         \[ G = \begin{bmatrix}1&-1&1\\0&1&-2\\0&0&1\end{bmatrix},\quad |G| = 1 \]
         <p><strong>Controllable:</strong> one electrode can steer all three regions.</p>
       </div>
       <div class="box example fragment">
-        <span class="box-title">Stimulate region 3: $B = (0,0,1)^T$</span>
+        <span class="box-title" role="heading" aria-level="4">Stimulate region 3: $B = (0,0,1)^T$</span>
         \[ AB = \begin{bmatrix}0\\0\\-1\end{bmatrix},\quad A^2B = \begin{bmatrix}0\\0\\1\end{bmatrix} \]
         \[ G = \begin{bmatrix}0&0&0\\0&0&0\\1&-1&1\end{bmatrix},\quad \mathrm{rank}\,G = 1 \]
         <p><strong>Not controllable:</strong> region 3 feeds nothing, so regions 1 and 2 are out of reach.</p>
@@ -216,7 +216,7 @@
     \[ \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}+B\mathbf{u}(t), \quad \mathbf{x}(0)=\mathbf{x}_0 \qquad(*) \]
     <p>suppose we cannot measure $\mathbf{x}$ directly, only the output $\ \mathbf{y}=C\mathbf{x}$, with $C\in\mathbb{R}^{q\times n}$.</p>
     <div class="fragment box definition">
-      <span class="box-title">Definition 16.1 (observability)</span>
+      <span class="box-title" role="heading" aria-level="4">Definition 16.1 (observability)</span>
       <p>The system (*) is <em>observable</em> on the interval $[0, t_f]$ if knowledge of the input $\mathbf{u}(t)$ and the output $\mathbf{y}(t)$ for all $t\in[0, t_f]$ is sufficient to determine the initial state $\mathbf{x}(0)$ uniquely.</p>
     </div>
     <p class="fragment small">Once $\mathbf{x}(0)$ is known, $\mathbf{x}(t)$ follows for every $t$ (Lecture 15), so this is the same as recovering the whole trajectory.</p>
@@ -227,7 +227,7 @@
     <h3>The observability matrix</h3>
     <p>It can be shown that (*) is observable if and only if the <em>observability matrix</em></p>
     <div class="box definition">
-      <span class="box-title">The observability matrix</span>
+      <span class="box-title" role="heading" aria-level="4">The observability matrix</span>
       \[ \answer{\theta = \begin{bmatrix}C\\CA\\\vdots\\CA^{n-1}\end{bmatrix}\in\mathbb{R}^{nq\times n}} \]
     </div>
     <p>has full rank $n$. Recall $C\in \mathbb{R}^{q\times n}$ and $A\in\mathbb{R}^{n\times n}$.</p>
@@ -245,7 +245,7 @@
 <!-- ===================================================== Ex 16.3 -->
 <section class="dense">
   <div class="box example">
-    <span class="box-title">Example 16.3</span>
+    <span class="box-title" role="heading" aria-level="3">Example 16.3</span>
     <p>Let $\ A=\begin{bmatrix}0&1&1\\-1&-2&-1\\3&5&2\end{bmatrix}$ and $C=\begin{bmatrix}1&0&0\end{bmatrix}$.</p>
     <p>$y = C\mathbf{x} = x^{(1)}$, i.e. we measure only the first variable. Is the system observable?</p>
   </div>
@@ -261,7 +261,7 @@
 <section>
   <section>
     <div class="box example">
-      <span class="box-title">Example 16.4</span>
+      <span class="box-title" role="heading" aria-level="3">Example 16.4</span>
       <p>Show that the system $\ \dot{\mathbf{x}}=A\mathbf{x}+Bu,\ \ y=C\mathbf{x}\ $ with</p>
       \[ A=\begin{bmatrix}1&-1&0\\1&0&1\\0&1&k\end{bmatrix},\quad B=\begin{bmatrix}0\\0\\1\end{bmatrix},\quad C=\begin{bmatrix}-1&1&0\end{bmatrix} \]
       <p>is controllable whatever the value of the constant $k$, and observable for all values of $k$ except one, which is to be determined.</p>
@@ -312,7 +312,7 @@
 <!-- ===================================================== NEW: quick check -->
 <section>
   <div class="box check">
-    <span class="box-title">Quick check (3 minutes)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (3 minutes)</span>
     <p>(a) With $A=\begin{bmatrix}1&0\\0&2\end{bmatrix}$, which input matrix makes $\dot{\mathbf{x}}=A\mathbf{x}+Bu$ controllable?</p>
     <ol class="choices">
       <li>$B=(1,0)^T$</li>
@@ -334,7 +334,7 @@
   <h3>Common mistakes</h3>
   <div class="cols even" style="align-items:start">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>Multiplying in the wrong order: $G$ uses $AB$ (columns), $\theta$ uses $CA$ (rows), never $BA$ or $AC$.</li>
         <li>Computing $A^2$ first: $A^2B = A(AB)$ and $CA^2=(CA)A$ are quicker.</li>
@@ -344,7 +344,7 @@
       </ul>
     </div>
     <div class="box check">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>$G$ is $n\times np$; $\theta$ is $nq\times n$.</li>
         <li>Two equal (or proportional) rows or columns mean the rank is not full.</li>
@@ -391,6 +391,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer

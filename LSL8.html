@@ -80,7 +80,7 @@
     <h3>The exponential of a Jordan block</h3>
     <p>So if we can exponentiate a Jordan block, we can exponentiate <em>any</em> matrix.</p>
     <div class="fragment box theorem">
-      <span class="box-title">Key fact</span>
+      <span class="box-title" role="heading" aria-level="4">Key fact</span>
       <p>If $A$ and $B$ <strong>commute</strong> ($AB=BA$), then $\ e^{At}e^{Bt} = e^{(A+B)t}$.</p>
     </div>
     <div class="fragment">
@@ -137,7 +137,7 @@
 <section>
   <section>
     <div class="box example">
-      <span class="box-title">Example 8.1</span>
+      <span class="box-title" role="heading" aria-level="3">Example 8.1</span>
       <p>Compute $e^{Jt}$ for</p>
       \[ J = \begin{bmatrix}1&&&&&\\&-1&&&&\\&&-1&&&\\&&&-2&1&0\\&&&0&-2&1\\&&&0&0&-2\end{bmatrix} = \begin{bmatrix}J_1(1)&&&\\&J_1(-1)&&\\&&J_1(-1)&\\&&&J_3(-2)\end{bmatrix}. \]
     </div>
@@ -163,7 +163,7 @@
 <section>
   <section id="Ex8p2">
     <div class="box example">
-      <span class="box-title">Example 8.2</span>
+      <span class="box-title" role="heading" aria-level="3">Example 8.2</span>
       <p>Let $\ A = \begin{bmatrix}-2&1&-1\\0&0&-2\\-4&2&0\end{bmatrix}\ $ with $A=HJH^{-1}$, where</p>
       \[ H = \begin{bmatrix}1&-1&0\\1&-2&0\\1&0&1\end{bmatrix},\quad H^{-1} = \begin{bmatrix}2&-1&0\\1&-1&0\\-2&1&1\end{bmatrix},\quad J = \begin{bmatrix}-2&0&0\\0&0&1\\0&0&0\end{bmatrix}. \]
       <p>Compute the matrix exponential of $A$.</p>
@@ -214,7 +214,7 @@
     <h3>Properties of the matrix exponential</h3>
     <p>Recall that $\ e^{At}=I+At+\dfrac{A^2t^2}{2!}+\dfrac{A^3t^3}{3!}+\cdots =\displaystyle\sum_{r=0}^\infty \frac{A^rt^r}{r!}$.</p>
     <div class="fragment box key">
-      <span class="box-title">Some important properties</span>
+      <span class="box-title" role="heading" aria-level="4">Some important properties</span>
       <ol>
         <li>If $A=HJH^{-1}$ then $\ e^{A}=e^{HJH^{-1}} = He^{J}H^{-1}$.</li>
         <li class="fragment">If $A\in\mathbb{R}^{n\times n}$ then $\ e^{At}\big|_{t=0} = I_n$.</li>
@@ -291,7 +291,7 @@
 <!-- ===================================================== NEW: quick check -->
 <section class="dense">
   <div class="box check">
-    <span class="box-title">Quick check (3 minutes)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (3 minutes)</span>
     <p>(a) Write down $e^{Jt}$ for $\ J=J_1(1)\oplus J_2(-3)$.</p>
     <p>(b) $N=\begin{bmatrix}0&2\\0&0\end{bmatrix}$ satisfies $N^2=0$. What is $e^{Nt}$?</p>
     <p>(c) True or false: $e^{(A+B)t}=e^{At}e^{Bt}$ for all square matrices $A$, $B$ of the same size.</p>
@@ -309,7 +309,7 @@
   <h3>Common mistakes</h3>
   <div class="cols even" style="align-items:start">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>Exponentiating a Jordan block entry by entry: $e^{J_2(\lambda)t}$ has corner $te^{\lambda t}$, not $e^{t}$.</li>
         <li>Using $e^{(A+B)t}=e^{At}e^{Bt}$ when $A$ and $B$ do not commute.</li>
@@ -318,7 +318,7 @@
       </ul>
     </div>
     <div class="box check">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>At $t=0$ your answer must be $I$ (Ex 8.2: check it!).</li>
         <li>$\frac{\mathrm{d}}{\mathrm{d}t}e^{At}\big|_{t=0}=A$.</li>
@@ -365,6 +365,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer

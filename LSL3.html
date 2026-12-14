@@ -74,6 +74,8 @@
   </section>
 
   <section>
+    <h3 class="sr-only">Linear algebra background (continued)</h3>
+
     <ol start="4">
       <li>The <em>algebraic multiplicity</em> (AM) of an eigenvalue $\lambda_i$ is the number of times $(t-\lambda_i)$ occurs as a factor of $\chi_A(t)$. For example,
         \[ \chi_A(t) = (t-2)^2(t-1)(t+3)^3 \]
@@ -100,7 +102,7 @@
       <li>For any invertible matrix $Q$, the expression $A=QBQ^{-1}$ is called a <em>similarity transformation</em>, and $A$ and $B$ are said to be <em>similar</em>.</li>
     </ol>
     <div class="fragment box key">
-      <span class="box-title">Note</span>
+      <span class="box-title" role="heading" aria-level="3">Note</span>
       <ul>
         <li>By 6., $A$ is similar to a diagonal matrix $D$ if and only if AM $=$ GM for <em>every</em> eigenvalue.</li>
         <li>From the previous lecture, there is <strong>always</strong> a similarity transformation $P$ with $A=PJP^{-1}$, where $J$ is the <strong>Jordan normal form</strong> of $A$.</li>
@@ -113,7 +115,7 @@
 <section>
   <section class="dense">
     <div class="box example">
-      <span class="box-title">Example 3.1</span>
+      <span class="box-title" role="heading" aria-level="3">Example 3.1</span>
       <p>The matrices $\ A_1 = \begin{bmatrix}1&0\\0&1\end{bmatrix}\ $ and $\ A_2 = \begin{bmatrix}1&1\\0&1\end{bmatrix}\ $ have the same characteristic polynomial,
       $\ \chi_{A_1}(t) = \chi_{A_2}(t) = (t-1)^2$, so $\lambda=1$ has AM $=2$ in both cases. <strong>What about the GM?</strong></p>
     </div>
@@ -162,7 +164,7 @@
   <section>
     <h3>The Cayley–Hamilton theorem</h3>
     <div class="box theorem">
-      <span class="box-title">Theorem 3.1 (Cayley–Hamilton)</span>
+      <span class="box-title" role="heading" aria-level="4">Theorem 3.1 (Cayley–Hamilton)</span>
       <p>A square matrix $A\in\mathbb{R}^{n\times n}$ satisfies its own characteristic equation:</p>
       \[ \chi_A(A) = 0 \]
     </div>
@@ -172,7 +174,7 @@
 
   <section>
     <div class="box example">
-      <span class="box-title">Example 3.2</span>
+      <span class="box-title" role="heading" aria-level="3">Example 3.2</span>
       <p>Verify the Cayley–Hamilton theorem for $\ A=\begin{bmatrix}1&1\\2&1\end{bmatrix}$.</p>
     </div>
     <div class="fragment">
@@ -222,7 +224,7 @@
   <section>
     <h3>Using Cayley–Hamilton to compute powers</h3>
     <div class="box example">
-      <span class="box-title">Example 3.3</span>
+      <span class="box-title" role="heading" aria-level="4">Example 3.3</span>
       <p>For $\ A=\begin{bmatrix}1&2\\3&4\end{bmatrix}$, express powers of $A$, and $A^{-1}$, in terms of $A$ and $I_2$.</p>
     </div>
     <div class="fragment">
@@ -290,11 +292,11 @@
   <section>
     <h3>The minimal polynomial</h3>
     <div class="box definition">
-      <span class="box-title">Definition 3.1 (minimal polynomial)</span>
+      <span class="box-title" role="heading" aria-level="4">Definition 3.1 (minimal polynomial)</span>
       <p>The <em>minimal polynomial</em> $m_A(t)$ of $A$ is the monic polynomial of least degree such that $\ m_A(A) = 0$.</p>
     </div>
     <div class="fragment box key">
-      <span class="box-title">Note</span>
+      <span class="box-title" role="heading" aria-level="4">Note</span>
       <ol>
         <li><em>Monic</em> means the coefficient of the highest power of $t$ is $1$.</li>
         <li>$m_A(t)$ is unique and <strong>divides</strong> the characteristic polynomial, so the factors of $m_A(t)$ are factors of $\chi_A(t)$.</li>
@@ -307,7 +309,7 @@
 
   <section>
     <div class="box example">
-      <span class="box-title">Example 3.4</span>
+      <span class="box-title" role="heading" aria-level="3">Example 3.4</span>
       <p>Find the minimal polynomial of $A_2=\begin{bmatrix}1&1\\0&1\end{bmatrix}$ from Example 3.1, for which $\chi_{A_2}(t)=(t-1)^2$.</p>
     </div>
     <div class="fragment">
@@ -322,7 +324,7 @@
 
   <section>
     <div class="box example">
-      <span class="box-title">Example 3.5</span>
+      <span class="box-title" role="heading" aria-level="3">Example 3.5</span>
       <p>Find the minimal polynomial of $\ A_3 = \begin{bmatrix}1&1&0\\0&1&0\\0&0&1\end{bmatrix}$.</p>
     </div>
     <div class="fragment">
@@ -340,7 +342,7 @@
   <section class="dense">
     <h3>The minimal polynomial and Jordan blocks</h3>
     <div class="box key">
-      <span class="box-title">Reading the Jordan structure from $m_A$</span>
+      <span class="box-title" role="heading" aria-level="4">Reading the Jordan structure from $m_A$</span>
       <p>The power of $(t-\lambda)$ in $m_A(t)$ equals the size of the <strong>largest</strong> Jordan block for $\lambda$ (Lecture 2).</p>
     </div>
     <div class="cols" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start">
@@ -367,7 +369,7 @@
 <!-- ===================================================== NEW: quick check -->
 <section class="dense">
   <div class="box check">
-    <span class="box-title">Quick check (3 minutes)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (3 minutes)</span>
     <p>(a) For $A=\begin{bmatrix}0&1\\-2&3\end{bmatrix}$, Cayley–Hamilton gives $A^2=$</p>
     <p>&nbsp;&nbsp;<strong>A.</strong> $3A-2I_2$ &emsp; <strong>B.</strong> $3A+2I_2$ &emsp; <strong>C.</strong> $-3A+2I_2$ &emsp; <strong>D.</strong> $2A-3I_2$</p>
     <p>(b) Find the minimal polynomial of $\ \begin{bmatrix}2&0&0\\0&2&0\\0&0&3\end{bmatrix}$.</p>
@@ -383,7 +385,7 @@
   <h3>Common mistakes</h3>
   <div class="cols even" style="align-items:start">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>Forgetting the identity: $A^2-5A-2$ makes no sense; it must be $A^2-5A-2I_2$.</li>
         <li>"Proving" Cayley–Hamilton by putting $t=A$ inside the determinant: $|A-AI|$ is a number, but $\chi_A(A)$ is a matrix.</li>
@@ -392,7 +394,7 @@
       </ul>
     </div>
     <div class="box check">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>Check $\chi_A(A)=0$ numerically for small matrices (Example 3.2).</li>
         <li>$\deg m_A \le n$ and $m_A$ divides $\chi_A$.</li>
@@ -441,6 +443,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer

@@ -53,7 +53,7 @@
 <section>
   <section>
     <div class="box example">
-      <span class="box-title">Example 6.1</span>
+      <span class="box-title" role="heading" aria-level="3">Example 6.1</span>
       <p>Compute the JNF of $\ A = \begin{bmatrix}10&-1\\16&2\end{bmatrix}$.</p>
     </div>
     <div class="fragment">
@@ -113,7 +113,7 @@
 <section>
   <section class="dense">
     <div class="box example">
-      <span class="box-title">Example 6.2</span>
+      <span class="box-title" role="heading" aria-level="3">Example 6.2</span>
       <p>Compute the JNF of $\ A = \begin{bmatrix}5&-1&-3\\1&2&-1\\1&0&1\end{bmatrix}$.</p>
     </div>
     <div class="fragment">
@@ -175,7 +175,7 @@
 <section>
   <section>
     <div class="box example">
-      <span class="box-title">Example 6.3</span>
+      <span class="box-title" role="heading" aria-level="3">Example 6.3</span>
       <p>Compute the JNF of $\ A = \begin{bmatrix}0&1&2\\0&0&3\\0&0&0\end{bmatrix}$.</p>
     </div>
     <div class="fragment">
@@ -217,7 +217,7 @@
 <!-- ===================================================== NEW: quick check -->
 <section class="dense">
   <div class="box check">
-    <span class="box-title">Quick check (4 minutes)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (4 minutes)</span>
     <p>Let $\ A=\begin{bmatrix}2&0&0\\1&2&0\\0&0&3\end{bmatrix}$.</p>
     <p>(a) Find $\chi_A(t)$ and the GM of each eigenvalue. What is $J$?</p>
     <p>(b) With $\mathbf{v}=(1,0,0)^T$, $\ \mathbf{u}=(A-2I_3)\mathbf{v}$ and $\mathbf{u}_1=(0,0,1)^T$, which $P$ gives $P^{-1}AP=J_2(2)\oplus J_1(3)$?</p>
@@ -234,7 +234,7 @@
   <h3>Common mistakes</h3>
   <div class="cols even" style="align-items:start">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>Reading off eigenvector components wrongly from the reduced system: always substitute back to check $A\mathbf{u}=\lambda\mathbf{u}$.</li>
         <li>When $\lambda=0$, forgetting that $A-\lambda I=A$: the eigenspace is just $\mathrm{Ker}\,A$.</li>
@@ -243,7 +243,7 @@
       </ul>
     </div>
     <div class="box check">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>$\mathbf{u}=(A-\lambda I)\mathbf{v}$ must lie in the eigenspace (Ex 6.1: $(4,16)^T=4(1,4)^T$).</li>
         <li>$\mathrm{Ker}[(A-\lambda I)] \subset \mathrm{Ker}[(A-\lambda I)^2]$.</li>
@@ -288,6 +288,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer

@@ -62,7 +62,7 @@
     <p>Let us now return to controlled systems of the form</p>
     \[ \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}+B\mathbf{u},\qquad \mathbf{x}(0)=\mathbf{x}_0. \]
     <div class="box definition">
-      <span class="box-title">Definition</span>
+      <span class="box-title" role="heading" aria-level="4">Definition</span>
       <p>The system is <em>stable for bounded inputs</em> if, for a given initial condition $\mathbf{x}_0$ and non-negative constant $L$ with</p>
       \[ \|\mathbf{u}(t)\| \leq L \quad \forall t\geq 0, \]
       <p>there exists an $M>0$ such that $\ \|\mathbf{x}(t)\| &lt; M \quad \forall t\geq 0.$</p>
@@ -91,7 +91,7 @@
     <p>Now suppose that in addition we consider the output</p>
     \[ \mathbf{y}=C\mathbf{x}. \]
     <div class="box definition">
-      <span class="box-title">Definition</span>
+      <span class="box-title" role="heading" aria-level="4">Definition</span>
       <p>The system is <em>bounded input bounded output (BIBO) stable</em> if $\mathbf{x}(t)$ in the definition of bounded-input stability can be replaced by $\mathbf{y}(t)$.</p>
     </div>
     <div class="fragment">
@@ -107,7 +107,7 @@
 <section>
   <section class="dense">
     <div class="box example">
-      <span class="box-title">Example 19.1</span>
+      <span class="box-title" role="heading" aria-level="3">Example 19.1</span>
       <p>Discuss the BIBO stability of the controllable and observable system</p>
       \[ \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t}=A\mathbf{x}+B\mathbf{u},\qquad \mathbf{y}=C\mathbf{x} \]
       <p>when the matrix $A$ is similar to the following Jordan normal forms</p>
@@ -119,6 +119,8 @@
   </section>
 
   <section>
+    <h3 class="sr-only">Bounded input, bounded output (BIBO) (continued)</h3>
+
     <div>
       <p class="solution-label">Solution</p>
       <p>(i) Taking the real form,</p>
@@ -140,6 +142,8 @@
   </section>
 
   <section>
+    <h3 class="sr-only">Example 19.1(i): why "bounded" is not enough (continued)</h3>
+
     <p>(ii)</p>
     \[ e^{Jt} = \begin{bmatrix}e^{-t}&te^{-t}&0&0\\0&e^{-t}&0&0\\0&0&e^{-3t}\cos{2t}&-e^{-3t}\sin{2t}\\0&0&e^{-3t}\sin{2t}&e^{-3t}\cos{2t}\end{bmatrix}\to 0\quad \text{as}\quad t\to \infty. \]
     <p>Since the free system is asymptotically stable, the control system is $\ \answer{\text{BIBO stable}}$</p>
@@ -155,7 +159,7 @@
 <section>
   <section class="dense">
     <div class="box example">
-      <span class="box-title">Example 19.2</span>
+      <span class="box-title" role="heading" aria-level="3">Example 19.2</span>
       <p>Discuss the BIBO stability of a controllable and observable system of the form</p>
       \[ \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t}=A\mathbf{x}+B\mathbf{u},\qquad \mathbf{y}=C\mathbf{x} \]
       <p>when $A$ has characteristic polynomial</p>
@@ -170,6 +174,8 @@
   </section>
 
   <section class="denser">
+    <h3 class="sr-only">Example 19.1(i): why "bounded" is not enough (continued)</h3>
+
     <p>Thus</p>
     \[ H_1 =\answer{\alpha>0} \qquad H_2=\begin{vmatrix}\alpha&\alpha\\1&1+\alpha\end{vmatrix} = \alpha^2+\alpha-\alpha=\answer{\alpha^2>0} \]
     <p>and</p>
@@ -220,7 +226,7 @@
     \end{aligned} \]
     <p class="fragment">Here we have constructed a <em>closed loop system</em>, since the control $\mathbf{u}$ depends upon the state $\mathbf{x}$, as opposed to an <em>open loop system</em>.</p>
     <div class="fragment box key">
-      <span class="box-title">Key point</span>
+      <span class="box-title" role="heading" aria-level="4">Key point</span>
       <p>The stability of the closed loop system is determined by the free system</p>
       \[ \answer{\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = \left(A+BK\right)\mathbf{x}} \]
     </div>
@@ -254,7 +260,7 @@
 <!-- ===================================================== Example 19.3 -->
 <section class="denser">
   <div class="box example">
-    <span class="box-title">Example 19.3</span>
+    <span class="box-title" role="heading" aria-level="3">Example 19.3</span>
     <p>Determine whether the system</p>
     \[ \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}+Bu,\qquad A=\begin{bmatrix}1&0&4\\-1&-1&-2\\1&2&-1\end{bmatrix}, \qquad B=\begin{bmatrix}1\\0\\0\end{bmatrix} \]
     <p>is BIBO stable.</p>
@@ -275,7 +281,7 @@
 <section>
   <section class="dense">
     <div class="box example">
-      <span class="box-title">Example 19.4</span>
+      <span class="box-title" role="heading" aria-level="3">Example 19.4</span>
       <p>Determine a range of $\alpha$ values for which the system in Example 19.3 can be stabilised using feedback of the form $\ u=K\mathbf{x}+v$, where</p>
       \[ K = \begin{bmatrix}\alpha&0&-4\end{bmatrix}. \]
     </div>
@@ -290,6 +296,8 @@
   </section>
 
   <section class="dense">
+    <h3 class="sr-only">Feedback in the real world (continued)</h3>
+
     <p>Thus the free system is</p>
     \[ \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = \begin{bmatrix}1+\alpha&0&0\\-1&-1&-2\\1&2&-1\end{bmatrix}\mathbf{x}. \]
     <div class="fragment">
@@ -323,7 +331,7 @@
 <!-- ===================================================== NEW: quick check -->
 <section class="dense">
   <div class="box check">
-    <span class="box-title">Quick check (4 minutes)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (4 minutes)</span>
     <p>(a) Is $\ \dot x=-x+u,\ y=x\ $ BIBO stable? Is $\ \dot x=u,\ y=x$?</p>
     <p>(b) Let $A=\begin{bmatrix}0&1\\2&-1\end{bmatrix}$, $B=\begin{bmatrix}0\\1\end{bmatrix}$. Show that $\dot{\mathbf{x}}=A\mathbf{x}$ is unstable.</p>
     <p>(c) With $u=K\mathbf{x}+v$ and $K=\begin{bmatrix}k&0\end{bmatrix}$, for which $k$ is the closed loop system asymptotically stable?</p>
@@ -341,7 +349,7 @@
   <h3>Common mistakes</h3>
   <div class="cols even" style="align-items:start">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>"Bounded" is not "asymptotically stable": eigenvalues on the imaginary axis ($\pm i\omega$ or $0$) mean <strong>not</strong> BIBO stable.</li>
         <li>Writing $A+KB$ or $AK+B$: the closed loop matrix is $A+BK$ ($B$ is $n\times m$, $K$ is $m\times n$).</li>
@@ -350,7 +358,7 @@
       </ul>
     </div>
     <div class="box check">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>$BK$ is $n\times n$, the same size as $A$.</li>
         <li>Trace check: $\mathrm{tr}(A+BK)$ is the sum of the eigenvalues.</li>
@@ -398,6 +406,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer

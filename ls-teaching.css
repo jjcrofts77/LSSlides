@@ -157,3 +157,13 @@
 /* white-background raster figures: multiply makes white take the slide colour */
 .reveal img.blend { mix-blend-mode: multiply; }
 .reveal .box ol, .reveal .box ul { margin-top: 0.2em; margin-bottom: 0.2em; }
+
+/* --- accessibility (2026-12-14) ---------------------------------------- */
+/* text for screen readers only (e.g. headings on continuation slides) */
+.reveal .sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+/* visible keyboard focus for links, buttons, sliders and the simulations */
+.reveal a:focus-visible, .reveal button:focus-visible, .reveal input:focus-visible,
+.reveal [tabindex]:focus-visible { outline: 3px solid var(--ac-accent); outline-offset: 3px; }

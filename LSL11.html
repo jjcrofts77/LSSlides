@@ -98,7 +98,7 @@
     <h3>Regular transition matrices</h3>
     <p>A condition on $P$ ensures that $\lambda=1$ is strictly dominant, and so that $\mathbf{x}_{k+1}=P^T\mathbf{x}_k$ converges.</p>
     <div class="fragment box definition">
-      <span class="box-title">Definition 11.1</span>
+      <span class="box-title" role="heading" aria-level="4">Definition 11.1</span>
       <p>A transition matrix $P$ is <em>regular</em> if there is an integer $r\ge1$ such that every entry of $P^r$ is positive: $\left(P^r\right)_{ij} &gt; 0$ for all $i, j$.</p>
     </div>
     <div class="fragment">
@@ -110,7 +110,7 @@
 
   <section>
     <div class="box theorem">
-      <span class="box-title">Theorem 11.1</span>
+      <span class="box-title" role="heading" aria-level="3">Theorem 11.1</span>
       <p>If the transition matrix $P$ is regular, then for <strong>every</strong> initial probability vector $\mathbf{x}_0$ the sequence $\mathbf{x}_0, \mathbf{x}_1, \mathbf{x}_2,\ldots$ given by $\mathbf{x}_{k+1}=P^T\mathbf{x}_k$ converges to the same constant vector $\mathbf{x}^*$: the eigenvector of $P^T$ for $\lambda=1$, normalised so its entries sum to 1.</p>
     </div>
     <p class="fragment">The state diagram is often the quickest way to decide whether a transition matrix is regular.</p>
@@ -143,7 +143,7 @@
 <section>
   <section>
     <div class="box example">
-      <span class="box-title">Example 11.1</span>
+      <span class="box-title" role="heading" aria-level="3">Example 11.1</span>
       <p>Let $\ P = \begin{bmatrix}0.2&0.8\\0.6&0.4\end{bmatrix}$. Then $P$ is clearly regular: take $r=1$.</p>
     </div>
     <div class="fragment">
@@ -181,7 +181,7 @@
 <section>
   <section class="dense">
     <div class="box example">
-      <span class="box-title">Example 11.2</span>
+      <span class="box-title" role="heading" aria-level="3">Example 11.2</span>
       <p>Which of the following matrices are regular?</p>
       \[ P_1 = \begin{bmatrix}1&0\\\frac{1}{2}&\frac{1}{2}\end{bmatrix},\qquad P_2 = \begin{bmatrix}\frac{2}{5}&0&\frac{3}{5}&0\\0&\frac{4}{9}&0&\frac{5}{9}\\\frac{1}{2}&0&\frac{1}{2}&0\\0&\frac{1}{3}&0&\frac{2}{3}\end{bmatrix}, \qquad P_3 = \begin{bmatrix}\frac{1}{4}&\frac{3}{4}&0\\\frac{1}{3}&0&\frac{2}{3}\\0&\frac{4}{7}&\frac{3}{7}\end{bmatrix} \]
     </div>
@@ -251,7 +251,7 @@
 <section>
   <section>
     <div class="box example">
-      <span class="box-title">Example 11.3</span>
+      <span class="box-title" role="heading" aria-level="3">Example 11.3</span>
       <p>A Markov process has transition matrix</p>
       \[ P = \begin{bmatrix}0.8&0&0.2&0\\0.2&0.6&0&0.2\\0&0&1&0\\0&0&0.4&0.6\end{bmatrix}. \]
       <p>(a) If there are initially 200 elements in each of the four states, how many are in each state after one transition?</p>
@@ -312,7 +312,7 @@
 <!-- ===================================================== NEW: quick check -->
 <section class="dense">
   <div class="box check">
-    <span class="box-title">Quick check (4 minutes)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (4 minutes)</span>
     <p>(a) Is $\ Q=\begin{bmatrix}0&1\\\frac12&\frac12\end{bmatrix}\ $ regular? If so, find its equilibrium vector.</p>
     <p>(b) Is $\ \begin{bmatrix}\frac12&\frac12&0\\\frac12&\frac12&0\\0&0&1\end{bmatrix}\ $ regular?</p>
     <p>(c) True or false: if every state can reach every other state, the matrix is regular.</p>
@@ -330,7 +330,7 @@
   <h3>Common mistakes</h3>
   <div class="cols even" style="align-items:start">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>Checking only $P$ for zeros: a zero in $P$ does not stop regularity ($P_3$); you need some power with <em>no</em> zeros.</li>
         <li>Thinking "one communicating class" means regular (it can still cycle).</li>
@@ -339,7 +339,7 @@
       </ul>
     </div>
     <div class="box check">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>$\mathbf{x}^*$ has non-negative entries summing to 1 and satisfies $P^T\mathbf{x}^*=\mathbf{x}^*$.</li>
         <li>Absorbing state? Then $P$ is not regular (unless it is the only state).</li>
@@ -388,6 +388,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer

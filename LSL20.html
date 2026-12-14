@@ -69,7 +69,7 @@
   <section>
     <p>Transforming has turned the ODEs into a system of <em>linear equations</em> for $\bar{\mathbf{x}}$ and $\bar{\mathbf{y}}$ (then invert the Laplace transform).</p>
     <div class="box definition">
-      <span class="box-title">Definition: state-space system matrix</span>
+      <span class="box-title" role="heading" aria-level="3">Definition: state-space system matrix</span>
       \[ P(s) = \begin{bmatrix}sI_n-A&amp;B\\-C&amp;0\end{bmatrix} \]
     </div>
     <div class="fragment">
@@ -80,7 +80,7 @@
 
   <section>
     <div class="box definition">
-      <span class="box-title">Definition: transfer function</span>
+      <span class="box-title" role="heading" aria-level="3">Definition: transfer function</span>
       \[ G(s) = C(sI_n-A)^{-1}B \]
     </div>
     <div class="fragment">
@@ -118,7 +118,7 @@
 <section>
   <section>
     <div class="box example">
-      <span class="box-title">Example 20.1</span>
+      <span class="box-title" role="heading" aria-level="3">Example 20.1</span>
       <p>Derive the state-space system matrix and transfer function of the system</p>
       \[ \frac{\mathrm{d}}{\mathrm{d}t}\begin{bmatrix}x^{(1)}\\x^{(2)}\\x^{(3)}\end{bmatrix} =\begin{bmatrix}6&amp;-2&amp;-5\\-1&amp;-1&amp;1\\8&amp;-2&amp;-7\end{bmatrix}\begin{bmatrix}x^{(1)}\\x^{(2)}\\x^{(3)}\end{bmatrix} +\begin{bmatrix}2\\0\\3\end{bmatrix}u,\qquad
       y= \begin{bmatrix}1&amp;-2&amp;0\end{bmatrix}\begin{bmatrix}x^{(1)}\\x^{(2)}\\x^{(3)}\end{bmatrix} \]
@@ -132,6 +132,8 @@
   </section>
 
   <section class="denser">
+    <h3 class="sr-only">Example 20.1 (continued)</h3>
+
     <p>To compute $G(s) = C(sI_3-A)^{-1}B$ we need to invert $sI_3-A$.</p>
     <div class="fragment">
       <p>Cofactor expansion gives (we only need the entries that meet $C$ and $B$; the rest are $*$)</p>
@@ -150,6 +152,8 @@
   </section>
 
   <section>
+    <h3 class="sr-only">Example 20.1 (continued)</h3>
+
     <p>Thus</p>
     \[ \begin{aligned}
     G(s) &amp;= \frac{1}{(s+2)(s+1)(s-1)}\begin{bmatrix}1&amp;-2&amp;0\end{bmatrix}\begin{bmatrix}s^2+8s+9&amp;*&amp;-5s-7\\1-s&amp;*&amp;s-1\\*&amp;*&amp;*\end{bmatrix}\begin{bmatrix}2\\0\\3\end{bmatrix}\\
@@ -163,6 +167,8 @@
   </section>
 
   <section>
+    <h3 class="sr-only">Example 20.1 (continued)</h3>
+
     <div class="cols" style="grid-template-columns:1fr 1.25fr;align-items:start">
       <div>
         <p>Partial fractions (exercise):</p>
@@ -204,7 +210,7 @@
 <section>
   <section>
     <div class="box example">
-      <span class="box-title">Example 20.2</span>
+      <span class="box-title" role="heading" aria-level="3">Example 20.2</span>
       <p>Suppose we have the discrete-time system</p>
       \[ \mathbf{x}_{k+1}=A\mathbf{x}_k+Bu_k,\qquad y_k=C\mathbf{x}_k,\qquad \mathbf{x}_0=\mathbf{0} \]
       <p>with</p>
@@ -215,6 +221,8 @@
   </section>
 
   <section>
+    <h3 class="sr-only">What cancelled? (continued)</h3>
+
     <p class="solution-label">Solution</p>
     <p>As in the continuous case, with $\mathcal{Z}$ in place of $\mathcal{L}$ and $z$ in place of $s$:</p>
     \[ P(z) =  \begin{bmatrix}zI_3-A&amp;B\\-C&amp;0\end{bmatrix} =
@@ -229,6 +237,8 @@
   </section>
 
   <section>
+    <h3 class="sr-only">What cancelled? (continued)</h3>
+
     <p>Recalling</p>
     \[ \mathcal{Z}\left[b\,a^k\right]  = \frac{bz}{z-a}\quad \implies \quad \mathcal{Z}\left[2(-3)^k\right]  = \frac{2z}{z+3} \]
     <div class="fragment">
@@ -250,7 +260,7 @@
 <!-- ===================================================== NEW: quick check -->
 <section class="dense">
   <div class="box check">
-    <span class="box-title">Quick check (5 minutes)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (5 minutes)</span>
     <p>(a) $\dot{x}=-2x+u,\ y=x$. Find $G(s)$ and the response from rest to the unit step $u(t)=1$.</p>
     <p>(b) $\dot{\mathbf{x}}=\begin{bmatrix}0&amp;1\\-2&amp;-3\end{bmatrix}\mathbf{x}+\begin{bmatrix}0\\1\end{bmatrix}u,\ \ y=\begin{bmatrix}1&amp;0\end{bmatrix}\mathbf{x}$. Write down $P(s)$ and find $G(s)$.</p>
     <p>(c) $x_{k+1}=\tfrac12x_k+u_k,\ y_k=x_k$. Find $G(z)$.</p>
@@ -268,7 +278,7 @@
   <h3>Common mistakes</h3>
   <div class="cols even" style="align-items:start">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>Wrong order: $G=C(sI_n-A)^{-1}B$, not $B(sI_n-A)^{-1}C$. Check the sizes: $(1\times n)(n\times n)(n\times1)$.</li>
         <li>Forgetting the minus signs in $P(s)$: the off-diagonal entries of $sI_n-A$ are $-a_{ij}$, and the bottom row is $-C$.</li>
@@ -277,7 +287,7 @@
       </ul>
     </div>
     <div class="box check">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>The denominator of $G$ divides $\det(sI_n-A)$; anything that cancels is a hidden mode.</li>
         <li>From rest, $y(0)=C\mathbf{x}(0)=0$.</li>
@@ -324,6 +334,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer

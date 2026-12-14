@@ -67,7 +67,7 @@
     <p>Finally, solve for $x$:</p>
     \[ \answer{x(t)=x_0e^{at}+\int_0^t e^{a(t-\tau)}f(\tau)\,\mathrm{d}\tau} \]
     <div class="fragment box example">
-      <span class="box-title">Exercise 12.1</span>
+      <span class="box-title" role="heading" aria-level="3">Exercise 12.1</span>
       <p>Use the formula to show that</p>
       \[ \frac{\mathrm{d}x}{\mathrm{d}t} = 3x+e^{-2t},\qquad x(0)=2 \]
       <p>has solution $\ x(t) = \dfrac{11}{5}e^{3t}-\dfrac{1}{5}e^{-2t}$.</p>
@@ -141,7 +141,7 @@
       &= \answer{e^{At}\mathbf{x}_0 + \int_0^te^{A(t-\tau)}\mathbf{f}(\tau)\,\mathrm{d}\tau}
     \end{aligned} \]
     <div class="fragment box key">
-      <span class="box-title">Note</span>
+      <span class="box-title" role="heading" aria-level="4">Note</span>
       <p>This is the 1D formula with $a$ replaced by $A$. Substituting $\tau\to t-\tau$, it can also be written $\ \displaystyle e^{At}\mathbf{x}_0 + \int_0^te^{A\tau}\mathbf{f}(t-\tau)\,\mathrm{d}\tau$.</p>
     </div>
     <aside class="notes">Looking ahead: in control (Lecture 15 onwards) f = B u(t), and the integral is how an input u steers the state. The AI "state-space models" on the Lecture 7 slide compute their outputs with exactly this convolution, with kernel C e^{At} B.</aside>
@@ -187,7 +187,7 @@
 <section>
   <section>
     <div class="box example">
-      <span class="box-title">Example 12.1</span>
+      <span class="box-title" role="heading" aria-level="3">Example 12.1</span>
       <p>The matrix $\ A=\begin{bmatrix}-2&1&0\\0&-1&1\\1&-1&0\end{bmatrix}=HJH^{-1}$, where</p>
       \[ J=\begin{bmatrix}-1&1&0\\0&-1&1\\0&0&-1\end{bmatrix},\quad H=\begin{bmatrix}1&0&1\\1&1&1\\0&1&1\end{bmatrix},\quad H^{-1}=\begin{bmatrix}0&1&-1\\-1&1&0\\1&-1&1\end{bmatrix}. \]
       <p>Compute the matrix exponential and use it to solve</p>
@@ -248,7 +248,7 @@
 <!-- ===================================================== NEW: quick check -->
 <section class="dense">
   <div class="box check">
-    <span class="box-title">Quick check (4 minutes)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (4 minutes)</span>
     <p>(a) Use the 1D formula to solve $\ \dfrac{\mathrm{d}x}{\mathrm{d}t}=-x+1,\ \ x(0)=0$.</p>
     <p>(b) For $\ \dfrac{\mathrm{d}\mathbf{x}}{\mathrm{d}t}=A\mathbf{x}+\mathbf{f}$ with constant $\mathbf{f}$, the solution settles to a constant $\mathbf{x}_\infty$ when every eigenvalue of $A$ has negative real part. Find $\mathbf{x}_\infty$ for $\ A=\begin{bmatrix}-1&1\\0&-2\end{bmatrix},\ \mathbf{f}=\begin{bmatrix}0\\2\end{bmatrix}$.</p>
     <p>(c) True or false: the integral term in the solution depends on $\mathbf{x}_0$.</p>
@@ -266,7 +266,7 @@
   <h3>Common mistakes</h3>
   <div class="cols even" style="align-items:start">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>Writing $e^{A(t-\tau)}$ but integrating with respect to $t$ instead of $\tau$.</li>
         <li>Taking $e^{-t}$ inside the integral as if it depended on $\tau$ (or the reverse).</li>
@@ -275,7 +275,7 @@
       </ul>
     </div>
     <div class="box check">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>$e^{At}$ at $t=0$ must be $I_n$.</li>
         <li>$\mathbf{x}(0)$ must equal $\mathbf{x}_0$ (the integral vanishes at $t=0$).</li>
@@ -322,6 +322,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer

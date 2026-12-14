@@ -32,7 +32,7 @@ NTU weeks 24, 25 and 38, 39 are revision weeks.
 
 ## Using the slides
 
-The slides run in any web browser.
+The slides run in any web browser and work offline: everything they need, including the maths renderer, is in this folder.
 
 | Key | What it does |
 |---|---|

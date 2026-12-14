@@ -70,7 +70,7 @@
     \end{aligned} \]
     <p>as required. The last step just renames the dummy variable $s$ as $\tau$.</p>
     <div class="fragment box key">
-      <span class="box-title">Used here</span>
+      <span class="box-title" role="heading" aria-level="4">Used here</span>
       <p>$\displaystyle\int_a^b=-\int_b^a$: swapping the limits absorbs the minus sign.</p>
     </div>
     <figure class="fragment">
@@ -95,7 +95,7 @@
 <section>
   <section>
     <div class="box example">
-      <span class="box-title">Example 13.1</span>
+      <span class="box-title" role="heading" aria-level="3">Example 13.1</span>
       <p>The matrix $\ A=\begin{bmatrix}-2&1&-1\\0&0&-2\\-4&2&0\end{bmatrix}=HJH^{-1}$, where</p>
       \[ J=\begin{bmatrix}-2&0&0\\0&0&1\\0&0&0\end{bmatrix},\quad H=\begin{bmatrix}1&-1&0\\1&-2&0\\1&0&1\end{bmatrix},\quad H^{-1}=\begin{bmatrix}2&-1&0\\1&-1&0\\-2&1&1\end{bmatrix}. \]
       <p>Compute the matrix exponential and use it to solve</p>
@@ -134,7 +134,7 @@
       \[ \answer{\mathbf{x}(t) = \begin{bmatrix}t-\frac{t^2}{2}+\frac{1}{2}\left(e^{-2t}-1\right)\\2t-t^2+\frac{1}{2}\left(e^{-2t}-1\right)\\t+\frac{1}{2}\left(e^{-2t}-1\right)\end{bmatrix}} \]
     </div>
     <div class="fragment box key">
-      <span class="box-title">Note</span>
+      <span class="box-title" role="heading" aria-level="4">Note</span>
       <ol>
         <li>We used the second formula because $\mathbf{f}$ is constant, so $\mathbf{f}(t-\tau)=\mathbf{f}$.</li>
         <li class="fragment">Integration of a vector or matrix is performed component by component.</li>
@@ -168,7 +168,7 @@
 
   <section class="dense">
     <div class="box example">
-      <span class="box-title">Example 13.2</span>
+      <span class="box-title" role="heading" aria-level="3">Example 13.2</span>
       <p>Solve Example 13.1 using the shortcut on the previous slide.</p>
     </div>
     <div class="fragment">
@@ -200,7 +200,7 @@
 <!-- ===================================================== NEW: quick check -->
 <section class="dense">
   <div class="box check">
-    <span class="box-title">Quick check (4 minutes)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (4 minutes)</span>
     <p>(a) Find $\displaystyle\int_0^t e^{J\tau}\,\mathrm{d}\tau$ for $J=J_2(0)=\begin{bmatrix}0&1\\0&0\end{bmatrix}$.</p>
     <p>(b) Solve $\ \dfrac{\mathrm{d}x}{\mathrm{d}t}=-2x+4,\ \ x(0)=0$. What happens as $t\to\infty$?</p>
     <p>(c) Which form of the integral, $\int_0^te^{A(t-\tau)}\mathbf{f}(\tau)\,\mathrm{d}\tau$ or $\int_0^te^{A\tau}\mathbf{f}(t-\tau)\,\mathrm{d}\tau$, is easier when $\mathbf{f}$ is constant, and why?</p>
@@ -218,7 +218,7 @@
   <h3>Common mistakes</h3>
   <div class="cols even" style="align-items:start">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>Changing the variable but not the limits.</li>
         <li>Integrating $e^{-2\tau}$ to $-2e^{-2\tau}$ instead of $-\tfrac12e^{-2\tau}$.</li>
@@ -227,7 +227,7 @@
       </ul>
     </div>
     <div class="box check">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>$\mathbf{x}(0)=\mathbf{x}_0$: here every component must vanish at $t=0$.</li>
         <li>$\dot{\mathbf{x}}(0)=A\mathbf{x}_0+\mathbf{f}$: here $\dot{\mathbf{x}}(0)=\mathbf{f}=(0,1,0)^T$.</li>
@@ -274,6 +274,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer

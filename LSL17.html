@@ -74,7 +74,7 @@
       \[ \answer{\mathrm{rank}(G)=n} \]
     </div>
     <div class="box key fragment">
-      <span class="box-title">Key point</span>
+      <span class="box-title" role="heading" aria-level="4">Key point</span>
       <p>As for continuous systems, a necessary and sufficient condition for controllability is that the controllability matrix be of full rank.</p>
     </div>
   </section>
@@ -94,7 +94,7 @@
   <section class="dense">
     <h3>Example 17.1</h3>
     <div class="box example">
-      <span class="box-title">Example 17.1</span>
+      <span class="box-title" role="heading" aria-level="4">Example 17.1</span>
       <p>Let $\ A=\begin{bmatrix}0&1&1\\-1&-2&-1\\3&5&2\end{bmatrix},\quad B=\begin{bmatrix}0\\1\\0\end{bmatrix}.$
       Show that the system $\ \mathbf{x}_{k+1}=A\mathbf{x}_k+B\mathbf{u}_k\ $ is controllable and show that it can be taken from $\mathbf{x}_0=\mathbf{0}$ to $\mathbf{x}_f=\begin{bmatrix}5&-1&1\end{bmatrix}^T$ in three steps.</p>
     </div>
@@ -155,7 +155,7 @@
   <section class="dense">
     <h3>Example 17.2</h3>
     <div class="box example">
-      <span class="box-title">Example 17.2</span>
+      <span class="box-title" role="heading" aria-level="4">Example 17.2</span>
       <p>Determine the general form of $\mathbf{u}_0$, $\mathbf{u}_1$ and $\mathbf{u}_2$ if a system of difference equations of the form $\mathbf{x}_{k+1}=A\mathbf{x}_k+B\mathbf{u}_k$, where</p>
       \[ A=\begin{bmatrix}1&1&1\\-1&0&-1\\0&0&1\end{bmatrix},\qquad B=\begin{bmatrix}0&0\\1&1\\1&0\end{bmatrix}, \]
       <p>is to be controlled from $\mathbf{x}_0=\mathbf{0}$ to $\mathbf{x}_3=\begin{bmatrix}1&1&1\end{bmatrix}^T$.</p>
@@ -222,7 +222,7 @@
     k=2:&\quad \mathbf{x}_3=A\begin{bmatrix}2\alpha+2\beta\\\frac{1}{2}-\alpha-2\beta+\gamma\\\frac{1}{2}-\alpha-\gamma\end{bmatrix}+B\begin{bmatrix}\frac{1}{2}+\alpha+\gamma\\1+2\beta-2\gamma\end{bmatrix}=\begin{bmatrix}1\\1\\1\end{bmatrix}=\mathbf{x}_f \quad\text{as required}
     \end{aligned} \]
     <div class="box key fragment">
-      <span class="box-title">Exercise</span>
+      <span class="box-title" role="heading" aria-level="4">Exercise</span>
       <p>You should check the above working as an exercise.</p>
     </div>
     <aside class="notes">Checked with sympy for symbolic alpha, beta, gamma. The products are written with A and B so the slide fits.</aside>
@@ -246,11 +246,11 @@
   <p>We can recover $\mathbf{x}_0$ exactly when this observability matrix has rank $n$: the <strong>same test</strong> as for continuous systems (Lecture 16).</p>
   <div class="cols even fragment" style="align-items:start">
     <div class="box example">
-      <span class="box-title">$A=\begin{bmatrix}1&1\\0&1\end{bmatrix},\ C=\begin{bmatrix}1&0\end{bmatrix}$</span>
+      <span class="box-title" role="heading" aria-level="4">$A=\begin{bmatrix}1&1\\0&1\end{bmatrix},\ C=\begin{bmatrix}1&0\end{bmatrix}$</span>
       <p>$\begin{bmatrix}C\\CA\end{bmatrix}=\begin{bmatrix}1&0\\1&1\end{bmatrix}$, rank 2: observable. Indeed $x_0^{(1)}=y_0$, $x_0^{(2)}=y_1-y_0$.</p>
     </div>
     <div class="box example">
-      <span class="box-title">Same $A$, $C=\begin{bmatrix}0&1\end{bmatrix}$</span>
+      <span class="box-title" role="heading" aria-level="4">Same $A$, $C=\begin{bmatrix}0&1\end{bmatrix}$</span>
       <p>$\begin{bmatrix}C\\CA\end{bmatrix}=\begin{bmatrix}0&1\\0&1\end{bmatrix}$, rank 1: not observable. $x^{(1)}$ never affects $y$.</p>
     </div>
   </div>
@@ -260,7 +260,7 @@
 <!-- ===================================================== NEW: quick check -->
 <section class="dense">
   <div class="box check">
-    <span class="box-title">Quick check (4 minutes)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (4 minutes)</span>
     <p>Let $\ A=\begin{bmatrix}2&0\\0&3\end{bmatrix}$, $\ B=\begin{bmatrix}1\\1\end{bmatrix}$, $\ C=\begin{bmatrix}1&0\end{bmatrix}$ for $\ \mathbf{x}_{k+1}=A\mathbf{x}_k+Bu_k,\ \ y_k=C\mathbf{x}_k$.</p>
     <p>(a) Is the system controllable?</p>
     <p>(b) Find $u_0,u_1$ taking $\mathbf{x}_0=\mathbf{0}$ to $\mathbf{x}_2=\begin{bmatrix}1&0\end{bmatrix}^T$.</p>
@@ -279,7 +279,7 @@
   <h3>Common mistakes</h3>
   <div class="cols even" style="align-items:start">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>Getting the order of $\tilde{\mathbf{u}}$ wrong: $B$ multiplies the <em>last</em> control $\mathbf{u}_{n-1}$.</li>
         <li>Forgetting $A^n\mathbf{x}_0$ when $\mathbf{x}_0\ne\mathbf{0}$.</li>
@@ -288,7 +288,7 @@
       </ul>
     </div>
     <div class="box check">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>Iterate forward from $\mathbf{x}_0$ with your controls: you must land on $\mathbf{x}_f$.</li>
         <li>Count: $G$ is $n\times nm$ for $m$ inputs, so expect $nm-n$ free parameters when the rank is $n$.</li>
@@ -335,6 +335,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer

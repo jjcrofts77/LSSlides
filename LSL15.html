@@ -74,7 +74,7 @@
       =e^{At_f}\mathbf{x}_0+\int_0^{t_f}e^{A\tau}B\mathbf{u}(t_f-\tau)\,\mathrm{d}\tau
     \end{aligned} \]
     <div class="fragment box definition">
-      <span class="box-title">Control function</span>
+      <span class="box-title" role="heading" aria-level="4">Control function</span>
       <p>We call $\mathbf{u}(t)$ a <em>control function</em>. The aim is to choose it so that we can "control" the system from a point $\mathbf{x}_0$ at time $t=0$ to a point $\mathbf{x}_f$ at time $t=t_f$.</p>
     </div>
     <aside class="notes">The second form uses the change of variable tau -> t_f - tau (Lecture 13).</aside>
@@ -89,7 +89,7 @@
     </div>
     <p class="fragment">… and many other computer-controlled systems.</p>
     <div class="fragment box check">
-      <span class="box-title">Think</span>
+      <span class="box-title" role="heading" aria-level="4">Think</span>
       <p>What are $\mathbf{x}_0$ and $\mathbf{x}_f$ in each of these examples?</p>
     </div>
     <aside class="notes">Lecture 16 works a small model of the epilepsy example (steering activity in three brain regions). "Altitude" in the original corrected to "attitude" (confirmed by the module leader).</aside>
@@ -99,7 +99,7 @@
 <!-- ===================================================== Definition -->
 <section>
   <div class="box definition">
-    <span class="box-title">Definition 15.1 (controllability)</span>
+    <span class="box-title" role="heading" aria-level="3">Definition 15.1 (controllability)</span>
     <p>Given $t_f&gt;0$, the system</p>
     \[ \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = A\mathbf{x}+B\mathbf{u}(t),\qquad \mathbf{x}(0)=\mathbf{x}_0 \]
     <p>is said to be <em>controllable</em> on the interval $[0, t_f]$ if, <strong>for every</strong> $\mathbf{x}_0, \mathbf{x}_f\in\mathbb{R}^n$, there exists a <em>control</em> $\mathbf{u}(t)$ defined on $[0, t_f]$ such that if $\mathbf{x}(0)=\mathbf{x}_0$ then $\mathbf{x}(t_f)=\mathbf{x}_f$.</p>
@@ -124,7 +124,7 @@
 <section>
   <section class="dense">
     <div class="box theorem">
-      <span class="box-title">The controllability Gramian</span>
+      <span class="box-title" role="heading" aria-level="3">The controllability Gramian</span>
       <p>It can be shown that a system is controllable on $[0, t_f]$ if and only if the following matrix is <em>nonsingular</em>:</p>
       \[ W(0,t_f) = \int_0^{t_f}e^{A\tau}BB^Te^{A^T\tau}\,\mathrm{d}\tau \]
     </div>
@@ -211,7 +211,7 @@
 <section>
   <section class="dense">
     <div class="box example">
-      <span class="box-title">Example 15.1</span>
+      <span class="box-title" role="heading" aria-level="3">Example 15.1</span>
       <p>Show that the system</p>
       \[ \frac{\mathrm{d}}{\mathrm{d}t}\begin{bmatrix}x^{(1)}\\x^{(2)}\end{bmatrix} = \begin{bmatrix}1&-1\\1&-1\end{bmatrix}\begin{bmatrix}x^{(1)}\\x^{(2)}\end{bmatrix}+\begin{bmatrix}1\\0\end{bmatrix}u \]
       <p>is controllable.</p>
@@ -261,7 +261,7 @@
 <!-- ===================================================== NEW: quick check -->
 <section class="dense">
   <div class="box check">
-    <span class="box-title">Quick check (4 minutes)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (4 minutes)</span>
     <p>Let $A=\begin{bmatrix}-1&0\\0&-2\end{bmatrix}$, so $e^{At}=\begin{bmatrix}e^{-t}&0\\0&e^{-2t}\end{bmatrix}$. Use the test $\mathbf{x}^Te^{At}B=0$ for all $t$.</p>
     <p>(a) Is the system controllable with $B=\begin{bmatrix}1&1\end{bmatrix}^T$?</p>
     <p>(b) Is it controllable with $B=\begin{bmatrix}0&1\end{bmatrix}^T$? Which non-zero $\mathbf{x}$ makes the test fail?</p>
@@ -280,7 +280,7 @@
   <h3>Common mistakes</h3>
   <div class="cols even" style="align-items:start">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>Checking $\mathbf{x}^Te^{At}B=0$ at one value of $t$: it must hold <em>for all</em> $t\in[0,t_f]$.</li>
         <li>Writing $\mathbf{x}^T$ as a column: it is a row vector, so $\mathbf{x}^Te^{At}B$ is a number (for one control).</li>
@@ -289,7 +289,7 @@
       </ul>
     </div>
     <div class="box check">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>A state that is never pushed by $B$, directly or through $A$, cannot be controlled.</li>
         <li>Coefficients of different functions of $t$ ($1,\ t,\ e^{-t},\dots$) must each vanish.</li>
@@ -334,6 +334,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer
