@@ -303,7 +303,7 @@
   </ul>
   <figure class="fragment">
     <img src="figures/svg/LSL11-attention.svg" style="height:270px;width:auto;max-width:100%"
-         alt="Three 5 by 5 grids of numbers: an attention matrix A with very different rows, A squared with rows more alike, and A to the 10 where all five rows are about 0.35, 0.18, 0.14, 0.10, 0.23.">
+         alt="Three 5 by 5 grids of numbers: an attention matrix A with very different rows, A squared with rows more alike, and A to the 10 where all five rows are almost identical: the entries range over 0.34 to 0.36, 0.18 to 0.19, 0.14, 0.10 and 0.23 to 0.25, close to the steady state 0.35, 0.18, 0.14, 0.10, 0.24.">
   </figure>
   <p class="fragment small">Engineers call this <em>rank collapse</em>; real models add the input back at each layer ("skip connections") to stop it.</p>
   <aside class="notes">NEW, optional motivation; not examinable (lab-meeting plan: attention as a row-stochastic matrix). The 5x5 A is a random softmax matrix (seeded; see the figure script). Entries shown as 0.00 are positive but below 0.005. Rank collapse in pure-attention networks: Dong, Cordonnier and Loukas (2021), "Attention is not all you need: pure attention loses rank doubly exponentially with depth".</aside>
